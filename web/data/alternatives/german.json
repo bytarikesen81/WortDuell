@@ -1,0 +1,3438 @@
+{
+  "grafik": [
+    "die Grafik",
+    "das Diagramm"
+  ],
+  "diyagram": [
+    "die Grafik",
+    "das Schaubild"
+  ],
+  "sütun grafiği": [
+    "das Balkendiagramm"
+  ],
+  "pasta grafiği": [
+    "das Tortendiagramm"
+  ],
+  "veri": [
+    "die Daten",
+    "die Information"
+  ],
+  "yüzde oranı": [
+    "der Anteil",
+    "das Prozent"
+  ],
+  "pay": [
+    "die Quote",
+    "der Teil"
+  ],
+  "artış": [
+    "der Anstieg",
+    "die Steigerung",
+    "der Zuwachs"
+  ],
+  "azalma": [
+    "der Rückgang",
+    "die Verringerung"
+  ],
+  "yükseliş": [
+    "die Zunahme",
+    "die Steigerung",
+    "der Aufstieg",
+    "der Anstieg"
+  ],
+  "düşüş": [
+    "die Abnahme",
+    "die Senkung",
+    "der Fall",
+    "der Abstieg",
+    "der Sturz"
+  ],
+  "en yüksek değer": [
+    "das Maximum",
+    "der Höchststand"
+  ],
+  "zaman aralığı": [
+    "die Zeitspanne"
+  ],
+  "ortalama": [
+    "der Mittelwert",
+    "das Mittel"
+  ],
+  "oran": [
+    "die Relation",
+    "die Quote"
+  ],
+  "yükselmek": [
+    "steigen",
+    "zunehmen"
+  ],
+  "düşmek": [
+    "fallen",
+    "zurückgehen",
+    "abnehmen",
+    "hinfallen",
+    "stürzen"
+  ],
+  "artmak": [
+    "steigen",
+    "ansteigen",
+    "steigen",
+    "ansteigen",
+    "mehr werden",
+    "sich erhöhen"
+  ],
+  "azalmak": [
+    "sinken",
+    "zurückgehen",
+    "sinken",
+    "zurückgehen",
+    "sich verringern",
+    "weniger werden",
+    "nachlassen"
+  ],
+  "tutarında olmak": [
+    "sich belaufen"
+  ],
+  "dalgalanmak": [
+    "variieren"
+  ],
+  "yerinde saymak": [
+    "stehen bleiben"
+  ],
+  "göstermek": [
+    "zeigen",
+    "abbilden"
+  ],
+  "anlaşılmak": [
+    "sich ergeben"
+  ],
+  "-e kıyasla": [
+    "verglichen mit",
+    "gegenüber"
+  ],
+  "çalışma": [
+    "die Untersuchung",
+    "die Forschung"
+  ],
+  "inceleme": [
+    "die Studie",
+    "die Analyse"
+  ],
+  "anket": [
+    "die Befragung",
+    "die Befragung",
+    "der Fragebogen"
+  ],
+  "ankete katılanlar": [
+    "die Teilnehmer",
+    "die Umfrageteilnehmer"
+  ],
+  "sonuç": [
+    "das Resultat",
+    "die Folge",
+    "die Konsequenz",
+    "die Auswirkung",
+    "das Resultat",
+    "das Resultat",
+    "die Folge",
+    "die Konsequenz"
+  ],
+  "bulgu": [
+    "der Befund",
+    "der Befund",
+    "das Ergebnis"
+  ],
+  "tez": [
+    "die Behauptung"
+  ],
+  "hipotez": [
+    "die Annahme"
+  ],
+  "kanıt": [
+    "der Beweis",
+    "der Beleg",
+    "der Nachweis",
+    "der Beleg"
+  ],
+  "yöntem": [
+    "das Verfahren",
+    "die Vorgehensweise",
+    "die Methode"
+  ],
+  "deney": [
+    "der Versuch",
+    "der Test"
+  ],
+  "deneme": [
+    "die Probe",
+    "die Probe"
+  ],
+  "değerlendirme": [
+    "die Analyse",
+    "die Bewertung",
+    "die Beurteilung"
+  ],
+  "veri toplama": [
+    "die Datenerhebung",
+    "die Datensammlung"
+  ],
+  "araştırmacı": [
+    "die Forscherin",
+    "der Wissenschaftler"
+  ],
+  "olgu": [
+    "die Erscheinung",
+    "die Tatsache",
+    "der Fakt",
+    "das Phänomen"
+  ],
+  "neden": [
+    "der Grund",
+    "die Begründung",
+    "der Anlass",
+    "warum",
+    "weshalb",
+    "wieso"
+  ],
+  "ön koşul": [
+    "die Bedingung",
+    "die Vorbedingung",
+    "die Bedingung"
+  ],
+  "incelemek": [
+    "erforschen",
+    "analysieren",
+    "prüfen",
+    "untersuchen",
+    "analysieren",
+    "prüfen"
+  ],
+  "tespit etmek": [
+    "ermitteln",
+    "ermitteln"
+  ],
+  "kanıtlamak": [
+    "beweisen",
+    "belegen",
+    "nachweisen",
+    "belegen"
+  ],
+  "belgelemek": [
+    "dokumentieren",
+    "nachweisen",
+    "dokumentieren",
+    "nachweisen"
+  ],
+  "analiz etmek": [
+    "analysieren",
+    "bewerten",
+    "analysieren",
+    "bewerten"
+  ],
+  "veri toplamak": [
+    "Daten sammeln"
+  ],
+  "anket yapmak": [
+    "interviewen"
+  ],
+  "saptamak": [
+    "feststellen",
+    "bestimmen"
+  ],
+  "bakış açısı": [
+    "die Perspektive",
+    "die Sichtweise",
+    "der Gesichtspunkt",
+    "der Gesichtspunkt",
+    "der Blickwinkel",
+    "die Perspektive",
+    "die Sichtweise",
+    "die Perspektive",
+    "der Gesichtspunkt",
+    "der Blickwinkel",
+    "die Sichtweise",
+    "der Standpunkt"
+  ],
+  "avantaj": [
+    "der Nutzen",
+    "der Nutzen"
+  ],
+  "itiraz": [
+    "der Widerspruch",
+    "das Gegenargument",
+    "der Widerspruch",
+    "der Einspruch"
+  ],
+  "görüş bildirme": [
+    "die Meinungsäußerung",
+    "die Meinungsäußerung"
+  ],
+  "desteklemek": [
+    "unterstützen"
+  ],
+  "reddetmek": [
+    "verweigern",
+    "zurückweisen",
+    "zurückweisen",
+    "verweigern",
+    "absagen"
+  ],
+  "savunmak": [
+    "verteidigen"
+  ],
+  "çürütmek": [
+    "entkräften"
+  ],
+  "bir yandan": [
+    "auf der einen Seite",
+    "auf der einen Seite"
+  ],
+  "öte yandan": [
+    "auf der anderen Seite",
+    "auf der anderen Seite",
+    "dagegen"
+  ],
+  "buna karşın": [
+    "dagegen",
+    "jedoch",
+    "trotzdem",
+    "dennoch",
+    "jedoch",
+    "im Gegensatz dazu"
+  ],
+  "yine de": [
+    "trotzdem",
+    "nichtsdestotrotz",
+    "allerdings",
+    "doch"
+  ],
+  "böylece": [
+    "also",
+    "damit",
+    "folglich"
+  ],
+  "buna göre": [
+    "demnach",
+    "folglich",
+    "infolgedessen",
+    "also",
+    "folglich"
+  ],
+  "bunun ötesinde": [
+    "außerdem",
+    "zudem",
+    "überdies"
+  ],
+  "-in aksine": [
+    "anders als"
+  ],
+  "-e göre": [
+    "nach",
+    "gemäß",
+    "zufolge"
+  ],
+  "özetle": [
+    "kurz gesagt",
+    "kurzum"
+  ],
+  "kanımca": [
+    "meiner Meinung nach",
+    "meiner Ansicht nach"
+  ],
+  "ders": [
+    "die Lehrveranstaltung",
+    "die Stunde",
+    "die Lektion",
+    "der Unterricht",
+    "die Stunde",
+    "das Fach",
+    "die Lektion"
+  ],
+  "yazılı ödev": [
+    "die Seminararbeit"
+  ],
+  "sunum": [
+    "der Vortrag",
+    "die Präsentation",
+    "die Präsentation",
+    "das Referat"
+  ],
+  "üniversite kaydı": [
+    "die Einschreibung",
+    "die Einschreibung"
+  ],
+  "öğretim görevlisi": [
+    "die Dozentin",
+    "der Lehrbeauftragte"
+  ],
+  "yazılı sınav": [
+    "die Prüfung"
+  ],
+  "bölüm": [
+    "das Studienfach"
+  ],
+  "yemekhane": [
+    "die Kantine",
+    "die Kantine"
+  ],
+  "bitirme tezi": [
+    "die Bachelorarbeit",
+    "die Masterarbeit",
+    "die Diplomarbeit"
+  ],
+  "öğrenim ücreti": [
+    "die Studiengebühr"
+  ],
+  "yurt": [
+    "das Studentenwohnheim",
+    "das Studierendenwohnheim"
+  ],
+  "uzmanlık alanı": [
+    "das Fachgebiet"
+  ],
+  "üniversite arkadaşı": [
+    "die Kommilitonin",
+    "der Studienkollege",
+    "der Mitstudent"
+  ],
+  "kaydolmak": [
+    "sich immatrikulieren",
+    "sich anmelden"
+  ],
+  "katılmak": [
+    "mitmachen",
+    "sich beteiligen",
+    "mitmachen",
+    "beitreten",
+    "sich anschließen",
+    "zustimmen"
+  ],
+  "kayıt": [
+    "die Einschreibung",
+    "die Registrierung",
+    "die Registrierung",
+    "die Aufnahme",
+    "die Einschreibung"
+  ],
+  "iklim değişikliği": [
+    "die Klimaveränderung"
+  ],
+  "yenilenebilir enerji": [
+    "erneuerbare Energie",
+    "erneuerbare Energien"
+  ],
+  "kaynak": [
+    "die Quelle",
+    "die Ressource"
+  ],
+  "salım": [
+    "die Emission",
+    "die Emissionen"
+  ],
+  "tüketim": [
+    "der Verbrauch"
+  ],
+  "nüfus": [
+    "die Einwohner",
+    "die Einwohnerzahl",
+    "die Einwohner"
+  ],
+  "demografik değişim": [
+    "demografischer Wandel"
+  ],
+  "yaşlanma": [
+    "das Altern"
+  ],
+  "doğum oranı": [
+    "die Geburtenziffer"
+  ],
+  "kentleşme": [
+    "die Urbanisierung"
+  ],
+  "uyum": [
+    "die Eingliederung"
+  ],
+  "etki": [
+    "die Wirkung",
+    "der Einfluss",
+    "die Folge",
+    "die Wirkung",
+    "der Einfluss",
+    "die Wirkung",
+    "der Effekt"
+  ],
+  "bağdaşabilirlik": [
+    "die Kompatibilität"
+  ],
+  "çalışma hayatında olma": [
+    "die Berufstätigkeit",
+    "die Beschäftigung"
+  ],
+  "eğitim sistemi": [
+    "das Bildungswesen"
+  ],
+  "yapay zeka": [
+    "künstliche Intelligenz",
+    "KI"
+  ],
+  "davranış": [
+    "das Benehmen",
+    "das Benehmen",
+    "die Handlung"
+  ],
+  "sayı": [
+    "die Nummer",
+    "die Ziffer"
+  ],
+  "erkek çocuk": [
+    "der Bub"
+  ],
+  "kız": [
+    "die Tochter"
+  ],
+  "ebeveyn": [
+    "Mutter und Vater"
+  ],
+  "bilgisayar": [
+    "der Rechner",
+    "der PC",
+    "der Laptop"
+  ],
+  "cep telefonu": [
+    "das Telefon",
+    "das Smartphone",
+    "das Mobiltelefon"
+  ],
+  "televizyon": [
+    "das Fernsehen",
+    "das Fernsehgerät"
+  ],
+  "lamba": [
+    "die Leuchte"
+  ],
+  "bardak": [
+    "der Becher"
+  ],
+  "fincan": [
+    "der Becher"
+  ],
+  "pazar": [
+    "der Basar",
+    "der Marktplatz",
+    "der Markt"
+  ],
+  "yer": [
+    "der Ort",
+    "die Stelle",
+    "der Sitz"
+  ],
+  "resim": [
+    "das Foto",
+    "die Zeichnung"
+  ],
+  "fotoğraf": [
+    "die Fotografie",
+    "die Aufnahme"
+  ],
+  "şarkı": [
+    "der Song"
+  ],
+  "pembe": [
+    "pink"
+  ],
+  "hoş": [
+    "sympathisch",
+    "angenehm",
+    "freundlich"
+  ],
+  "kirli": [
+    "dreckig"
+  ],
+  "açık": [
+    "geöffnet",
+    "auf",
+    "offen",
+    "klar",
+    "hell",
+    "deutlich",
+    "geöffnet"
+  ],
+  "kapalı": [
+    "zu",
+    "zu",
+    "bewölkt"
+  ],
+  "ılık": [
+    "lauwarm"
+  ],
+  "doğru": [
+    "korrekt",
+    "wahr",
+    "Richtig",
+    "wahr",
+    "korrekt",
+    "Genau"
+  ],
+  "sürmek": [
+    "lenken"
+  ],
+  "koşmak": [
+    "rennen",
+    "joggen"
+  ],
+  "söylemek": [
+    "sprechen",
+    "erzählen"
+  ],
+  "düşünmek": [
+    "überlegen"
+  ],
+  "ihtiyaç duymak": [
+    "benötigen"
+  ],
+  "ağlamak": [
+    "heulen"
+  ],
+  "kapatmak": [
+    "ausschalten",
+    "ausmachen"
+  ],
+  "buluşmak": [
+    "sich treffen"
+  ],
+  "uçak": [
+    "der Flieger"
+  ],
+  "durak": [
+    "die Station",
+    "die Bushaltestelle",
+    "die Bushaltestelle",
+    "die Station"
+  ],
+  "bina": [
+    "das Haus",
+    "der Bau"
+  ],
+  "şato": [
+    "die Burg"
+  ],
+  "polis": [
+    "der Polizist",
+    "die Polizistin"
+  ],
+  "fabrika": [
+    "das Werk"
+  ],
+  "plaj": [
+    "die Küste"
+  ],
+  "fırtına": [
+    "das Gewitter"
+  ],
+  "duvar": [
+    "die Mauer"
+  ],
+  "zemin": [
+    "der Fußboden",
+    "der Grund"
+  ],
+  "perde": [
+    "die Gardine"
+  ],
+  "kalorifer": [
+    "der Heizkörper"
+  ],
+  "ceket": [
+    "das Sakko"
+  ],
+  "kazak": [
+    "der Pulli"
+  ],
+  "şapka": [
+    "die Mütze",
+    "die Kappe"
+  ],
+  "şemsiye": [
+    "der Schirm"
+  ],
+  "çorap": [
+    "der Strumpf",
+    "die Strümpfe"
+  ],
+  "iş": [
+    "der Job",
+    "die Beschäftigung"
+  ],
+  "görev": [
+    "die Pflicht"
+  ],
+  "müşteri": [
+    "die Kundin"
+  ],
+  "satıcı": [
+    "die Verkäuferin"
+  ],
+  "aşçı": [
+    "die Köchin"
+  ],
+  "garson": [
+    "die Kellnerin"
+  ],
+  "misafir": [
+    "der Besucher"
+  ],
+  "kutlama": [
+    "die Party"
+  ],
+  "takım": [
+    "das Team"
+  ],
+  "gezi": [
+    "die Tour"
+  ],
+  "son": [
+    "der Schluss"
+  ],
+  "başlangıç": [
+    "der Start",
+    "der Anfang",
+    "der Beginn",
+    "der Start"
+  ],
+  "yardım": [
+    "die Unterstützung"
+  ],
+  "hareket etmek": [
+    "losfahren"
+  ],
+  "almak": [
+    "kriegen"
+  ],
+  "ödünç vermek": [
+    "ausleihen",
+    "verleihen"
+  ],
+  "kullanmak": [
+    "nutzen",
+    "gebrauchen",
+    "anwenden"
+  ],
+  "zıplamak": [
+    "hüpfen"
+  ],
+  "basmak": [
+    "schieben"
+  ],
+  "çalmak": [
+    "klauen"
+  ],
+  "geniş": [
+    "weit"
+  ],
+  "uzak": [
+    "fern",
+    "entfernt"
+  ],
+  "yakın": [
+    "nahe"
+  ],
+  "kalın": [
+    "fett"
+  ],
+  "ince": [
+    "schlank",
+    "fein"
+  ],
+  "güçlü": [
+    "kräftig"
+  ],
+  "güçsüz": [
+    "kraftlos"
+  ],
+  "karanlık": [
+    "finster"
+  ],
+  "rahat": [
+    "komfortabel",
+    "gemütlich"
+  ],
+  "ünlü": [
+    "bekannt",
+    "prominent"
+  ],
+  "hazır": [
+    "bereit"
+  ],
+  "yalnız": [
+    "alleine",
+    "einsam"
+  ],
+  "birlikte": [
+    "miteinander",
+    "gemeinsam",
+    "zusammen",
+    "miteinander"
+  ],
+  "hemen": [
+    "gleich"
+  ],
+  "yakında": [
+    "demnächst"
+  ],
+  "banka hesabı": [
+    "das Bankkonto"
+  ],
+  "anlam": [
+    "der Sinn"
+  ],
+  "kural": [
+    "die Vorschrift"
+  ],
+  "suç": [
+    "die Straftat",
+    "die Schuld",
+    "das Delikt"
+  ],
+  "tanık": [
+    "die Zeugin"
+  ],
+  "gerçek": [
+    "die Realität",
+    "die Wirklichkeit"
+  ],
+  "konuşma": [
+    "die Unterhaltung",
+    "die Rede"
+  ],
+  "öğüt": [
+    "der Tipp",
+    "die Empfehlung"
+  ],
+  "öneri": [
+    "das Angebot"
+  ],
+  "yayın": [
+    "das Programm"
+  ],
+  "seyirci": [
+    "das Publikum",
+    "die Zuschauerin"
+  ],
+  "oyuncu": [
+    "die Schauspielerin",
+    "der Spieler"
+  ],
+  "sanatçı": [
+    "die Künstlerin"
+  ],
+  "yazar": [
+    "die Autorin",
+    "die Schriftstellerin"
+  ],
+  "hikaye": [
+    "die Erzählung"
+  ],
+  "sel": [
+    "das Hochwasser",
+    "die Flut"
+  ],
+  "elektrik": [
+    "die Elektrizität"
+  ],
+  "manzara": [
+    "die Aussicht",
+    "der Ausblick"
+  ],
+  "emeklilik": [
+    "der Ruhestand"
+  ],
+  "zahmet": [
+    "die Anstrengung"
+  ],
+  "evlilik": [
+    "die Heirat"
+  ],
+  "ergen": [
+    "der Teenager"
+  ],
+  "yara": [
+    "die Verletzung"
+  ],
+  "alet": [
+    "das Instrument",
+    "das Gerät",
+    "das Instrument"
+  ],
+  "ekran": [
+    "der Monitor",
+    "das Display",
+    "der Monitor",
+    "das Display"
+  ],
+  "dosya": [
+    "das Dokument",
+    "die Akte",
+    "die Akte",
+    "der Ordner"
+  ],
+  "fark etmek": [
+    "erkennen"
+  ],
+  "sahip olmak": [
+    "haben",
+    "haben",
+    "besitzen"
+  ],
+  "yazdırmak": [
+    "ausdrucken"
+  ],
+  "yetiştirmek": [
+    "großziehen"
+  ],
+  "takip etmek": [
+    "verfolgen"
+  ],
+  "hissetmek": [
+    "spüren",
+    "empfinden"
+  ],
+  "kurmak": [
+    "aufbauen"
+  ],
+  "iyileştirmek": [
+    "behandeln",
+    "heilen",
+    "optimieren"
+  ],
+  "silmek": [
+    "wischen",
+    "entfernen"
+  ],
+  "meydana gelmek": [
+    "sich ereignen",
+    "vorkommen",
+    "passieren",
+    "geschehen",
+    "vorkommen",
+    "entstehen",
+    "erfolgen"
+  ],
+  "kaydetmek": [
+    "aufnehmen",
+    "sichern"
+  ],
+  "değiştirmek": [
+    "ändern",
+    "wechseln",
+    "tauschen"
+  ],
+  "saklamak": [
+    "verbergen"
+  ],
+  "seçmek": [
+    "auswählen",
+    "aussuchen"
+  ],
+  "uyandırmak": [
+    "aufwecken"
+  ],
+  "yok etmek": [
+    "vernichten"
+  ],
+  "ciddi": [
+    "ernsthaft",
+    "seriös",
+    "ernst",
+    "schwerwiegend",
+    "schlimm",
+    "ernsthaft",
+    "seriös"
+  ],
+  "adil": [
+    "fair"
+  ],
+  "harika": [
+    "toll",
+    "wunderbar",
+    "super",
+    "fantastisch",
+    "prima"
+  ],
+  "akıllı": [
+    "schlau",
+    "intelligent"
+  ],
+  "cesur": [
+    "tapfer"
+  ],
+  "gergin": [
+    "angespannt",
+    "aufgeregt"
+  ],
+  "sadık": [
+    "loyal"
+  ],
+  "deli": [
+    "wahnsinnig",
+    "irre"
+  ],
+  "değerli": [
+    "kostbar"
+  ],
+  "öfkeli": [
+    "zornig",
+    "böse",
+    "sauer"
+  ],
+  "ayrıca": [
+    "zudem",
+    "darüber hinaus",
+    "zusätzlich"
+  ],
+  "nihayet": [
+    "schließlich"
+  ],
+  "normalde": [
+    "eigentlich",
+    "meistens",
+    "gewöhnlich"
+  ],
+  "yaklaşık": [
+    "etwa",
+    "circa",
+    "rund"
+  ],
+  "gerçekten": [
+    "wirklich",
+    "echt"
+  ],
+  "ilerleme": [
+    "die Entwicklung"
+  ],
+  "değişim": [
+    "die Änderung"
+  ],
+  "değişiklik": [
+    "die Änderung"
+  ],
+  "adaletsizlik": [
+    "das Unrecht"
+  ],
+  "oylama": [
+    "die Wahl"
+  ],
+  "vatandaş": [
+    "der Staatsbürger",
+    "die Bürgerin",
+    "der Staatsangehörige"
+  ],
+  "milletvekili": [
+    "die Abgeordnete"
+  ],
+  "iktidar": [
+    "die Regierung"
+  ],
+  "eğitim": [
+    "die Ausbildung"
+  ],
+  "servet": [
+    "der Reichtum"
+  ],
+  "gider": [
+    "die Kosten"
+  ],
+  "gelir": [
+    "die Einnahmen",
+    "der Verdienst"
+  ],
+  "şirket": [
+    "die Firma",
+    "der Betrieb",
+    "der Konzern"
+  ],
+  "mal": [
+    "das Produkt",
+    "das Gut"
+  ],
+  "üretim": [
+    "die Produktion",
+    "die Produktion"
+  ],
+  "sipariş": [
+    "die Bestellung"
+  ],
+  "niyet": [
+    "das Vorhaben"
+  ],
+  "iddia": [
+    "die These"
+  ],
+  "tehdit": [
+    "die Drohung"
+  ],
+  "küresel ısınma": [
+    "die globale Erwärmung"
+  ],
+  "kuraklık": [
+    "die Trockenheit"
+  ],
+  "tarım": [
+    "die Agrarwirtschaft"
+  ],
+  "yük": [
+    "die Last"
+  ],
+  "cesaret": [
+    "die Tapferkeit"
+  ],
+  "merak": [
+    "die Neugierde"
+  ],
+  "kıskançlık": [
+    "der Neid"
+  ],
+  "öfke": [
+    "der Zorn",
+    "der Ärger"
+  ],
+  "acıma": [
+    "das Mitgefühl"
+  ],
+  "rol model": [
+    "das Idol"
+  ],
+  "yetenek": [
+    "die Fähigkeit",
+    "das Talent",
+    "die Begabung",
+    "das Können",
+    "die Kompetenz"
+  ],
+  "kişilik": [
+    "der Charakter"
+  ],
+  "takdir etmek": [
+    "schätzen",
+    "würdigen"
+  ],
+  "uygulamak": [
+    "durchführen",
+    "anwenden",
+    "durchführen",
+    "ausführen",
+    "realisieren"
+  ],
+  "ifade etmek": [
+    "äußern",
+    "formulieren"
+  ],
+  "istismar etmek": [
+    "ausbeuten",
+    "missbrauchen"
+  ],
+  "başvuruda bulunmak": [
+    "einen Antrag stellen"
+  ],
+  "tehdit etmek": [
+    "drohen"
+  ],
+  "serbest bırakmak": [
+    "freilassen"
+  ],
+  "karşılaşmak": [
+    "treffen"
+  ],
+  "ilgilendirmek": [
+    "angehen"
+  ],
+  "dolandırmak": [
+    "täuschen"
+  ],
+  "tercih etmek": [
+    "vorziehen",
+    "präferieren"
+  ],
+  "katlanmak": [
+    "aushalten"
+  ],
+  "genişletmek": [
+    "ausweiten",
+    "ausdehnen"
+  ],
+  "üretmek": [
+    "produzieren",
+    "produzieren",
+    "erzeugen",
+    "fertigen",
+    "anfertigen"
+  ],
+  "talep etmek": [
+    "verlangen",
+    "fordern",
+    "verlangen",
+    "beantragen",
+    "anfordern"
+  ],
+  "kaçmak": [
+    "flüchten",
+    "weglaufen"
+  ],
+  "yönetmek": [
+    "leiten",
+    "verwalten"
+  ],
+  "üzerine düşünmek": [
+    "überlegen"
+  ],
+  "zarar vermek": [
+    "schädigen",
+    "beschädigen"
+  ],
+  "kontrol etmek": [
+    "kontrollieren",
+    "prüfen"
+  ],
+  "yarıda kesmek": [
+    "abbrechen"
+  ],
+  "işlemek": [
+    "bearbeiten"
+  ],
+  "ertelemek": [
+    "aufschieben",
+    "vertagen"
+  ],
+  "dağıtmak": [
+    "austeilen"
+  ],
+  "temsil etmek": [
+    "repräsentieren"
+  ],
+  "gerçekleştirmek": [
+    "realisieren",
+    "umsetzen"
+  ],
+  "affetmek": [
+    "vergeben",
+    "entschuldigen"
+  ],
+  "aynı fikirde olmak": [
+    "einverstanden sein"
+  ],
+  "bağımlı": [
+    "süchtig"
+  ],
+  "yorucu": [
+    "ermüdend"
+  ],
+  "mükemmel": [
+    "perfekt",
+    "hervorragend",
+    "exzellent"
+  ],
+  "olağanüstü": [
+    "außerordentlich",
+    "ungewöhnlich"
+  ],
+  "önemli": [
+    "bedeutsam",
+    "wesentlich",
+    "bedeutend",
+    "wesentlich",
+    "bedeutsam"
+  ],
+  "acil": [
+    "eilig"
+  ],
+  "eşsiz": [
+    "einmalig"
+  ],
+  "aynı anda": [
+    "zugleich",
+    "zeitgleich"
+  ],
+  "inandırıcı": [
+    "überzeugend"
+  ],
+  "acımasız": [
+    "brutal",
+    "gnadenlos"
+  ],
+  "şiddetli": [
+    "stark",
+    "gewaltig"
+  ],
+  "şüpheci": [
+    "skeptisch"
+  ],
+  "besbelli": [
+    "offenbar",
+    "klar",
+    "deutlich"
+  ],
+  "tuhaf": [
+    "komisch",
+    "sonderbar",
+    "eigenartig"
+  ],
+  "mantıklı": [
+    "vernünftig",
+    "logisch"
+  ],
+  "özenli": [
+    "vorsichtig",
+    "aufmerksam"
+  ],
+  "sürekli": [
+    "dauernd",
+    "andauernd",
+    "kontinuierlich"
+  ],
+  "sorumlu": [
+    "zuständig"
+  ],
+  "boşuna": [
+    "umsonst"
+  ],
+  "çok sayıda": [
+    "viele"
+  ],
+  "ancak": [
+    "aber",
+    "allerdings",
+    "doch"
+  ],
+  "takdir": [
+    "die Wertschätzung"
+  ],
+  "görüş": [
+    "die Meinung",
+    "die Ansicht"
+  ],
+  "boyut": [
+    "der Umfang",
+    "die Dimension"
+  ],
+  "ifade": [
+    "der Ausdruck"
+  ],
+  "ayrımcılık": [
+    "die Diskriminierung"
+  ],
+  "çaba": [
+    "die Bemühung",
+    "die Mühe",
+    "die Anstrengung"
+  ],
+  "tutum": [
+    "die Haltung"
+  ],
+  "soruşturma": [
+    "die Untersuchung"
+  ],
+  "terim": [
+    "der Fachausdruck",
+    "der Begriff",
+    "der Terminus"
+  ],
+  "yasama": [
+    "die Legislative"
+  ],
+  "denge": [
+    "die Balance"
+  ],
+  "temel": [
+    "die Basis",
+    "das Fundament",
+    "fundamental",
+    "wesentlich"
+  ],
+  "engel": [
+    "die Barriere",
+    "das Hemmnis",
+    "das Hindernis",
+    "die Barriere",
+    "die Behinderung"
+  ],
+  "uçurum": [
+    "der Abgrund"
+  ],
+  "özellik": [
+    "die Eigenschaft",
+    "das Merkmal",
+    "die Besonderheit",
+    "die Qualität"
+  ],
+  "eğilim": [
+    "der Trend"
+  ],
+  "deyim": [
+    "die Redensart",
+    "das Idiom"
+  ],
+  "olumsuz yan": [
+    "der Nachteil"
+  ],
+  "ağırlık noktası": [
+    "der Fokus"
+  ],
+  "düşünce": [
+    "der Gedanke"
+  ],
+  "ortam": [
+    "die Umgebung",
+    "die Atmosphäre"
+  ],
+  "zulüm": [
+    "die Tyrannei"
+  ],
+  "tahmin": [
+    "die Schätzung"
+  ],
+  "başarısızlık": [
+    "der Misserfolg",
+    "das Scheitern"
+  ],
+  "çekince": [
+    "das Bedenken",
+    "die Bedenken"
+  ],
+  "öncelik": [
+    "die Priorität"
+  ],
+  "dünya görüşü": [
+    "die Weltanschauung"
+  ],
+  "yıkım": [
+    "die Vernichtung"
+  ],
+  "onay": [
+    "die Einwilligung",
+    "das Einverständnis"
+  ],
+  "türetmek": [
+    "herleiten"
+  ],
+  "teşvik etmek": [
+    "motivieren",
+    "ermutigen",
+    "ermutigen",
+    "motivieren",
+    "anregen"
+  ],
+  "aydınlatmak": [
+    "informieren"
+  ],
+  "sürdürmek": [
+    "fortsetzen",
+    "fortführen",
+    "weiterführen"
+  ],
+  "icra etmek": [
+    "praktizieren"
+  ],
+  "niyet etmek": [
+    "vorhaben",
+    "bezwecken"
+  ],
+  "kayırmak": [
+    "bevorzugen",
+    "bevorteilen"
+  ],
+  "kusur bulmak": [
+    "kritisieren"
+  ],
+  "ortadan kaldırmak": [
+    "beheben",
+    "entfernen",
+    "abschaffen"
+  ],
+  "inkar etmek": [
+    "leugnen",
+    "abstreiten"
+  ],
+  "riayet etmek": [
+    "beachten",
+    "befolgen"
+  ],
+  "başlatmak": [
+    "starten"
+  ],
+  "kavramak": [
+    "begreifen",
+    "verstehen"
+  ],
+  "tartışmak": [
+    "diskutieren",
+    "besprechen",
+    "debattieren"
+  ],
+  "belirlemek": [
+    "bestimmen"
+  ],
+  "sebep olmak": [
+    "auslösen",
+    "verursachen",
+    "führen zu"
+  ],
+  "engellemek": [
+    "behindern",
+    "abhalten",
+    "hindern",
+    "blockieren",
+    "behindern",
+    "abhalten",
+    "vorbeugen"
+  ],
+  "hiçe saymak": [
+    "ignorieren"
+  ],
+  "şekillendirmek": [
+    "formen",
+    "gestalten"
+  ],
+  "gözetlemek": [
+    "beobachten",
+    "beaufsichtigen"
+  ],
+  "küçümsemek": [
+    "bagatellisieren",
+    "herunterspielen"
+  ],
+  "azaltmak": [
+    "reduzieren",
+    "vermindern",
+    "mindern"
+  ],
+  "önlem almak": [
+    "vorsorgen"
+  ],
+  "numara yapmak": [
+    "so tun als ob"
+  ],
+  "yansıtmak": [
+    "spiegeln",
+    "reflektieren"
+  ],
+  "itiraf etmek": [
+    "gestehen",
+    "eingestehen",
+    "beichten"
+  ],
+  "edinmek": [
+    "erwerben"
+  ],
+  "etki etmek": [
+    "wirken"
+  ],
+  "aydınlatıcı": [
+    "informativ"
+  ],
+  "endişe verici": [
+    "besorgniserregend",
+    "beunruhigend"
+  ],
+  "dikkate değer": [
+    "beachtlich",
+    "erwähnenswert"
+  ],
+  "şüpheli": [
+    "zweifelhaft",
+    "verdächtig",
+    "dubios"
+  ],
+  "yaygın": [
+    "verbreitet",
+    "weit verbreitet",
+    "üblich"
+  ],
+  "elverişli": [
+    "passend"
+  ],
+  "geleneksel": [
+    "traditionell",
+    "konventionell"
+  ],
+  "yanıltıcı": [
+    "täuschend"
+  ],
+  "çok anlamlı": [
+    "vieldeutig",
+    "doppeldeutig"
+  ],
+  "neredeyse": [
+    "fast",
+    "beinahe"
+  ],
+  "hukuka aykırı": [
+    "illegal",
+    "gesetzwidrig"
+  ],
+  "nesnel": [
+    "objektiv",
+    "neutral"
+  ],
+  "tutarlı": [
+    "konsequent",
+    "kohärent",
+    "stimmig"
+  ],
+  "yetersiz": [
+    "ungenügend",
+    "mangelhaft"
+  ],
+  "bağlayıcı": [
+    "bindend"
+  ],
+  "karşılaştırılabilir": [
+    "ähnlich"
+  ],
+  "geçici": [
+    "temporär",
+    "zeitweilig",
+    "provisorisch",
+    "vorübergehend",
+    "provisorisch",
+    "temporär"
+  ],
+  "ister istemez": [
+    "notgedrungen",
+    "unweigerlich"
+  ],
+  "aynı şekilde": [
+    "genauso",
+    "ebenfalls",
+    "gleichfalls"
+  ],
+  "bununla birlikte": [
+    "allerdings",
+    "dennoch",
+    "trotzdem"
+  ],
+  "ilişkin": [
+    "über",
+    "betreffend"
+  ],
+  "özellikle": [
+    "besonders",
+    "vor allem"
+  ],
+  "yalnızca": [
+    "nur",
+    "bloß",
+    "ausschließlich"
+  ],
+  "selam": [
+    "hi",
+    "hey",
+    "grüß dich",
+    "servus"
+  ],
+  "güle güle": [
+    "ciao",
+    "auf Wiedersehen"
+  ],
+  "iyi günler dilerim": [
+    "guten Tag",
+    "einen schönen Tag noch",
+    "einen schönen Tag"
+  ],
+  "bir dakika": [
+    "einen Augenblick",
+    "eine Minute",
+    "einen Moment",
+    "Moment"
+  ],
+  "tuvalet nerede": [
+    "wo ist das Klo",
+    "wo ist das WC"
+  ],
+  "üşüyorum": [
+    "ich friere"
+  ],
+  "önemli değil": [
+    "nicht so schlimm",
+    "ist nicht schlimm",
+    "kein Problem"
+  ],
+  "hoşuma gidiyor": [
+    "es gefällt mir",
+    "gefällt mir"
+  ],
+  "dikkat et": [
+    "Achtung"
+  ],
+  "kaç yaşındasın": [
+    "wie alt sind Sie"
+  ],
+  "ne yapıyorsun": [
+    "was machen Sie",
+    "was tust du"
+  ],
+  "iyi fikir": [
+    "eine gute Idee"
+  ],
+  "türkiye'den geliyorum": [
+    "ich bin aus der Türkei"
+  ],
+  "daire": [
+    "das Apartment",
+    "das Appartement"
+  ],
+  "ev": [
+    "das Heim"
+  ],
+  "oda": [
+    "der Raum"
+  ],
+  "kapı": [
+    "das Tor"
+  ],
+  "kalem": [
+    "der Kugelschreiber",
+    "der Bleistift",
+    "der Kuli",
+    "der Füller"
+  ],
+  "çanta": [
+    "die Handtasche",
+    "der Rucksack"
+  ],
+  "öğretmen": [
+    "die Lehrerin"
+  ],
+  "öğrenci": [
+    "die Schülerin",
+    "der Student",
+    "die Studentin"
+  ],
+  "dil": [
+    "die Zunge"
+  ],
+  "kelime": [
+    "die Vokabel"
+  ],
+  "anne": [
+    "die Mama",
+    "die Mutti"
+  ],
+  "baba": [
+    "der Papa",
+    "der Vati"
+  ],
+  "çocuk": [
+    "der Junge"
+  ],
+  "arkadaş": [
+    "die Freundin",
+    "der Kumpel"
+  ],
+  "kadın": [
+    "die Dame"
+  ],
+  "erkek": [
+    "der Junge",
+    "der Herr"
+  ],
+  "isim": [
+    "der Vorname",
+    "das Nomen",
+    "das Substantiv"
+  ],
+  "meyve": [
+    "die Frucht",
+    "die Früchte"
+  ],
+  "araba": [
+    "der Wagen",
+    "das Fahrzeug",
+    "der PKW"
+  ],
+  "tren": [
+    "die Bahn"
+  ],
+  "otobüs": [
+    "der Autobus"
+  ],
+  "bisiklet": [
+    "das Rad"
+  ],
+  "tren istasyonu": [
+    "die Bahnstation"
+  ],
+  "cadde": [
+    "die Allee"
+  ],
+  "ülke": [
+    "der Staat"
+  ],
+  "sabah": [
+    "morgens",
+    "der Vormittag"
+  ],
+  "akşam": [
+    "abends"
+  ],
+  "saat": [
+    "die Stunde"
+  ],
+  "şimdi": [
+    "nun",
+    "gerade"
+  ],
+  "güzel": [
+    "hübsch",
+    "wunderschön"
+  ],
+  "büyük": [
+    "riesig"
+  ],
+  "küçük": [
+    "winzig"
+  ],
+  "iyi": [
+    "prima"
+  ],
+  "kötü": [
+    "schlimm",
+    "böse"
+  ],
+  "eski": [
+    "veraltet",
+    "antik"
+  ],
+  "sıcak": [
+    "warm"
+  ],
+  "soğuk": [
+    "kühl"
+  ],
+  "pahalı": [
+    "kostspielig"
+  ],
+  "ucuz": [
+    "preiswert"
+  ],
+  "hızlı": [
+    "rasch",
+    "flott",
+    "zügig"
+  ],
+  "yorgun": [
+    "erschöpft"
+  ],
+  "gitmek": [
+    "fahren",
+    "laufen",
+    "weggehen"
+  ],
+  "gelmek": [
+    "ankommen"
+  ],
+  "yemek": [
+    "das Essen",
+    "speisen",
+    "die Mahlzeit",
+    "das Gericht"
+  ],
+  "uyumak": [
+    "einschlafen"
+  ],
+  "konuşmak": [
+    "reden",
+    "sich unterhalten"
+  ],
+  "öğrenmek": [
+    "erfahren"
+  ],
+  "çalışmak": [
+    "lernen",
+    "funktionieren",
+    "jobben"
+  ],
+  "oturmak": [
+    "sitzen",
+    "sich setzen",
+    "sich hinsetzen"
+  ],
+  "satın almak": [
+    "einkaufen",
+    "erwerben"
+  ],
+  "yemek yapmak": [
+    "Essen machen"
+  ],
+  "sormak": [
+    "sich erkundigen"
+  ],
+  "cevap vermek": [
+    "beantworten",
+    "erwidern",
+    "entgegnen"
+  ],
+  "sevmek": [
+    "mögen",
+    "gernhaben",
+    "liebhaben"
+  ],
+  "açmak": [
+    "einschalten",
+    "anmachen",
+    "eröffnen",
+    "aufschließen"
+  ],
+  "yapmak": [
+    "erledigen",
+    "durchführen"
+  ],
+  "burada": [
+    "da"
+  ],
+  "çok": [
+    "sehr",
+    "viele"
+  ],
+  "az": [
+    "ein bisschen",
+    "wenige"
+  ],
+  "her zaman": [
+    "jederzeit",
+    "stets",
+    "ständig"
+  ],
+  "asla": [
+    "keinesfalls",
+    "nimmer"
+  ],
+  "seyahat": [
+    "die Fahrt",
+    "der Trip",
+    "der Ausflug"
+  ],
+  "havalimanı": [
+    "der Airport"
+  ],
+  "bilet": [
+    "die Karte",
+    "der Fahrschein",
+    "die Eintrittskarte"
+  ],
+  "tatil": [
+    "die Ferien",
+    "der Feiertag"
+  ],
+  "konaklama": [
+    "die Übernachtung",
+    "der Aufenthalt"
+  ],
+  "bagaj": [
+    "der Kofferraum"
+  ],
+  "kalkış": [
+    "der Abflug",
+    "der Start"
+  ],
+  "varış": [
+    "die Anreise"
+  ],
+  "kimlik": [
+    "die Identität"
+  ],
+  "doktor": [
+    "der Doktor",
+    "die Ärztin",
+    "der Mediziner"
+  ],
+  "hastane": [
+    "die Klinik",
+    "das Spital",
+    "das Hospital"
+  ],
+  "ilaç": [
+    "die Medizin",
+    "das Arzneimittel",
+    "die Arznei",
+    "das Mittel"
+  ],
+  "ağrı": [
+    "die Schmerzen"
+  ],
+  "ateş": [
+    "das Feuer"
+  ],
+  "soğuk algınlığı": [
+    "der Schnupfen",
+    "die Grippe"
+  ],
+  "randevu": [
+    "die Verabredung",
+    "das Date"
+  ],
+  "karın": [
+    "der Magen"
+  ],
+  "parmak": [
+    "der Zeh"
+  ],
+  "meslek": [
+    "der Job"
+  ],
+  "iş arkadaşı": [
+    "die Kollegin",
+    "der Arbeitskollege",
+    "der Mitarbeiter"
+  ],
+  "patron": [
+    "der Boss",
+    "der Arbeitgeber",
+    "der Vorgesetzte",
+    "die Chefin"
+  ],
+  "fiyat": [
+    "die Kosten"
+  ],
+  "beden": [
+    "der Körper",
+    "der Leib"
+  ],
+  "giysi": [
+    "die Klamotten",
+    "die Kleider",
+    "das Kleid",
+    "die Bekleidung"
+  ],
+  "palto": [
+    "die Jacke"
+  ],
+  "dolap": [
+    "der Kleiderschrank"
+  ],
+  "merdiven": [
+    "die Leiter",
+    "die Stufe"
+  ],
+  "asansör": [
+    "der Lift"
+  ],
+  "hava": [
+    "die Luft"
+  ],
+  "ilkbahar": [
+    "das Frühjahr"
+  ],
+  "dağ": [
+    "das Gebirge"
+  ],
+  "deniz": [
+    "die See",
+    "der Ozean"
+  ],
+  "nehir": [
+    "der Strom"
+  ],
+  "hediye": [
+    "das Präsent"
+  ],
+  "düğün": [
+    "die Hochzeitsfeier",
+    "die Trauung",
+    "die Heirat"
+  ],
+  "mesaj": [
+    "die Mitteilung",
+    "die Botschaft",
+    "die SMS"
+  ],
+  "sınav": [
+    "die Klausur",
+    "das Examen",
+    "der Test",
+    "die Klassenarbeit"
+  ],
+  "ödev": [
+    "die Aufgabe",
+    "die Hausaufgaben"
+  ],
+  "hata": [
+    "der Irrtum"
+  ],
+  "mola": [
+    "die Rast"
+  ],
+  "anlamak": [
+    "begreifen",
+    "kapieren"
+  ],
+  "yardım etmek": [
+    "unterstützen"
+  ],
+  "ödemek": [
+    "begleichen"
+  ],
+  "denemek": [
+    "versuchen",
+    "ausprobieren",
+    "testen"
+  ],
+  "telefon etmek": [
+    "telefonieren"
+  ],
+  "beklemek": [
+    "abwarten",
+    "erwarten"
+  ],
+  "başlamak": [
+    "starten",
+    "losgehen",
+    "loslegen"
+  ],
+  "bitmek": [
+    "zu Ende gehen",
+    "vorbei sein",
+    "ausgehen"
+  ],
+  "kalkmak": [
+    "abfahren"
+  ],
+  "alışveriş yapmak": [
+    "shoppen"
+  ],
+  "toplamak": [
+    "sammeln",
+    "ordnen",
+    "addieren",
+    "pflücken"
+  ],
+  "temizlemek": [
+    "reinigen",
+    "säubern",
+    "sauber machen"
+  ],
+  "kazanmak": [
+    "verdienen",
+    "siegen"
+  ],
+  "taşımak": [
+    "transportieren",
+    "befördern"
+  ],
+  "getirmek": [
+    "holen",
+    "mitbringen",
+    "herbringen"
+  ],
+  "tehlikeli": [
+    "riskant"
+  ],
+  "hasta": [
+    "der Patient",
+    "der Kranke"
+  ],
+  "kolay": [
+    "simpel"
+  ],
+  "zor": [
+    "kompliziert",
+    "hart"
+  ],
+  "sessiz": [
+    "ruhig",
+    "still",
+    "schweigsam"
+  ],
+  "arkadaş canlısı": [
+    "kontaktfreudig",
+    "gesellig",
+    "nett"
+  ],
+  "üzgün": [
+    "unglücklich",
+    "betrübt"
+  ],
+  "mutlu": [
+    "froh",
+    "fröhlich"
+  ],
+  "sıkıcı": [
+    "öde"
+  ],
+  "belki": [
+    "möglicherweise",
+    "eventuell"
+  ],
+  "bazen": [
+    "ab und zu",
+    "ab und an",
+    "gelegentlich",
+    "hin und wieder"
+  ],
+  "deneyim": [
+    "das Erlebnis"
+  ],
+  "özgeçmiş": [
+    "der CV",
+    "die Biografie"
+  ],
+  "iş görüşmesi": [
+    "das Bewerbungsgespräch",
+    "das Jobinterview",
+    "das Interview"
+  ],
+  "meslek eğitimi": [
+    "die Berufsausbildung",
+    "die Lehre"
+  ],
+  "üniversite eğitimi": [
+    "das Universitätsstudium",
+    "das Hochschulstudium"
+  ],
+  "maaş": [
+    "der Lohn",
+    "das Einkommen",
+    "der Verdienst"
+  ],
+  "sözleşme": [
+    "der Kontrakt",
+    "die Vereinbarung"
+  ],
+  "fesih": [
+    "die Auflösung"
+  ],
+  "çalışan": [
+    "der Arbeiter",
+    "der Angestellte",
+    "der Mitarbeiter",
+    "der Beschäftigte"
+  ],
+  "karar": [
+    "der Beschluss",
+    "das Urteil"
+  ],
+  "fikir": [
+    "die Idee",
+    "die Ansicht",
+    "der Gedanke"
+  ],
+  "çevre": [
+    "die Umgebung",
+    "das Umfeld"
+  ],
+  "çevre kirliliği": [
+    "die Verschmutzung"
+  ],
+  "toplum": [
+    "die Gemeinschaft"
+  ],
+  "seçim": [
+    "die Auswahl",
+    "die Wahlen"
+  ],
+  "memleket": [
+    "das Heimatland",
+    "das Vaterland"
+  ],
+  "alışkanlık": [
+    "die Angewohnheit"
+  ],
+  "ilişki": [
+    "die Relation",
+    "das Verhältnis"
+  ],
+  "güven": [
+    "die Zuversicht"
+  ],
+  "kavga": [
+    "der Kampf",
+    "die Schlägerei",
+    "der Zank",
+    "die Prügelei"
+  ],
+  "hedef": [
+    "die Absicht",
+    "der Zweck",
+    "das Vorhaben"
+  ],
+  "korku": [
+    "die Furcht"
+  ],
+  "duygu": [
+    "die Emotion",
+    "die Empfindung"
+  ],
+  "şimdiki zaman": [
+    "das Präsens"
+  ],
+  "fark": [
+    "die Differenz",
+    "die Unterscheidung"
+  ],
+  "olanak": [
+    "die Gelegenheit",
+    "die Chance"
+  ],
+  "reklam": [
+    "die Reklame",
+    "die Anzeige"
+  ],
+  "dergi": [
+    "das Magazin",
+    "das Journal",
+    "die Illustrierte"
+  ],
+  "rapor": [
+    "der Report",
+    "die Reportage"
+  ],
+  "gecikme": [
+    "die Verzögerung"
+  ],
+  "trafik sıkışıklığı": [
+    "der Verkehrsstau"
+  ],
+  "makbuz": [
+    "der Beleg",
+    "der Bon",
+    "die Rechnung"
+  ],
+  "indirim": [
+    "die Ermäßigung",
+    "der Nachlass",
+    "der Preisnachlass",
+    "die Reduzierung"
+  ],
+  "form": [
+    "das Antragsformular"
+  ],
+  "kullanım kılavuzu": [
+    "die Bedienungsanleitung",
+    "die Anleitung",
+    "das Handbuch"
+  ],
+  "tüketici": [
+    "der Konsument"
+  ],
+  "hastalık": [
+    "die Erkrankung"
+  ],
+  "başvurmak": [
+    "beantragen"
+  ],
+  "istifa etmek": [
+    "zurücktreten"
+  ],
+  "karar vermek": [
+    "entscheiden",
+    "beschließen"
+  ],
+  "önermek": [
+    "anbieten",
+    "raten"
+  ],
+  "tavsiye etmek": [
+    "raten"
+  ],
+  "tarif etmek": [
+    "schildern",
+    "darstellen",
+    "erklären"
+  ],
+  "şikayet etmek": [
+    "klagen",
+    "beklagen",
+    "reklamieren"
+  ],
+  "ilgilenmek": [
+    "sich interessieren",
+    "sich beschäftigen"
+  ],
+  "kızmak": [
+    "sich aufregen",
+    "schimpfen",
+    "wütend werden"
+  ],
+  "söz vermek": [
+    "zusagen"
+  ],
+  "yalan söylemek": [
+    "schwindeln"
+  ],
+  "izin vermek": [
+    "genehmigen",
+    "gestatten",
+    "zulassen",
+    "lassen"
+  ],
+  "yasaklamak": [
+    "untersagen"
+  ],
+  "ulaşmak": [
+    "ankommen",
+    "gelangen"
+  ],
+  "gerçekleşmek": [
+    "passieren",
+    "geschehen",
+    "erfolgen",
+    "sich ereignen"
+  ],
+  "israf etmek": [
+    "vergeuden"
+  ],
+  "biriktirmek": [
+    "sammeln",
+    "ansparen"
+  ],
+  "korumak": [
+    "beschützen",
+    "behüten",
+    "erhalten"
+  ],
+  "büyümek": [
+    "aufwachsen",
+    "größer werden"
+  ],
+  "çevirmek": [
+    "drehen",
+    "dolmetschen",
+    "umdrehen"
+  ],
+  "harcamak": [
+    "aufwenden"
+  ],
+  "kabul etmek": [
+    "akzeptieren",
+    "zustimmen",
+    "zusagen"
+  ],
+  "dürüst": [
+    "aufrichtig"
+  ],
+  "güvenilir": [
+    "vertrauenswürdig",
+    "verlässlich",
+    "glaubwürdig",
+    "seriös"
+  ],
+  "meraklı": [
+    "interessiert"
+  ],
+  "kibar": [
+    "freundlich",
+    "nett"
+  ],
+  "bağımsız": [
+    "unabhängig",
+    "autonom"
+  ],
+  "utangaç": [
+    "scheu"
+  ],
+  "gerekli": [
+    "benötigt"
+  ],
+  "aniden": [
+    "auf einmal",
+    "schlagartig"
+  ],
+  "muhtemelen": [
+    "vermutlich",
+    "möglicherweise",
+    "eventuell",
+    "wohl"
+  ],
+  "bu yüzden": [
+    "also",
+    "somit",
+    "folglich"
+  ],
+  "olmasına rağmen": [
+    "trotz",
+    "obgleich",
+    "obschon"
+  ],
+  "zorluk": [
+    "die Schwierigkeit",
+    "das Problem"
+  ],
+  "gelişme": [
+    "der Fortschritt"
+  ],
+  "araştırma": [
+    "die Untersuchung",
+    "die Recherche"
+  ],
+  "ekonomi": [
+    "die Ökonomie"
+  ],
+  "rekabet": [
+    "die Konkurrenz"
+  ],
+  "talep": [
+    "die Forderung",
+    "der Anspruch"
+  ],
+  "teklif": [
+    "der Vorschlag",
+    "die Offerte"
+  ],
+  "kâr": [
+    "der Profit"
+  ],
+  "kayıp": [
+    "der Schaden"
+  ],
+  "borç": [
+    "die Schuld"
+  ],
+  "eşit haklar": [
+    "die Gleichheit",
+    "die Gleichstellung",
+    "gleiche Rechte"
+  ],
+  "göç": [
+    "die Migration",
+    "die Immigration",
+    "die Auswanderung"
+  ],
+  "mülteci": [
+    "der Asylbewerber",
+    "der Geflüchtete"
+  ],
+  "resmi makam": [
+    "das Amt"
+  ],
+  "izin": [
+    "die Erlaubnis",
+    "der Urlaub"
+  ],
+  "anlaşma": [
+    "der Vertrag",
+    "das Abkommen",
+    "die Einigung",
+    "die Abmachung"
+  ],
+  "bağlantı": [
+    "die Verbindung",
+    "die Beziehung",
+    "der Bezug",
+    "der Link",
+    "der Anschluss"
+  ],
+  "önlem": [
+    "die Vorsorge",
+    "die Vorkehrung",
+    "die Vorsichtsmaßnahme"
+  ],
+  "bilgi": [
+    "das Wissen",
+    "die Information",
+    "die Kenntnisse"
+  ],
+  "dikkat": [
+    "die Achtung",
+    "die Vorsicht",
+    "die Konzentration"
+  ],
+  "düşüncelilik": [
+    "die Rücksichtnahme"
+  ],
+  "ihtiyaç": [
+    "der Bedarf",
+    "die Notwendigkeit"
+  ],
+  "şüphe": [
+    "der Verdacht",
+    "die Skepsis"
+  ],
+  "hammadde": [
+    "das Rohmaterial"
+  ],
+  "etkinlik": [
+    "das Event",
+    "die Aktivität"
+  ],
+  "etkilemek": [
+    "beeindrucken",
+    "sich auswirken"
+  ],
+  "dikkate almak": [
+    "beachten",
+    "in Betracht ziehen"
+  ],
+  "gerekçelendirmek": [
+    "rechtfertigen"
+  ],
+  "şüphe duymak": [
+    "zweifeln"
+  ],
+  "tahmin etmek": [
+    "schätzen",
+    "raten",
+    "erraten",
+    "vorhersagen"
+  ],
+  "onaylamak": [
+    "genehmigen",
+    "zustimmen",
+    "bewilligen"
+  ],
+  "karşı çıkmak": [
+    "sich widersetzen",
+    "protestieren",
+    "ablehnen"
+  ],
+  "vazgeçmek": [
+    "aufgeben"
+  ],
+  "ele almak": [
+    "behandeln",
+    "sich befassen",
+    "thematisieren"
+  ],
+  "çabalamak": [
+    "sich anstrengen",
+    "sich Mühe geben",
+    "streben"
+  ],
+  "uyum sağlamak": [
+    "sich integrieren",
+    "sich einfügen",
+    "sich einleben"
+  ],
+  "üstesinden gelmek": [
+    "meistern",
+    "überwinden",
+    "schaffen"
+  ],
+  "neden olmak": [
+    "auslösen",
+    "führen zu"
+  ],
+  "artırmak": [
+    "erhöhen",
+    "vermehren"
+  ],
+  "düşürmek": [
+    "reduzieren",
+    "verringern",
+    "vermindern",
+    "fallen lassen"
+  ],
+  "mümkün kılmak": [
+    "möglich machen"
+  ],
+  "atmak": [
+    "werfen",
+    "wegwerfen",
+    "schmeißen",
+    "wegschmeißen"
+  ],
+  "tüketmek": [
+    "konsumieren"
+  ],
+  "vurgulamak": [
+    "unterstreichen"
+  ],
+  "bahsetmek": [
+    "sprechen",
+    "erzählen",
+    "reden"
+  ],
+  "yayımlamak": [
+    "publizieren",
+    "herausgeben"
+  ],
+  "ikna etmek": [
+    "überreden"
+  ],
+  "başarısız olmak": [
+    "versagen",
+    "misslingen",
+    "durchfallen"
+  ],
+  "başarmak": [
+    "schaffen",
+    "Erfolg haben"
+  ],
+  "uygun": [
+    "passend",
+    "geeignet",
+    "günstig"
+  ],
+  "ayrıntılı": [
+    "detailliert",
+    "genau",
+    "eingehend"
+  ],
+  "tartışmalı": [
+    "strittig",
+    "kontrovers"
+  ],
+  "gereksiz": [
+    "unnötig",
+    "unnütz",
+    "nutzlos"
+  ],
+  "çeşitli": [
+    "verschieden",
+    "divers",
+    "diverse",
+    "unterschiedlich",
+    "abwechslungsreich"
+  ],
+  "titiz": [
+    "sorgfältig",
+    "genau",
+    "pingelig",
+    "gewissenhaft"
+  ],
+  "etkili": [
+    "effektiv",
+    "wirkungsvoll",
+    "effizient",
+    "einflussreich"
+  ],
+  "hassas": [
+    "sensibel",
+    "empfindsam"
+  ],
+  "özgüvenli": [
+    "selbstsicher"
+  ],
+  "cömert": [
+    "freigiebig",
+    "spendabel"
+  ],
+  "saygısız": [
+    "respektlos",
+    "unhöflich",
+    "frech"
+  ],
+  "yavaş yavaş": [
+    "nach und nach",
+    "langsam",
+    "Schritt für Schritt"
+  ],
+  "bu arada": [
+    "übrigens",
+    "währenddessen",
+    "zwischenzeitlich",
+    "unterdessen"
+  ],
+  "ya da": [
+    "oder"
+  ],
+  "tartışma": [
+    "die Diskussion",
+    "die Debatte"
+  ],
+  "kazanım": [
+    "der Gewinn"
+  ],
+  "olumsuz etki": [
+    "negative Auswirkung",
+    "negativer Einfluss"
+  ],
+  "mevcut durum": [
+    "die aktuelle Situation",
+    "die Situation",
+    "die Lage"
+  ],
+  "varsayım": [
+    "die Vermutung",
+    "die Hypothese"
+  ],
+  "çıkarım": [
+    "der Schluss",
+    "die Folgerung"
+  ],
+  "yaklaşım": [
+    "die Herangehensweise",
+    "die Annäherung"
+  ],
+  "çelişki": [
+    "der Gegensatz"
+  ],
+  "kısıtlama": [
+    "die Beschränkung",
+    "die Begrenzung",
+    "die Restriktion"
+  ],
+  "yükümlülük": [
+    "die Pflicht"
+  ],
+  "yetki": [
+    "die Kompetenz",
+    "die Autorität",
+    "die Vollmacht",
+    "die Berechtigung"
+  ],
+  "refah": [
+    "das Wohl"
+  ],
+  "çeşitlilik": [
+    "die Diversität"
+  ],
+  "dayanışma": [
+    "die Solidarität"
+  ],
+  "suçlama": [
+    "die Beschuldigung",
+    "die Anschuldigung",
+    "die Anklage"
+  ],
+  "uzlaşma": [
+    "die Einigung",
+    "die Versöhnung"
+  ],
+  "soğukkanlılık": [
+    "die Besonnenheit"
+  ],
+  "bolluk": [
+    "die Fülle"
+  ],
+  "eksiklik": [
+    "das Defizit",
+    "die Lücke"
+  ],
+  "aksilik": [
+    "das Pech",
+    "das Missgeschick"
+  ],
+  "prosedür": [
+    "die Prozedur",
+    "der Prozess",
+    "der Ablauf"
+  ],
+  "taslak": [
+    "das Konzept",
+    "der Plan",
+    "die Skizze"
+  ],
+  "bilimsel inceleme": [
+    "die wissenschaftliche Arbeit"
+  ],
+  "bölümleme": [
+    "die Einteilung",
+    "die Unterteilung"
+  ],
+  "nitelikli eleman": [
+    "der Facharbeiter",
+    "der Fachmann"
+  ],
+  "olumsuz etkilemek": [
+    "negativ beeinflussen"
+  ],
+  "katkıda bulunmak": [
+    "einen Beitrag leisten",
+    "beisteuern"
+  ],
+  "yol açmak": [
+    "auslösen",
+    "führen zu"
+  ],
+  "kısıtlamak": [
+    "beschränken",
+    "begrenzen"
+  ],
+  "tamamlamak": [
+    "vervollständigen",
+    "abschließen",
+    "fertigstellen",
+    "beenden",
+    "vollenden"
+  ],
+  "güvence altına almak": [
+    "sichern",
+    "garantieren",
+    "sicherstellen",
+    "absichern"
+  ],
+  "işaret etmek": [
+    "zeigen",
+    "andeuten",
+    "deuten"
+  ],
+  "sorgulamak": [
+    "verhören",
+    "befragen",
+    "in Frage stellen"
+  ],
+  "ihmal etmek": [
+    "versäumen"
+  ],
+  "varsaymak": [
+    "vermuten"
+  ],
+  "dayandırmak": [
+    "stützen"
+  ],
+  "sergilemek": [
+    "ausstellen",
+    "zeigen",
+    "präsentieren"
+  ],
+  "dışlamak": [
+    "ausgrenzen"
+  ],
+  "tartmak": [
+    "wiegen"
+  ],
+  "değerlendirmek": [
+    "bewerten",
+    "auswerten",
+    "evaluieren",
+    "einschätzen"
+  ],
+  "bağlamak": [
+    "verbinden",
+    "binden",
+    "festbinden",
+    "anschließen"
+  ],
+  "ortaya çıkmak": [
+    "auftauchen",
+    "erscheinen",
+    "entstehen",
+    "auftreten"
+  ],
+  "kötüleşmek": [
+    "schlechter werden",
+    "sich verschlimmern"
+  ],
+  "zorlayıcı": [
+    "herausfordernd"
+  ],
+  "belirleyici": [
+    "bestimmend"
+  ],
+  "önemli ölçüde": [
+    "bedeutend",
+    "wesentlich",
+    "deutlich",
+    "signifikant"
+  ],
+  "akla yatkın": [
+    "plausibel",
+    "logisch",
+    "vernünftig"
+  ],
+  "şu anki": [
+    "aktuell",
+    "jetzig",
+    "derzeitig",
+    "momentan"
+  ],
+  "inatçı": [
+    "stur",
+    "dickköpfig",
+    "störrisch",
+    "eigensinnig"
+  ],
+  "vazgeçilmez": [
+    "unverzichtbar",
+    "unentbehrlich"
+  ],
+  "kaçınılmaz": [
+    "unausweichlich",
+    "unumgänglich"
+  ],
+  "büyük ölçüde": [
+    "größtenteils"
+  ],
+  "ikilemli": [
+    "ambivalent"
+  ],
+  "şüphesiz": [
+    "ohne Zweifel",
+    "zweifelsohne",
+    "sicherlich",
+    "bestimmt"
+  ],
+  "çağdaş": [
+    "modern",
+    "zeitgenössisch"
+  ],
+  "zengin": [
+    "reich",
+    "vermögend"
+  ],
+  "çoğunlukla": [
+    "meistens",
+    "meist",
+    "größtenteils",
+    "mehrheitlich",
+    "in der Regel"
+  ],
+  "sözde": [
+    "sogenannt",
+    "vermeintlich"
+  ],
+  "dolayısıyla": [
+    "daher",
+    "deshalb",
+    "also",
+    "somit",
+    "demzufolge",
+    "deswegen"
+  ],
+  "her şeye rağmen": [
+    "trotzdem",
+    "trotz allem",
+    "dennoch"
+  ],
+  "şartıyla": [
+    "vorausgesetzt",
+    "unter der Bedingung"
+  ],
+  "günaydın": [
+    "Morgen"
+  ],
+  "iyi günler": [
+    "Schönen Tag",
+    "Einen schönen Tag"
+  ],
+  "iyi akşamlar": [
+    "Schönen Abend",
+    "Einen schönen Abend"
+  ],
+  "iyi geceler": [
+    "Schlaf gut",
+    "Schlaf schön"
+  ],
+  "hoşça kal": [
+    "Tschüss",
+    "Tschüs",
+    "Ciao",
+    "Mach's gut"
+  ],
+  "yarın görüşürüz": [
+    "Wir sehen uns morgen"
+  ],
+  "sonra görüşürüz": [
+    "Bis nachher",
+    "Bis bald",
+    "Bis gleich",
+    "Wir sehen uns"
+  ],
+  "nasılsın": [
+    "Wie geht es Ihnen",
+    "Wie läuft's",
+    "Wie geht's dir"
+  ],
+  "çok teşekkürler": [
+    "Danke",
+    "Tausend Dank",
+    "Herzlichen Dank",
+    "Besten Dank"
+  ],
+  "rica ederim": [
+    "Bitte",
+    "Gerne",
+    "Kein Problem",
+    "Nichts zu danken"
+  ],
+  "affedersiniz": [
+    "Entschuldigen Sie",
+    "Verzeihen Sie",
+    "Entschuldige",
+    "Sorry"
+  ],
+  "üzgünüm": [
+    "Ich bin traurig",
+    "Sorry",
+    "Entschuldigung"
+  ],
+  "afiyet olsun": [
+    "Mahlzeit",
+    "Lass es dir schmecken"
+  ],
+  "iyi yolculuklar": [
+    "Schöne Reise",
+    "Gute Fahrt"
+  ],
+  "başarılar": [
+    "Viel Glück"
+  ],
+  "bol şans": [
+    "Viel Erfolg"
+  ],
+  "tebrikler": [
+    "Glückwunsch",
+    "Gratulation",
+    "Ich gratuliere"
+  ],
+  "doğum günün kutlu olsun": [
+    "Happy Birthday",
+    "Glückwunsch zum Geburtstag",
+    "Ich gratuliere dir zum Geburtstag"
+  ],
+  "mutlu yıllar": [
+    "Gutes neues Jahr",
+    "Prosit Neujahr"
+  ],
+  "anlamıyorum": [
+    "Ich kann nicht verstehen",
+    "Ich verstehe es nicht",
+    "Ich verstehe das nicht"
+  ],
+  "bilmiyorum": [
+    "Keine Ahnung",
+    "Ich weiß es nicht",
+    "Weiß ich nicht"
+  ],
+  "bu ne kadar": [
+    "Wie teuer ist das",
+    "Was kostet es"
+  ],
+  "nerelisin": [
+    "Woher bist du",
+    "Wo kommst du her"
+  ],
+  "adın ne": [
+    "Wie ist dein Name",
+    "Was ist dein Name"
+  ],
+  "seni seviyorum": [
+    "Ich hab dich lieb",
+    "Ich habe dich lieb"
+  ],
+  "sorun değil": [
+    "Macht nichts",
+    "Das macht nichts",
+    "Nicht schlimm"
+  ],
+  "tabii ki": [
+    "Na klar",
+    "Klar",
+    "Sicher"
+  ],
+  "fark etmez": [
+    "Macht nichts",
+    "Es ist egal",
+    "Das spielt keine Rolle"
+  ],
+  "örneğin": [
+    "beispielsweise"
+  ],
+  "bence": [
+    "Ich finde",
+    "Ich denke",
+    "Ich glaube"
+  ],
+  "aksine": [
+    "hingegen",
+    "dagegen"
+  ],
+  "kesinlikle hayır": [
+    "Auf gar keinen Fall",
+    "Bestimmt nicht",
+    "Definitiv nicht"
+  ],
+  "kesinlikle": [
+    "definitiv",
+    "sicher",
+    "bestimmt",
+    "absolut",
+    "unbedingt",
+    "genau"
+  ],
+  "acele et": [
+    "Mach schnell"
+  ],
+  "krema": [
+    "die Creme"
+  ],
+  "sosis": [
+    "das Würstchen"
+  ],
+  "reçel": [
+    "die Konfitüre"
+  ],
+  "dana eti": [
+    "das Kalbfleisch"
+  ],
+  "kıyma": [
+    "das Hack"
+  ],
+  "makarna": [
+    "die Pasta",
+    "die Nudel"
+  ],
+  "patates kızartması": [
+    "die Pommes frites",
+    "die Fritten",
+    "die Bratkartoffeln"
+  ],
+  "biber": [
+    "der Pfeffer"
+  ],
+  "mantar": [
+    "der Champignon",
+    "die Pilze"
+  ],
+  "fındık": [
+    "die Nuss"
+  ],
+  "bisküvi": [
+    "das Plätzchen"
+  ],
+  "dondurma": [
+    "die Eiscreme"
+  ],
+  "meyve suyu": [
+    "der Fruchtsaft"
+  ],
+  "tatlı": [
+    "das Dessert",
+    "die Süßigkeit",
+    "süß"
+  ],
+  "acı": [
+    "bitter",
+    "der Schmerz"
+  ],
+  "mısır": [
+    "Ägypten"
+  ],
+  "baharat": [
+    "die Gewürze"
+  ],
+  "boğa": [
+    "der Ochse"
+  ],
+  "sinek": [
+    "die Mücke"
+  ],
+  "böcek": [
+    "das Insekt"
+  ],
+  "köpek balığı": [
+    "der Haifisch"
+  ],
+  "balina": [
+    "der Walfisch"
+  ],
+  "kurbağa": [
+    "die Kröte"
+  ],
+  "kuyruk": [
+    "die Schlange",
+    "die Warteschlange"
+  ],
+  "kürk": [
+    "der Pelz"
+  ],
+  "beslemek": [
+    "ernähren"
+  ],
+  "belediye": [
+    "die Stadtverwaltung",
+    "die Gemeinde"
+  ],
+  "belge": [
+    "das Dokument",
+    "die Urkunde",
+    "die Unterlage"
+  ],
+  "son tarih": [
+    "die Deadline"
+  ],
+  "ücret": [
+    "der Preis",
+    "der Lohn",
+    "die Kosten",
+    "das Entgelt"
+  ],
+  "vatandaşlık": [
+    "die Staatsbürgerschaft"
+  ],
+  "ev arkadaşı": [
+    "die Mitbewohnerin"
+  ],
+  "ev sahibi": [
+    "der Hausbesitzer",
+    "der Hausherr",
+    "der Eigentümer",
+    "der Gastgeber"
+  ],
+  "posta kutusu": [
+    "das Postfach"
+  ],
+  "şişe depozitosu": [
+    "das Flaschenpfand"
+  ],
+  "nakit": [
+    "bar"
+  ],
+  "fiş": [
+    "der Bon",
+    "der Beleg"
+  ],
+  "ek iş": [
+    "der Minijob",
+    "der Teilzeitjob",
+    "der Zweitjob"
+  ],
+  "sigorta": [
+    "die Sicherung"
+  ],
+  "hastalık raporu": [
+    "das Attest",
+    "die Arbeitsunfähigkeitsbescheinigung"
+  ],
+  "peron": [
+    "das Gleis"
+  ],
+  "bit pazarı": [
+    "der Trödelmarkt"
+  ],
+  "açılış saatleri": [
+    "die Geschäftszeiten"
+  ],
+  "kütüphane": [
+    "die Bücherei"
+  ],
+  "dernek": [
+    "die Vereinigung"
+  ],
+  "paket": [
+    "das Päckchen",
+    "die Packung"
+  ],
+  "mühendis": [
+    "die Ingenieurin"
+  ],
+  "alan": [
+    "das Gebiet",
+    "der Bereich",
+    "das Feld",
+    "der Platz"
+  ],
+  "miktar": [
+    "die Anzahl",
+    "der Betrag"
+  ],
+  "hesaplama": [
+    "die Kalkulation",
+    "die Rechnung"
+  ],
+  "kesinlik": [
+    "die Präzision",
+    "die Exaktheit"
+  ],
+  "ölçek": [
+    "die Skala"
+  ],
+  "kuvvet": [
+    "die Stärke"
+  ],
+  "hız": [
+    "das Tempo",
+    "die Schnelligkeit"
+  ],
+  "ısı": [
+    "die Hitze"
+  ],
+  "sıcaklık": [
+    "die Hitze",
+    "die Wärme"
+  ],
+  "güç": [
+    "die Stärke",
+    "die Macht",
+    "die Energie"
+  ],
+  "verim": [
+    "die Effizienz",
+    "der Ertrag",
+    "die Produktivität"
+  ],
+  "titreşim": [
+    "die Vibration"
+  ],
+  "dayanım": [
+    "die Stabilität",
+    "die Haltbarkeit"
+  ],
+  "devre": [
+    "der Stromkreis",
+    "der Schaltkreis"
+  ],
+  "pil": [
+    "der Akku"
+  ],
+  "güç kaynağı": [
+    "die Stromquelle",
+    "die Energiequelle"
+  ],
+  "yay": [
+    "der Bogen"
+  ],
+  "vana": [
+    "der Hahn"
+  ],
+  "boru": [
+    "die Röhre",
+    "die Leitung"
+  ],
+  "malzeme": [
+    "der Stoff",
+    "die Zutat"
+  ],
+  "çizim": [
+    "die Skizze"
+  ],
+  "tasarım": [
+    "das Design",
+    "die Gestaltung"
+  ],
+  "parça": [
+    "das Teil",
+    "das Stück"
+  ],
+  "cihaz": [
+    "der Apparat"
+  ],
+  "bakım": [
+    "die Pflege",
+    "die Instandhaltung"
+  ],
+  "arıza": [
+    "der Defekt",
+    "die Panne",
+    "der Ausfall"
+  ],
+  "güvenlik": [
+    "der Schutz"
+  ],
+  "döngü": [
+    "der Zyklus",
+    "der Kreislauf"
+  ],
+  "bellek": [
+    "der Arbeitsspeicher",
+    "das Gedächtnis"
+  ],
+  "arayüz": [
+    "das Interface",
+    "die Benutzeroberfläche",
+    "die Oberfläche"
+  ],
+  "ağ": [
+    "das Netz"
+  ],
+  "komut": [
+    "das Kommando"
+  ],
+  "kontrol": [
+    "die Kontrolle"
+  ],
+  "adlandırılmak": [
+    "genannt werden",
+    "nennen",
+    "benennen",
+    "bezeichnen"
+  ]
+}

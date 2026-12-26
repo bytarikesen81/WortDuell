@@ -1,0 +1,12706 @@
+[
+  {
+    "lv": "A1",
+    "de": [
+      "der Tisch"
+    ],
+    "tr": [
+      "masa"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Stuhl"
+    ],
+    "tr": [
+      "sandalye"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Haus"
+    ],
+    "tr": [
+      "ev"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Wohnung"
+    ],
+    "tr": [
+      "daire",
+      "ev",
+      "apartman dairesi"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Zimmer"
+    ],
+    "tr": [
+      "oda"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Küche"
+    ],
+    "tr": [
+      "mutfak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Bad",
+      "das Badezimmer"
+    ],
+    "tr": [
+      "banyo"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Bett"
+    ],
+    "tr": [
+      "yatak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Tür"
+    ],
+    "tr": [
+      "kapı"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Fenster"
+    ],
+    "tr": [
+      "pencere",
+      "cam"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Schlüssel"
+    ],
+    "tr": [
+      "anahtar"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Buch"
+    ],
+    "tr": [
+      "kitap"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Heft"
+    ],
+    "tr": [
+      "defter"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Stift"
+    ],
+    "tr": [
+      "kalem"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Tasche"
+    ],
+    "tr": [
+      "çanta"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Schule"
+    ],
+    "tr": [
+      "okul"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Lehrer"
+    ],
+    "tr": [
+      "öğretmen"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Schüler"
+    ],
+    "tr": [
+      "öğrenci"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Sprache"
+    ],
+    "tr": [
+      "dil"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Wort"
+    ],
+    "tr": [
+      "kelime",
+      "sözcük"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Frage"
+    ],
+    "tr": [
+      "soru"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Antwort"
+    ],
+    "tr": [
+      "cevap",
+      "yanıt"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Familie"
+    ],
+    "tr": [
+      "aile"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Mutter"
+    ],
+    "tr": [
+      "anne"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Vater"
+    ],
+    "tr": [
+      "baba"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Bruder"
+    ],
+    "tr": [
+      "erkek kardeş",
+      "abi",
+      "ağabey",
+      "kardeş"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Schwester"
+    ],
+    "tr": [
+      "kız kardeş",
+      "abla",
+      "kardeş"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Kind"
+    ],
+    "tr": [
+      "çocuk"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Freund"
+    ],
+    "tr": [
+      "arkadaş",
+      "erkek arkadaş"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Frau"
+    ],
+    "tr": [
+      "kadın",
+      "eş"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Mann"
+    ],
+    "tr": [
+      "erkek",
+      "adam",
+      "koca"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Name"
+    ],
+    "tr": [
+      "isim",
+      "ad"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Wasser"
+    ],
+    "tr": [
+      "su"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Brot"
+    ],
+    "tr": [
+      "ekmek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Milch"
+    ],
+    "tr": [
+      "süt"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Käse"
+    ],
+    "tr": [
+      "peynir"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Ei"
+    ],
+    "tr": [
+      "yumurta"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Apfel"
+    ],
+    "tr": [
+      "elma"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Fleisch"
+    ],
+    "tr": [
+      "et"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Fisch"
+    ],
+    "tr": [
+      "balık"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Gemüse"
+    ],
+    "tr": [
+      "sebze"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Obst"
+    ],
+    "tr": [
+      "meyve"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Kaffee"
+    ],
+    "tr": [
+      "kahve"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Tee"
+    ],
+    "tr": [
+      "çay"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Zucker"
+    ],
+    "tr": [
+      "şeker"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Salz"
+    ],
+    "tr": [
+      "tuz"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Frühstück"
+    ],
+    "tr": [
+      "kahvaltı"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Auto"
+    ],
+    "tr": [
+      "araba",
+      "otomobil"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Zug"
+    ],
+    "tr": [
+      "tren"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Bus"
+    ],
+    "tr": [
+      "otobüs"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Fahrrad"
+    ],
+    "tr": [
+      "bisiklet"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Bahnhof"
+    ],
+    "tr": [
+      "tren istasyonu",
+      "istasyon",
+      "gar"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Straße"
+    ],
+    "tr": [
+      "cadde",
+      "sokak",
+      "yol"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Stadt"
+    ],
+    "tr": [
+      "şehir",
+      "kent"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Land"
+    ],
+    "tr": [
+      "ülke"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Tag"
+    ],
+    "tr": [
+      "gün"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Nacht"
+    ],
+    "tr": [
+      "gece"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Morgen"
+    ],
+    "tr": [
+      "sabah"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Abend"
+    ],
+    "tr": [
+      "akşam"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Woche"
+    ],
+    "tr": [
+      "hafta"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Monat"
+    ],
+    "tr": [
+      "ay"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Jahr"
+    ],
+    "tr": [
+      "yıl",
+      "sene"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Uhr"
+    ],
+    "tr": [
+      "saat"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Zeit"
+    ],
+    "tr": [
+      "zaman",
+      "vakit"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "heute"
+    ],
+    "tr": [
+      "bugün"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "morgen"
+    ],
+    "tr": [
+      "yarın"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "gestern"
+    ],
+    "tr": [
+      "dün"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "jetzt"
+    ],
+    "tr": [
+      "şimdi"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Montag"
+    ],
+    "tr": [
+      "pazartesi"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Mittwoch"
+    ],
+    "tr": [
+      "çarşamba"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Freitag"
+    ],
+    "tr": [
+      "cuma"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Samstag",
+      "der Sonnabend"
+    ],
+    "tr": [
+      "cumartesi"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Sonntag"
+    ],
+    "tr": [
+      "pazar"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Geld"
+    ],
+    "tr": [
+      "para"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Hund"
+    ],
+    "tr": [
+      "köpek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Katze"
+    ],
+    "tr": [
+      "kedi"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Baum"
+    ],
+    "tr": [
+      "ağaç"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Blume"
+    ],
+    "tr": [
+      "çiçek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Sonne"
+    ],
+    "tr": [
+      "güneş"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Regen"
+    ],
+    "tr": [
+      "yağmur"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "rot"
+    ],
+    "tr": [
+      "kırmızı"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "blau"
+    ],
+    "tr": [
+      "mavi"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "grün"
+    ],
+    "tr": [
+      "yeşil"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "gelb"
+    ],
+    "tr": [
+      "sarı"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "schwarz"
+    ],
+    "tr": [
+      "siyah",
+      "kara"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "weiß"
+    ],
+    "tr": [
+      "beyaz",
+      "ak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "groß"
+    ],
+    "tr": [
+      "büyük"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "klein"
+    ],
+    "tr": [
+      "küçük"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "gut"
+    ],
+    "tr": [
+      "iyi"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "schlecht"
+    ],
+    "tr": [
+      "kötü"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "neu"
+    ],
+    "tr": [
+      "yeni"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "alt"
+    ],
+    "tr": [
+      "eski",
+      "yaşlı"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "schön"
+    ],
+    "tr": [
+      "güzel"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "heiß"
+    ],
+    "tr": [
+      "sıcak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "kalt"
+    ],
+    "tr": [
+      "soğuk"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "teuer"
+    ],
+    "tr": [
+      "pahalı"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "billig",
+      "günstig"
+    ],
+    "tr": [
+      "ucuz"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "schnell"
+    ],
+    "tr": [
+      "hızlı",
+      "çabuk"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "langsam"
+    ],
+    "tr": [
+      "yavaş"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "müde"
+    ],
+    "tr": [
+      "yorgun"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "gehen"
+    ],
+    "tr": [
+      "gitmek",
+      "yürümek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "kommen"
+    ],
+    "tr": [
+      "gelmek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "essen"
+    ],
+    "tr": [
+      "yemek",
+      "yemek yemek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "trinken"
+    ],
+    "tr": [
+      "içmek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "schlafen"
+    ],
+    "tr": [
+      "uyumak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "lesen"
+    ],
+    "tr": [
+      "okumak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "schreiben"
+    ],
+    "tr": [
+      "yazmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "sprechen"
+    ],
+    "tr": [
+      "konuşmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "hören"
+    ],
+    "tr": [
+      "duymak",
+      "dinlemek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "sehen"
+    ],
+    "tr": [
+      "görmek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "lernen"
+    ],
+    "tr": [
+      "öğrenmek",
+      "ders çalışmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "arbeiten"
+    ],
+    "tr": [
+      "çalışmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "wohnen"
+    ],
+    "tr": [
+      "oturmak",
+      "ikamet etmek",
+      "yaşamak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "kaufen"
+    ],
+    "tr": [
+      "satın almak",
+      "almak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "kochen"
+    ],
+    "tr": [
+      "yemek yapmak",
+      "pişirmek",
+      "yemek pişirmek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "spielen"
+    ],
+    "tr": [
+      "oynamak",
+      "çalmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "fragen"
+    ],
+    "tr": [
+      "sormak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "antworten"
+    ],
+    "tr": [
+      "cevap vermek",
+      "cevaplamak",
+      "yanıtlamak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "lieben"
+    ],
+    "tr": [
+      "sevmek",
+      "aşık olmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "heißen"
+    ],
+    "tr": [
+      "adlandırılmak",
+      "adı olmak",
+      "ismi olmak",
+      "isimli olmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "machen",
+      "tun"
+    ],
+    "tr": [
+      "yapmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "öffnen",
+      "aufmachen"
+    ],
+    "tr": [
+      "açmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "links"
+    ],
+    "tr": [
+      "sol",
+      "solda",
+      "sola"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "rechts"
+    ],
+    "tr": [
+      "sağ",
+      "sağda",
+      "sağa"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "hier"
+    ],
+    "tr": [
+      "burada",
+      "burası"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "viel"
+    ],
+    "tr": [
+      "çok"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "wenig"
+    ],
+    "tr": [
+      "az"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "immer"
+    ],
+    "tr": [
+      "her zaman",
+      "daima",
+      "hep"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "nie",
+      "niemals"
+    ],
+    "tr": [
+      "asla",
+      "hiçbir zaman",
+      "hiç"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Dienstag"
+    ],
+    "tr": [
+      "salı"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Donnerstag"
+    ],
+    "tr": [
+      "perşembe"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Januar"
+    ],
+    "tr": [
+      "ocak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Februar"
+    ],
+    "tr": [
+      "şubat"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der März"
+    ],
+    "tr": [
+      "mart"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der April"
+    ],
+    "tr": [
+      "nisan"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Mai"
+    ],
+    "tr": [
+      "mayıs"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Juni"
+    ],
+    "tr": [
+      "haziran"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Juli"
+    ],
+    "tr": [
+      "temmuz"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der August"
+    ],
+    "tr": [
+      "ağustos"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der September"
+    ],
+    "tr": [
+      "eylül"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Oktober"
+    ],
+    "tr": [
+      "ekim"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der November"
+    ],
+    "tr": [
+      "kasım"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Dezember"
+    ],
+    "tr": [
+      "aralık"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Stunde"
+    ],
+    "tr": [
+      "saat",
+      "ders saati"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Minute"
+    ],
+    "tr": [
+      "dakika"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Wochenende"
+    ],
+    "tr": [
+      "hafta sonu"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Mittag"
+    ],
+    "tr": [
+      "öğle",
+      "öğlen"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Sommer"
+    ],
+    "tr": [
+      "yaz"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Winter"
+    ],
+    "tr": [
+      "kış"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Zahl"
+    ],
+    "tr": [
+      "sayı",
+      "rakam"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Junge"
+    ],
+    "tr": [
+      "erkek çocuk",
+      "oğlan"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Mädchen"
+    ],
+    "tr": [
+      "kız",
+      "kız çocuğu"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Sohn"
+    ],
+    "tr": [
+      "oğul",
+      "erkek evlat"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Tochter"
+    ],
+    "tr": [
+      "kız evlat",
+      "kız",
+      "kız çocuk"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Eltern"
+    ],
+    "tr": [
+      "ebeveyn",
+      "anne baba"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Großmutter",
+      "die Oma"
+    ],
+    "tr": [
+      "büyükanne",
+      "nine",
+      "anneanne",
+      "babaanne"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Großvater",
+      "der Opa"
+    ],
+    "tr": [
+      "dede",
+      "büyükbaba"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Geschwister"
+    ],
+    "tr": [
+      "kardeşler",
+      "kardeş"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Onkel"
+    ],
+    "tr": [
+      "amca",
+      "dayı"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Tante"
+    ],
+    "tr": [
+      "teyze",
+      "hala"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Kopf"
+    ],
+    "tr": [
+      "kafa",
+      "baş"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Hand"
+    ],
+    "tr": [
+      "el"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Fuß"
+    ],
+    "tr": [
+      "ayak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Auge"
+    ],
+    "tr": [
+      "göz"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Ohr"
+    ],
+    "tr": [
+      "kulak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Nase"
+    ],
+    "tr": [
+      "burun"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Mund"
+    ],
+    "tr": [
+      "ağız"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Haar",
+      "die Haare"
+    ],
+    "tr": [
+      "saç"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Herz"
+    ],
+    "tr": [
+      "kalp",
+      "yürek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Computer"
+    ],
+    "tr": [
+      "bilgisayar"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Handy"
+    ],
+    "tr": [
+      "cep telefonu",
+      "telefon"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Fernseher"
+    ],
+    "tr": [
+      "televizyon"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Lampe"
+    ],
+    "tr": [
+      "lamba"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Sofa",
+      "die Couch"
+    ],
+    "tr": [
+      "kanepe",
+      "koltuk"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Kühlschrank"
+    ],
+    "tr": [
+      "buzdolabı"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Dusche"
+    ],
+    "tr": [
+      "duş"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Glas"
+    ],
+    "tr": [
+      "bardak",
+      "cam"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Tasse"
+    ],
+    "tr": [
+      "fincan",
+      "kupa"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Teller"
+    ],
+    "tr": [
+      "tabak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Löffel"
+    ],
+    "tr": [
+      "kaşık"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Gabel"
+    ],
+    "tr": [
+      "çatal"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Messer"
+    ],
+    "tr": [
+      "bıçak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Flasche"
+    ],
+    "tr": [
+      "şişe"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Supermarkt"
+    ],
+    "tr": [
+      "süpermarket",
+      "market"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Geschäft",
+      "der Laden"
+    ],
+    "tr": [
+      "dükkan",
+      "mağaza"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Markt"
+    ],
+    "tr": [
+      "pazar",
+      "çarşı"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Kino"
+    ],
+    "tr": [
+      "sinema"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Park"
+    ],
+    "tr": [
+      "park"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Hotel"
+    ],
+    "tr": [
+      "otel"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Platz"
+    ],
+    "tr": [
+      "yer",
+      "meydan"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Bild"
+    ],
+    "tr": [
+      "resim",
+      "fotoğraf"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Foto"
+    ],
+    "tr": [
+      "fotoğraf",
+      "foto"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Musik"
+    ],
+    "tr": [
+      "müzik"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "das Lied"
+    ],
+    "tr": [
+      "şarkı",
+      "türkü"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "die Zeitung"
+    ],
+    "tr": [
+      "gazete"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Satz"
+    ],
+    "tr": [
+      "cümle",
+      "tümce"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "der Buchstabe"
+    ],
+    "tr": [
+      "harf"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "braun"
+    ],
+    "tr": [
+      "kahverengi"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "grau"
+    ],
+    "tr": [
+      "gri"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "rosa"
+    ],
+    "tr": [
+      "pembe"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "kurz"
+    ],
+    "tr": [
+      "kısa"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "lang"
+    ],
+    "tr": [
+      "uzun"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "jung"
+    ],
+    "tr": [
+      "genç"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "nett"
+    ],
+    "tr": [
+      "hoş",
+      "nazik",
+      "kibar"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "sauber"
+    ],
+    "tr": [
+      "temiz"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "schmutzig"
+    ],
+    "tr": [
+      "kirli",
+      "pis"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "offen"
+    ],
+    "tr": [
+      "açık"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "geschlossen"
+    ],
+    "tr": [
+      "kapalı"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "voll"
+    ],
+    "tr": [
+      "dolu"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "leer"
+    ],
+    "tr": [
+      "boş"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "warm"
+    ],
+    "tr": [
+      "ılık",
+      "sıcak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "richtig"
+    ],
+    "tr": [
+      "doğru"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "falsch"
+    ],
+    "tr": [
+      "yanlış"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "oben"
+    ],
+    "tr": [
+      "yukarıda",
+      "yukarı",
+      "üstte"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "unten"
+    ],
+    "tr": [
+      "aşağıda",
+      "aşağı",
+      "altta"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "oft"
+    ],
+    "tr": [
+      "sık sık",
+      "sıkça"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "geben"
+    ],
+    "tr": [
+      "vermek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "nehmen"
+    ],
+    "tr": [
+      "almak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "fahren"
+    ],
+    "tr": [
+      "sürmek",
+      "araba sürmek",
+      "gitmek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "laufen"
+    ],
+    "tr": [
+      "koşmak",
+      "yürümek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "bleiben"
+    ],
+    "tr": [
+      "kalmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "sitzen"
+    ],
+    "tr": [
+      "oturmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "stehen"
+    ],
+    "tr": [
+      "ayakta durmak",
+      "durmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "suchen"
+    ],
+    "tr": [
+      "aramak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "zeigen"
+    ],
+    "tr": [
+      "göstermek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "sagen"
+    ],
+    "tr": [
+      "söylemek",
+      "demek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "denken"
+    ],
+    "tr": [
+      "düşünmek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "wissen"
+    ],
+    "tr": [
+      "bilmek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "kennen"
+    ],
+    "tr": [
+      "tanımak",
+      "bilmek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "brauchen"
+    ],
+    "tr": [
+      "ihtiyaç duymak",
+      "ihtiyacı olmak",
+      "gerekmek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "singen"
+    ],
+    "tr": [
+      "şarkı söylemek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "tanzen"
+    ],
+    "tr": [
+      "dans etmek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "lachen"
+    ],
+    "tr": [
+      "gülmek"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "weinen"
+    ],
+    "tr": [
+      "ağlamak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "schließen",
+      "zumachen"
+    ],
+    "tr": [
+      "kapatmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "treffen"
+    ],
+    "tr": [
+      "buluşmak",
+      "karşılaşmak"
+    ]
+  },
+  {
+    "lv": "A1",
+    "de": [
+      "zählen"
+    ],
+    "tr": [
+      "saymak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Reise"
+    ],
+    "tr": [
+      "seyahat",
+      "yolculuk",
+      "gezi"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Koffer"
+    ],
+    "tr": [
+      "bavul",
+      "valiz"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Flughafen"
+    ],
+    "tr": [
+      "havalimanı",
+      "havaalanı"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Fahrkarte",
+      "das Ticket"
+    ],
+    "tr": [
+      "bilet"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Urlaub"
+    ],
+    "tr": [
+      "tatil",
+      "izin"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Unterkunft"
+    ],
+    "tr": [
+      "konaklama",
+      "konaklama yeri",
+      "kalacak yer"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Gepäck"
+    ],
+    "tr": [
+      "bagaj"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Abfahrt"
+    ],
+    "tr": [
+      "kalkış",
+      "hareket"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Ankunft"
+    ],
+    "tr": [
+      "varış"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Ausweis",
+      "der Personalausweis"
+    ],
+    "tr": [
+      "kimlik",
+      "kimlik kartı"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Kreuzung"
+    ],
+    "tr": [
+      "kavşak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Ampel"
+    ],
+    "tr": [
+      "trafik lambası",
+      "trafik ışığı"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Arzt"
+    ],
+    "tr": [
+      "doktor",
+      "hekim"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Krankenhaus"
+    ],
+    "tr": [
+      "hastane"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Apotheke"
+    ],
+    "tr": [
+      "eczane"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Medikament"
+    ],
+    "tr": [
+      "ilaç"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Schmerz"
+    ],
+    "tr": [
+      "ağrı",
+      "acı"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Fieber"
+    ],
+    "tr": [
+      "ateş"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Erkältung"
+    ],
+    "tr": [
+      "soğuk algınlığı",
+      "nezle",
+      "üşütme"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Gesundheit"
+    ],
+    "tr": [
+      "sağlık"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Termin"
+    ],
+    "tr": [
+      "randevu"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Zahn"
+    ],
+    "tr": [
+      "diş"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Rücken"
+    ],
+    "tr": [
+      "sırt"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Bauch"
+    ],
+    "tr": [
+      "karın",
+      "göbek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Knie"
+    ],
+    "tr": [
+      "diz"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Finger"
+    ],
+    "tr": [
+      "parmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Beruf"
+    ],
+    "tr": [
+      "meslek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Kollege"
+    ],
+    "tr": [
+      "iş arkadaşı",
+      "meslektaş"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Chef"
+    ],
+    "tr": [
+      "patron",
+      "şef"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Büro"
+    ],
+    "tr": [
+      "ofis",
+      "büro"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Rechnung"
+    ],
+    "tr": [
+      "hesap",
+      "fatura"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Preis"
+    ],
+    "tr": [
+      "fiyat",
+      "ödül"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Größe"
+    ],
+    "tr": [
+      "beden",
+      "boy",
+      "büyüklük"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Kleidung"
+    ],
+    "tr": [
+      "giysi",
+      "kıyafet",
+      "giyim"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Mantel"
+    ],
+    "tr": [
+      "palto",
+      "manto",
+      "kaban"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Hemd"
+    ],
+    "tr": [
+      "gömlek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Hose"
+    ],
+    "tr": [
+      "pantolon"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Schuh"
+    ],
+    "tr": [
+      "ayakkabı"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Gürtel"
+    ],
+    "tr": [
+      "kemer"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Brille"
+    ],
+    "tr": [
+      "gözlük"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Spiegel"
+    ],
+    "tr": [
+      "ayna"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Schrank"
+    ],
+    "tr": [
+      "dolap"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Teppich"
+    ],
+    "tr": [
+      "halı"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Treppe"
+    ],
+    "tr": [
+      "merdiven"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Aufzug",
+      "der Fahrstuhl"
+    ],
+    "tr": [
+      "asansör"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Müll",
+      "der Abfall"
+    ],
+    "tr": [
+      "çöp"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Nachbar"
+    ],
+    "tr": [
+      "komşu"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Miete"
+    ],
+    "tr": [
+      "kira"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Garten"
+    ],
+    "tr": [
+      "bahçe"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Wetter"
+    ],
+    "tr": [
+      "hava",
+      "hava durumu"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Schnee"
+    ],
+    "tr": [
+      "kar"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Wind"
+    ],
+    "tr": [
+      "rüzgar"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Wolke"
+    ],
+    "tr": [
+      "bulut"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Frühling"
+    ],
+    "tr": [
+      "ilkbahar",
+      "bahar"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Herbst"
+    ],
+    "tr": [
+      "sonbahar",
+      "güz"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Berg"
+    ],
+    "tr": [
+      "dağ"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Meer"
+    ],
+    "tr": [
+      "deniz"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Fluss"
+    ],
+    "tr": [
+      "nehir",
+      "ırmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Wald"
+    ],
+    "tr": [
+      "orman"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Insel"
+    ],
+    "tr": [
+      "ada"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Vogel"
+    ],
+    "tr": [
+      "kuş"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Pferd"
+    ],
+    "tr": [
+      "at"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Kuh"
+    ],
+    "tr": [
+      "inek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Geschenk"
+    ],
+    "tr": [
+      "hediye"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Geburtstag"
+    ],
+    "tr": [
+      "doğum günü"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Hochzeit"
+    ],
+    "tr": [
+      "düğün"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Brief"
+    ],
+    "tr": [
+      "mektup"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Nachricht"
+    ],
+    "tr": [
+      "mesaj",
+      "haber"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Prüfung"
+    ],
+    "tr": [
+      "sınav"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Hausaufgabe"
+    ],
+    "tr": [
+      "ödev",
+      "ev ödevi"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Fehler"
+    ],
+    "tr": [
+      "hata",
+      "yanlış"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Beispiel"
+    ],
+    "tr": [
+      "örnek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Pause"
+    ],
+    "tr": [
+      "mola",
+      "teneffüs",
+      "ara"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "einladen"
+    ],
+    "tr": [
+      "davet etmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "vergessen"
+    ],
+    "tr": [
+      "unutmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "erinnern"
+    ],
+    "tr": [
+      "hatırlatmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "sich erinnern"
+    ],
+    "tr": [
+      "hatırlamak",
+      "anımsamak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "verstehen"
+    ],
+    "tr": [
+      "anlamak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "erklären"
+    ],
+    "tr": [
+      "açıklamak",
+      "anlatmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "helfen"
+    ],
+    "tr": [
+      "yardım etmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "bezahlen",
+      "zahlen"
+    ],
+    "tr": [
+      "ödemek",
+      "para ödemek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "verkaufen"
+    ],
+    "tr": [
+      "satmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "bestellen"
+    ],
+    "tr": [
+      "sipariş etmek",
+      "sipariş vermek",
+      "ısmarlamak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "probieren"
+    ],
+    "tr": [
+      "denemek",
+      "tatmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "anrufen"
+    ],
+    "tr": [
+      "telefon etmek",
+      "aramak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "warten"
+    ],
+    "tr": [
+      "beklemek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "beginnen",
+      "anfangen"
+    ],
+    "tr": [
+      "başlamak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "enden",
+      "aufhören"
+    ],
+    "tr": [
+      "bitmek",
+      "sona ermek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "aufstehen"
+    ],
+    "tr": [
+      "kalkmak",
+      "ayağa kalkmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "einkaufen"
+    ],
+    "tr": [
+      "alışveriş yapmak",
+      "alışveriş etmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "aufräumen"
+    ],
+    "tr": [
+      "toplamak",
+      "ortalığı toplamak",
+      "toparlamak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "putzen"
+    ],
+    "tr": [
+      "temizlemek",
+      "temizlik yapmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "waschen"
+    ],
+    "tr": [
+      "yıkamak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "umziehen"
+    ],
+    "tr": [
+      "taşınmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "sich freuen"
+    ],
+    "tr": [
+      "sevinmek",
+      "mutlu olmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "verlieren"
+    ],
+    "tr": [
+      "kaybetmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "finden"
+    ],
+    "tr": [
+      "bulmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "gewinnen"
+    ],
+    "tr": [
+      "kazanmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "schwimmen"
+    ],
+    "tr": [
+      "yüzmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "tragen"
+    ],
+    "tr": [
+      "taşımak",
+      "giymek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "bringen"
+    ],
+    "tr": [
+      "getirmek",
+      "götürmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "gefährlich"
+    ],
+    "tr": [
+      "tehlikeli"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "gesund"
+    ],
+    "tr": [
+      "sağlıklı"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "krank"
+    ],
+    "tr": [
+      "hasta"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "wichtig"
+    ],
+    "tr": [
+      "önemli"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "einfach",
+      "leicht"
+    ],
+    "tr": [
+      "kolay",
+      "basit"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "schwierig",
+      "schwer"
+    ],
+    "tr": [
+      "zor",
+      "güç"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "laut"
+    ],
+    "tr": [
+      "gürültülü",
+      "yüksek sesle",
+      "sesli"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "leise"
+    ],
+    "tr": [
+      "sessiz",
+      "alçak sesle"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "freundlich"
+    ],
+    "tr": [
+      "arkadaş canlısı",
+      "güler yüzlü",
+      "nazik"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "traurig"
+    ],
+    "tr": [
+      "üzgün",
+      "hüzünlü"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "glücklich"
+    ],
+    "tr": [
+      "mutlu"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "hungrig"
+    ],
+    "tr": [
+      "aç"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "langweilig"
+    ],
+    "tr": [
+      "sıkıcı"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "vielleicht"
+    ],
+    "tr": [
+      "belki"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "manchmal"
+    ],
+    "tr": [
+      "bazen",
+      "ara sıra"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Flugzeug"
+    ],
+    "tr": [
+      "uçak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Schiff"
+    ],
+    "tr": [
+      "gemi"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Führerschein"
+    ],
+    "tr": [
+      "ehliyet",
+      "sürücü belgesi"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Haltestelle"
+    ],
+    "tr": [
+      "durak",
+      "otobüs durağı"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Brücke"
+    ],
+    "tr": [
+      "köprü"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Gebäude"
+    ],
+    "tr": [
+      "bina",
+      "yapı"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Kirche"
+    ],
+    "tr": [
+      "kilise"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Moschee"
+    ],
+    "tr": [
+      "cami"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Schloss"
+    ],
+    "tr": [
+      "şato",
+      "saray",
+      "kilit"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Bibliothek",
+      "die Bücherei"
+    ],
+    "tr": [
+      "kütüphane"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Museum"
+    ],
+    "tr": [
+      "müze"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Post"
+    ],
+    "tr": [
+      "posta",
+      "postane"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Polizei"
+    ],
+    "tr": [
+      "polis"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Feuerwehr"
+    ],
+    "tr": [
+      "itfaiye"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Werkstatt"
+    ],
+    "tr": [
+      "tamirhane",
+      "atölye"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Fabrik"
+    ],
+    "tr": [
+      "fabrika"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Strand"
+    ],
+    "tr": [
+      "plaj",
+      "sahil",
+      "kumsal"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der See"
+    ],
+    "tr": [
+      "göl"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Himmel"
+    ],
+    "tr": [
+      "gökyüzü",
+      "gök"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Stern"
+    ],
+    "tr": [
+      "yıldız"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Mond"
+    ],
+    "tr": [
+      "ay"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Erde"
+    ],
+    "tr": [
+      "yeryüzü",
+      "dünya",
+      "toprak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Welt"
+    ],
+    "tr": [
+      "dünya"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Sturm"
+    ],
+    "tr": [
+      "fırtına"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Gewitter"
+    ],
+    "tr": [
+      "gök gürültülü fırtına",
+      "fırtına"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Nebel"
+    ],
+    "tr": [
+      "sis"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Wand"
+    ],
+    "tr": [
+      "duvar"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Boden"
+    ],
+    "tr": [
+      "zemin",
+      "yer",
+      "toprak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Decke"
+    ],
+    "tr": [
+      "battaniye",
+      "tavan",
+      "örtü"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Kissen"
+    ],
+    "tr": [
+      "yastık"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Keller"
+    ],
+    "tr": [
+      "bodrum",
+      "kiler"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Dach"
+    ],
+    "tr": [
+      "çatı",
+      "dam"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Vorhang"
+    ],
+    "tr": [
+      "perde"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Heizung"
+    ],
+    "tr": [
+      "kalorifer",
+      "ısıtma"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Waschmaschine"
+    ],
+    "tr": [
+      "çamaşır makinesi"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Regal"
+    ],
+    "tr": [
+      "raf"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Seife"
+    ],
+    "tr": [
+      "sabun"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Handtuch"
+    ],
+    "tr": [
+      "havlu"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Zahnbürste"
+    ],
+    "tr": [
+      "diş fırçası"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Kleid"
+    ],
+    "tr": [
+      "elbise"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Rock"
+    ],
+    "tr": [
+      "etek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Jacke"
+    ],
+    "tr": [
+      "ceket",
+      "mont"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Pullover"
+    ],
+    "tr": [
+      "kazak",
+      "süveter"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Hut"
+    ],
+    "tr": [
+      "şapka"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Mütze"
+    ],
+    "tr": [
+      "bere",
+      "şapka"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Regenschirm"
+    ],
+    "tr": [
+      "şemsiye"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Socke",
+      "die Socken"
+    ],
+    "tr": [
+      "çorap"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Ring"
+    ],
+    "tr": [
+      "yüzük"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Blut"
+    ],
+    "tr": [
+      "kan"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Haut"
+    ],
+    "tr": [
+      "cilt",
+      "deri",
+      "ten"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Gesicht"
+    ],
+    "tr": [
+      "yüz",
+      "surat"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Hals"
+    ],
+    "tr": [
+      "boyun",
+      "boğaz"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Arm"
+    ],
+    "tr": [
+      "kol"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Bein"
+    ],
+    "tr": [
+      "bacak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Schulter"
+    ],
+    "tr": [
+      "omuz"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Husten"
+    ],
+    "tr": [
+      "öksürük"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Schnupfen"
+    ],
+    "tr": [
+      "nezle",
+      "burun akıntısı"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Grippe"
+    ],
+    "tr": [
+      "grip"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Arbeit"
+    ],
+    "tr": [
+      "iş",
+      "çalışma"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Aufgabe"
+    ],
+    "tr": [
+      "görev",
+      "ödev"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Kunde"
+    ],
+    "tr": [
+      "müşteri"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Verkäufer"
+    ],
+    "tr": [
+      "satıcı",
+      "tezgahtar"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Koch"
+    ],
+    "tr": [
+      "aşçı"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Kellner"
+    ],
+    "tr": [
+      "garson"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Gast"
+    ],
+    "tr": [
+      "misafir",
+      "konuk"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Fest",
+      "die Feier"
+    ],
+    "tr": [
+      "kutlama",
+      "şenlik",
+      "parti"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Einladung"
+    ],
+    "tr": [
+      "davet",
+      "davetiye"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Spiel"
+    ],
+    "tr": [
+      "oyun",
+      "maç"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Mannschaft"
+    ],
+    "tr": [
+      "takım",
+      "ekip"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Ausflug"
+    ],
+    "tr": [
+      "gezi",
+      "günübirlik gezi"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Sehenswürdigkeit"
+    ],
+    "tr": [
+      "gezilecek yer",
+      "turistik yer",
+      "görülmeye değer yer"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Übung"
+    ],
+    "tr": [
+      "alıştırma",
+      "egzersiz"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Zeugnis"
+    ],
+    "tr": [
+      "karne",
+      "diploma"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Unterricht"
+    ],
+    "tr": [
+      "ders"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "das Ende"
+    ],
+    "tr": [
+      "son",
+      "bitiş"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Anfang",
+      "der Beginn"
+    ],
+    "tr": [
+      "başlangıç"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "die Hilfe"
+    ],
+    "tr": [
+      "yardım"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Wunsch"
+    ],
+    "tr": [
+      "dilek",
+      "istek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "der Traum"
+    ],
+    "tr": [
+      "rüya",
+      "hayal"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "fliegen"
+    ],
+    "tr": [
+      "uçmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "ankommen"
+    ],
+    "tr": [
+      "varmak",
+      "ulaşmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "abfahren"
+    ],
+    "tr": [
+      "hareket etmek",
+      "kalkmak",
+      "yola çıkmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "einsteigen"
+    ],
+    "tr": [
+      "binmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "aussteigen"
+    ],
+    "tr": [
+      "inmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "mieten"
+    ],
+    "tr": [
+      "kiralamak",
+      "kira tutmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "schicken",
+      "senden"
+    ],
+    "tr": [
+      "göndermek",
+      "yollamak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "bekommen",
+      "erhalten"
+    ],
+    "tr": [
+      "almak",
+      "elde etmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "leihen"
+    ],
+    "tr": [
+      "ödünç vermek",
+      "ödünç almak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "benutzen",
+      "verwenden"
+    ],
+    "tr": [
+      "kullanmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "schneiden"
+    ],
+    "tr": [
+      "kesmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "fallen"
+    ],
+    "tr": [
+      "düşmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "springen"
+    ],
+    "tr": [
+      "zıplamak",
+      "atlamak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "werfen"
+    ],
+    "tr": [
+      "atmak",
+      "fırlatmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "schlagen"
+    ],
+    "tr": [
+      "vurmak",
+      "dövmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "ziehen"
+    ],
+    "tr": [
+      "çekmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "drücken"
+    ],
+    "tr": [
+      "basmak",
+      "itmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "hoffen"
+    ],
+    "tr": [
+      "ummak",
+      "ümit etmek",
+      "umut etmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "glauben"
+    ],
+    "tr": [
+      "inanmak",
+      "sanmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "wünschen"
+    ],
+    "tr": [
+      "dilemek",
+      "istemek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "feiern"
+    ],
+    "tr": [
+      "kutlamak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "träumen"
+    ],
+    "tr": [
+      "rüya görmek",
+      "hayal kurmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "fotografieren"
+    ],
+    "tr": [
+      "fotoğraf çekmek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "wandern"
+    ],
+    "tr": [
+      "doğa yürüyüşü yapmak",
+      "yürüyüş yapmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "stehlen"
+    ],
+    "tr": [
+      "çalmak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "breit"
+    ],
+    "tr": [
+      "geniş",
+      "enli"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "weit"
+    ],
+    "tr": [
+      "uzak",
+      "geniş"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "nah"
+    ],
+    "tr": [
+      "yakın"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "hoch"
+    ],
+    "tr": [
+      "yüksek"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "tief"
+    ],
+    "tr": [
+      "derin"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "dick"
+    ],
+    "tr": [
+      "kalın",
+      "şişman"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "dünn"
+    ],
+    "tr": [
+      "ince",
+      "zayıf"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "stark"
+    ],
+    "tr": [
+      "güçlü",
+      "kuvvetli"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "schwach"
+    ],
+    "tr": [
+      "güçsüz",
+      "zayıf"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "reich"
+    ],
+    "tr": [
+      "zengin"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "arm"
+    ],
+    "tr": [
+      "fakir",
+      "yoksul"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "hell"
+    ],
+    "tr": [
+      "aydınlık",
+      "açık"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "dunkel"
+    ],
+    "tr": [
+      "karanlık",
+      "koyu"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "nass"
+    ],
+    "tr": [
+      "ıslak"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "trocken"
+    ],
+    "tr": [
+      "kuru"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "frisch"
+    ],
+    "tr": [
+      "taze"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "süß"
+    ],
+    "tr": [
+      "tatlı",
+      "şeker"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "bequem"
+    ],
+    "tr": [
+      "rahat",
+      "konforlu"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "berühmt"
+    ],
+    "tr": [
+      "ünlü",
+      "meşhur"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "interessant"
+    ],
+    "tr": [
+      "ilginç",
+      "enteresan"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "möglich"
+    ],
+    "tr": [
+      "mümkün",
+      "olası"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "pünktlich"
+    ],
+    "tr": [
+      "dakik",
+      "tam zamanında"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "fertig"
+    ],
+    "tr": [
+      "hazır",
+      "bitmiş"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "allein"
+    ],
+    "tr": [
+      "yalnız",
+      "tek başına"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "zusammen"
+    ],
+    "tr": [
+      "birlikte",
+      "beraber"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "sofort"
+    ],
+    "tr": [
+      "hemen",
+      "derhal"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "bald"
+    ],
+    "tr": [
+      "yakında"
+    ]
+  },
+  {
+    "lv": "A2",
+    "de": [
+      "überall"
+    ],
+    "tr": [
+      "her yerde",
+      "her yer"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Erfahrung"
+    ],
+    "tr": [
+      "deneyim",
+      "tecrübe"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Bewerbung"
+    ],
+    "tr": [
+      "başvuru",
+      "iş başvurusu"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Lebenslauf"
+    ],
+    "tr": [
+      "özgeçmiş",
+      "cv"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Vorstellungsgespräch"
+    ],
+    "tr": [
+      "iş görüşmesi",
+      "mülakat"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Ausbildung"
+    ],
+    "tr": [
+      "meslek eğitimi",
+      "eğitim"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Studium"
+    ],
+    "tr": [
+      "üniversite eğitimi",
+      "üniversite öğrenimi",
+      "öğrenim",
+      "yükseköğrenim"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Gehalt"
+    ],
+    "tr": [
+      "maaş",
+      "aylık"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Vertrag"
+    ],
+    "tr": [
+      "sözleşme",
+      "kontrat"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Kündigung"
+    ],
+    "tr": [
+      "fesih",
+      "işten çıkarma",
+      "istifa"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Arbeitgeber"
+    ],
+    "tr": [
+      "işveren"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Arbeitnehmer"
+    ],
+    "tr": [
+      "çalışan",
+      "işçi"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Verantwortung"
+    ],
+    "tr": [
+      "sorumluluk"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Entscheidung"
+    ],
+    "tr": [
+      "karar"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Meinung"
+    ],
+    "tr": [
+      "fikir",
+      "görüş",
+      "düşünce"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Vorteil"
+    ],
+    "tr": [
+      "avantaj",
+      "yarar",
+      "üstünlük"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Nachteil"
+    ],
+    "tr": [
+      "dezavantaj",
+      "sakınca"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Umwelt"
+    ],
+    "tr": [
+      "çevre"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Umweltverschmutzung"
+    ],
+    "tr": [
+      "çevre kirliliği"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Gesellschaft"
+    ],
+    "tr": [
+      "toplum"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Regierung"
+    ],
+    "tr": [
+      "hükümet"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Gesetz"
+    ],
+    "tr": [
+      "yasa",
+      "kanun"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Wahl"
+    ],
+    "tr": [
+      "seçim"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Freiheit"
+    ],
+    "tr": [
+      "özgürlük",
+      "hürriyet"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Frieden"
+    ],
+    "tr": [
+      "barış"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Krieg"
+    ],
+    "tr": [
+      "savaş"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Grenze"
+    ],
+    "tr": [
+      "sınır"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Heimat"
+    ],
+    "tr": [
+      "memleket",
+      "vatan",
+      "yurt"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Kultur"
+    ],
+    "tr": [
+      "kültür"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Gewohnheit"
+    ],
+    "tr": [
+      "alışkanlık"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Vorurteil"
+    ],
+    "tr": [
+      "önyargı"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Beziehung"
+    ],
+    "tr": [
+      "ilişki"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Freundschaft"
+    ],
+    "tr": [
+      "arkadaşlık",
+      "dostluk"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Vertrauen"
+    ],
+    "tr": [
+      "güven"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Streit"
+    ],
+    "tr": [
+      "kavga",
+      "tartışma"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Lösung"
+    ],
+    "tr": [
+      "çözüm"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Ziel"
+    ],
+    "tr": [
+      "hedef",
+      "amaç"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Erfolg"
+    ],
+    "tr": [
+      "başarı"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Hoffnung"
+    ],
+    "tr": [
+      "umut",
+      "ümit"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Angst"
+    ],
+    "tr": [
+      "korku",
+      "kaygı"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Überraschung"
+    ],
+    "tr": [
+      "sürpriz"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Gefühl"
+    ],
+    "tr": [
+      "duygu",
+      "his"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Kindheit"
+    ],
+    "tr": [
+      "çocukluk"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Zukunft"
+    ],
+    "tr": [
+      "gelecek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Vergangenheit"
+    ],
+    "tr": [
+      "geçmiş"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Gegenwart"
+    ],
+    "tr": [
+      "şimdiki zaman",
+      "şu an",
+      "günümüz"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Unterschied"
+    ],
+    "tr": [
+      "fark"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Möglichkeit"
+    ],
+    "tr": [
+      "olanak",
+      "imkan",
+      "olasılık"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Werbung"
+    ],
+    "tr": [
+      "reklam"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Zeitschrift"
+    ],
+    "tr": [
+      "dergi"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Bericht"
+    ],
+    "tr": [
+      "rapor",
+      "haber"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Versicherung"
+    ],
+    "tr": [
+      "sigorta"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Unfall"
+    ],
+    "tr": [
+      "kaza"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Verspätung"
+    ],
+    "tr": [
+      "gecikme",
+      "rötar"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Stau"
+    ],
+    "tr": [
+      "trafik sıkışıklığı",
+      "trafik"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Quittung"
+    ],
+    "tr": [
+      "makbuz",
+      "fiş"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Rabatt"
+    ],
+    "tr": [
+      "indirim"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Unterschrift"
+    ],
+    "tr": [
+      "imza"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Formular"
+    ],
+    "tr": [
+      "form"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Gebrauchsanweisung"
+    ],
+    "tr": [
+      "kullanım kılavuzu",
+      "kullanma kılavuzu"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Ergebnis"
+    ],
+    "tr": [
+      "sonuç"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Grund"
+    ],
+    "tr": [
+      "neden",
+      "sebep"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Verbraucher"
+    ],
+    "tr": [
+      "tüketici"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Ernährung"
+    ],
+    "tr": [
+      "beslenme"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Krankheit"
+    ],
+    "tr": [
+      "hastalık"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "sich bewerben"
+    ],
+    "tr": [
+      "başvurmak",
+      "başvuru yapmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "kündigen"
+    ],
+    "tr": [
+      "istifa etmek",
+      "feshetmek",
+      "işten çıkarmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "sich entscheiden"
+    ],
+    "tr": [
+      "karar vermek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "vorschlagen"
+    ],
+    "tr": [
+      "önermek",
+      "teklif etmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "empfehlen"
+    ],
+    "tr": [
+      "tavsiye etmek",
+      "önermek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "vergleichen"
+    ],
+    "tr": [
+      "karşılaştırmak",
+      "kıyaslamak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "beschreiben"
+    ],
+    "tr": [
+      "tarif etmek",
+      "betimlemek",
+      "tanımlamak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "verbessern"
+    ],
+    "tr": [
+      "iyileştirmek",
+      "geliştirmek",
+      "düzeltmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "sich beschweren"
+    ],
+    "tr": [
+      "şikayet etmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "sich entschuldigen"
+    ],
+    "tr": [
+      "özür dilemek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "sich gewöhnen"
+    ],
+    "tr": [
+      "alışmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "sich verabreden"
+    ],
+    "tr": [
+      "buluşmak için sözleşmek",
+      "sözleşmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "sich kümmern"
+    ],
+    "tr": [
+      "ilgilenmek",
+      "bakmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "sich verlieben"
+    ],
+    "tr": [
+      "aşık olmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "sich ärgern"
+    ],
+    "tr": [
+      "kızmak",
+      "sinirlenmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "versprechen"
+    ],
+    "tr": [
+      "söz vermek",
+      "vadetmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "lügen"
+    ],
+    "tr": [
+      "yalan söylemek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "erlauben"
+    ],
+    "tr": [
+      "izin vermek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "verbieten"
+    ],
+    "tr": [
+      "yasaklamak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "verhindern"
+    ],
+    "tr": [
+      "engellemek",
+      "önlemek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "erreichen"
+    ],
+    "tr": [
+      "ulaşmak",
+      "erişmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "teilnehmen"
+    ],
+    "tr": [
+      "katılmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "stattfinden"
+    ],
+    "tr": [
+      "gerçekleşmek",
+      "yapılmak",
+      "düzenlenmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "verschwenden"
+    ],
+    "tr": [
+      "israf etmek",
+      "boşa harcamak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "sparen"
+    ],
+    "tr": [
+      "biriktirmek",
+      "tasarruf etmek",
+      "para biriktirmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "schützen"
+    ],
+    "tr": [
+      "korumak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "wachsen"
+    ],
+    "tr": [
+      "büyümek",
+      "artmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "reparieren"
+    ],
+    "tr": [
+      "tamir etmek",
+      "onarmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "übersetzen"
+    ],
+    "tr": [
+      "çevirmek",
+      "tercüme etmek",
+      "çeviri yapmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "ausgeben"
+    ],
+    "tr": [
+      "harcamak",
+      "para harcamak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "ablehnen"
+    ],
+    "tr": [
+      "reddetmek",
+      "geri çevirmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "annehmen"
+    ],
+    "tr": [
+      "kabul etmek",
+      "varsaymak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "ehrlich"
+    ],
+    "tr": [
+      "dürüst"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "zuverlässig"
+    ],
+    "tr": [
+      "güvenilir"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "neugierig"
+    ],
+    "tr": [
+      "meraklı"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "geduldig"
+    ],
+    "tr": [
+      "sabırlı"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "höflich"
+    ],
+    "tr": [
+      "kibar",
+      "nazik"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "faul"
+    ],
+    "tr": [
+      "tembel"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "fleißig"
+    ],
+    "tr": [
+      "çalışkan"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "selbstständig"
+    ],
+    "tr": [
+      "bağımsız",
+      "kendi başına"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "eifersüchtig"
+    ],
+    "tr": [
+      "kıskanç"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "schüchtern"
+    ],
+    "tr": [
+      "utangaç",
+      "çekingen"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "notwendig",
+      "nötig"
+    ],
+    "tr": [
+      "gerekli",
+      "lazım"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "öffentlich"
+    ],
+    "tr": [
+      "halka açık",
+      "kamusal",
+      "umumi"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "plötzlich"
+    ],
+    "tr": [
+      "aniden",
+      "birdenbire",
+      "ansızın"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "wahrscheinlich"
+    ],
+    "tr": [
+      "muhtemelen",
+      "büyük ihtimalle",
+      "olası"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "trotzdem"
+    ],
+    "tr": [
+      "yine de",
+      "buna rağmen"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "deshalb",
+      "deswegen",
+      "daher",
+      "darum"
+    ],
+    "tr": [
+      "bu yüzden",
+      "bu nedenle",
+      "onun için"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "obwohl"
+    ],
+    "tr": [
+      "olmasına rağmen",
+      "rağmen",
+      "-e rağmen"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Nebenkosten"
+    ],
+    "tr": [
+      "yan giderler",
+      "ek masraflar"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Überweisung"
+    ],
+    "tr": [
+      "havale",
+      "para transferi"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Konto"
+    ],
+    "tr": [
+      "banka hesabı",
+      "hesap"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Kredit",
+      "das Darlehen"
+    ],
+    "tr": [
+      "kredi"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Bedeutung"
+    ],
+    "tr": [
+      "anlam",
+      "önem"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Zweck"
+    ],
+    "tr": [
+      "amaç",
+      "gaye"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Regel"
+    ],
+    "tr": [
+      "kural"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Pflicht"
+    ],
+    "tr": [
+      "görev",
+      "zorunluluk",
+      "yükümlülük"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Recht"
+    ],
+    "tr": [
+      "hak",
+      "hukuk"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Strafe"
+    ],
+    "tr": [
+      "ceza"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Verbrechen"
+    ],
+    "tr": [
+      "suç",
+      "cinayet"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Schuld"
+    ],
+    "tr": [
+      "suç",
+      "kabahat"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Gericht"
+    ],
+    "tr": [
+      "mahkeme",
+      "yemek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Zeuge"
+    ],
+    "tr": [
+      "tanık",
+      "şahit"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Wahrheit"
+    ],
+    "tr": [
+      "gerçek",
+      "hakikat",
+      "doğru"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Lüge"
+    ],
+    "tr": [
+      "yalan"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Geheimnis"
+    ],
+    "tr": [
+      "sır",
+      "gizem"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Gespräch"
+    ],
+    "tr": [
+      "konuşma",
+      "sohbet",
+      "görüşme"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Rat",
+      "der Ratschlag"
+    ],
+    "tr": [
+      "öğüt",
+      "tavsiye",
+      "nasihat"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Vorschlag"
+    ],
+    "tr": [
+      "öneri",
+      "teklif"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Erlaubnis"
+    ],
+    "tr": [
+      "izin",
+      "müsaade"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Verbot"
+    ],
+    "tr": [
+      "yasak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Sendung"
+    ],
+    "tr": [
+      "yayın",
+      "program"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Zuschauer"
+    ],
+    "tr": [
+      "seyirci",
+      "izleyici"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Schauspieler"
+    ],
+    "tr": [
+      "oyuncu",
+      "aktör"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Künstler"
+    ],
+    "tr": [
+      "sanatçı"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Kunst"
+    ],
+    "tr": [
+      "sanat"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Gemälde"
+    ],
+    "tr": [
+      "tablo",
+      "resim"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Ausstellung"
+    ],
+    "tr": [
+      "sergi"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Schriftsteller",
+      "der Autor"
+    ],
+    "tr": [
+      "yazar"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Geschichte"
+    ],
+    "tr": [
+      "hikaye",
+      "tarih"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Gedicht"
+    ],
+    "tr": [
+      "şiir"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Erdbeben"
+    ],
+    "tr": [
+      "deprem"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Überschwemmung"
+    ],
+    "tr": [
+      "sel",
+      "su baskını"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Strom"
+    ],
+    "tr": [
+      "elektrik",
+      "akım"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Energie"
+    ],
+    "tr": [
+      "enerji"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Luft"
+    ],
+    "tr": [
+      "hava"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Pflanze"
+    ],
+    "tr": [
+      "bitki"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Klima"
+    ],
+    "tr": [
+      "iklim"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Landschaft"
+    ],
+    "tr": [
+      "manzara",
+      "peyzaj"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Rente"
+    ],
+    "tr": [
+      "emeklilik",
+      "emekli maaşı"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Weiterbildung",
+      "die Fortbildung"
+    ],
+    "tr": [
+      "meslek içi eğitim",
+      "ek eğitim"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Praktikum"
+    ],
+    "tr": [
+      "staj"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Fremdsprache"
+    ],
+    "tr": [
+      "yabancı dil"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Abschluss"
+    ],
+    "tr": [
+      "mezuniyet",
+      "diploma"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Note"
+    ],
+    "tr": [
+      "not"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Fach"
+    ],
+    "tr": [
+      "branş",
+      "ders",
+      "alan"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Gedächtnis"
+    ],
+    "tr": [
+      "hafıza",
+      "bellek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Mühe"
+    ],
+    "tr": [
+      "zahmet",
+      "çaba",
+      "emek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Ehe"
+    ],
+    "tr": [
+      "evlilik"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Scheidung"
+    ],
+    "tr": [
+      "boşanma"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Erziehung"
+    ],
+    "tr": [
+      "yetiştirme",
+      "eğitim",
+      "terbiye"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Verwandte",
+      "die Verwandten"
+    ],
+    "tr": [
+      "akraba",
+      "akrabalar"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Erwachsene"
+    ],
+    "tr": [
+      "yetişkin"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Jugendliche"
+    ],
+    "tr": [
+      "ergen",
+      "genç"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Jugend"
+    ],
+    "tr": [
+      "gençlik"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Alter"
+    ],
+    "tr": [
+      "yaş",
+      "yaşlılık"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Tod"
+    ],
+    "tr": [
+      "ölüm"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Geburt"
+    ],
+    "tr": [
+      "doğum"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Operation"
+    ],
+    "tr": [
+      "ameliyat"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Wunde"
+    ],
+    "tr": [
+      "yara"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Untersuchung"
+    ],
+    "tr": [
+      "muayene",
+      "inceleme"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Werkzeug"
+    ],
+    "tr": [
+      "alet",
+      "araç gereç"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "das Gerät"
+    ],
+    "tr": [
+      "cihaz",
+      "alet"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "der Bildschirm"
+    ],
+    "tr": [
+      "ekran"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "die Datei"
+    ],
+    "tr": [
+      "dosya"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "bemerken",
+      "merken"
+    ],
+    "tr": [
+      "fark etmek",
+      "farkına varmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "beobachten"
+    ],
+    "tr": [
+      "gözlemlemek",
+      "izlemek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "bitten"
+    ],
+    "tr": [
+      "rica etmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "danken",
+      "sich bedanken"
+    ],
+    "tr": [
+      "teşekkür etmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "bedeuten"
+    ],
+    "tr": [
+      "anlamına gelmek",
+      "demek olmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "besitzen"
+    ],
+    "tr": [
+      "sahip olmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "bestehen"
+    ],
+    "tr": [
+      "sınavı geçmek",
+      "geçmek",
+      "başarmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "durchfallen"
+    ],
+    "tr": [
+      "sınavda kalmak",
+      "kalmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "drucken"
+    ],
+    "tr": [
+      "yazdırmak",
+      "basmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "entdecken"
+    ],
+    "tr": [
+      "keşfetmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "erfinden"
+    ],
+    "tr": [
+      "icat etmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "erfahren"
+    ],
+    "tr": [
+      "haber almak",
+      "öğrenmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "erkennen"
+    ],
+    "tr": [
+      "tanımak",
+      "fark etmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "erziehen"
+    ],
+    "tr": [
+      "yetiştirmek",
+      "eğitmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "fehlen"
+    ],
+    "tr": [
+      "eksik olmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "folgen"
+    ],
+    "tr": [
+      "takip etmek",
+      "izlemek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "fühlen"
+    ],
+    "tr": [
+      "hissetmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "funktionieren"
+    ],
+    "tr": [
+      "çalışmak",
+      "işlemek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "gehören"
+    ],
+    "tr": [
+      "ait olmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "gründen"
+    ],
+    "tr": [
+      "kurmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "heilen"
+    ],
+    "tr": [
+      "iyileştirmek",
+      "tedavi etmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "heiraten"
+    ],
+    "tr": [
+      "evlenmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "kämpfen"
+    ],
+    "tr": [
+      "mücadele etmek",
+      "savaşmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "kritisieren"
+    ],
+    "tr": [
+      "eleştirmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "leiden"
+    ],
+    "tr": [
+      "acı çekmek",
+      "ıstırap çekmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "löschen"
+    ],
+    "tr": [
+      "silmek",
+      "söndürmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "lösen"
+    ],
+    "tr": [
+      "çözmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "passieren",
+      "geschehen"
+    ],
+    "tr": [
+      "meydana gelmek",
+      "olmak",
+      "gerçekleşmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "planen"
+    ],
+    "tr": [
+      "planlamak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "retten"
+    ],
+    "tr": [
+      "kurtarmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "speichern"
+    ],
+    "tr": [
+      "kaydetmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "sterben"
+    ],
+    "tr": [
+      "ölmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "streiten",
+      "sich streiten"
+    ],
+    "tr": [
+      "kavga etmek",
+      "tartışmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "teilen"
+    ],
+    "tr": [
+      "paylaşmak",
+      "bölmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "sich trennen"
+    ],
+    "tr": [
+      "ayrılmak",
+      "boşanmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "überraschen"
+    ],
+    "tr": [
+      "şaşırtmak",
+      "sürpriz yapmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "unterschreiben"
+    ],
+    "tr": [
+      "imzalamak",
+      "imza atmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "verändern"
+    ],
+    "tr": [
+      "değiştirmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "verdienen"
+    ],
+    "tr": [
+      "para kazanmak",
+      "kazanmak",
+      "hak etmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "verletzen"
+    ],
+    "tr": [
+      "yaralamak",
+      "incitmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "vermissen"
+    ],
+    "tr": [
+      "özlemek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "verstecken"
+    ],
+    "tr": [
+      "saklamak",
+      "gizlemek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "vertrauen"
+    ],
+    "tr": [
+      "güvenmek",
+      "itimat etmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "wählen"
+    ],
+    "tr": [
+      "seçmek",
+      "oy vermek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "wecken"
+    ],
+    "tr": [
+      "uyandırmak"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "wiederholen"
+    ],
+    "tr": [
+      "tekrarlamak",
+      "tekrar etmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "zerstören"
+    ],
+    "tr": [
+      "yok etmek",
+      "tahrip etmek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "dankbar"
+    ],
+    "tr": [
+      "minnettar",
+      "müteşekkir"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "einsam"
+    ],
+    "tr": [
+      "yalnız",
+      "tek başına"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "ernst"
+    ],
+    "tr": [
+      "ciddi"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "feucht"
+    ],
+    "tr": [
+      "nemli",
+      "rutubetli"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "flexibel"
+    ],
+    "tr": [
+      "esnek"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "gerecht"
+    ],
+    "tr": [
+      "adil",
+      "adaletli"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "giftig"
+    ],
+    "tr": [
+      "zehirli"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "großartig"
+    ],
+    "tr": [
+      "harika",
+      "muhteşem"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "hässlich"
+    ],
+    "tr": [
+      "çirkin"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "heimlich"
+    ],
+    "tr": [
+      "gizlice",
+      "gizli"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "klug"
+    ],
+    "tr": [
+      "akıllı",
+      "zeki"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "lebendig"
+    ],
+    "tr": [
+      "canlı",
+      "diri"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "mutig"
+    ],
+    "tr": [
+      "cesur",
+      "yürekli"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "nervös"
+    ],
+    "tr": [
+      "gergin",
+      "sinirli"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "neidisch"
+    ],
+    "tr": [
+      "kıskanç",
+      "haset"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "nützlich"
+    ],
+    "tr": [
+      "faydalı",
+      "yararlı"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "optimistisch"
+    ],
+    "tr": [
+      "iyimser"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "stolz"
+    ],
+    "tr": [
+      "gururlu"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "stur"
+    ],
+    "tr": [
+      "inatçı"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "sicher"
+    ],
+    "tr": [
+      "güvenli",
+      "emin"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "treu"
+    ],
+    "tr": [
+      "sadık",
+      "vefalı"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "unabhängig"
+    ],
+    "tr": [
+      "bağımsız"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "verrückt"
+    ],
+    "tr": [
+      "deli",
+      "çılgın"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "wertvoll"
+    ],
+    "tr": [
+      "değerli",
+      "kıymetli"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "wütend"
+    ],
+    "tr": [
+      "öfkeli",
+      "kızgın"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "zufrieden"
+    ],
+    "tr": [
+      "memnun",
+      "hoşnut"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "außerdem"
+    ],
+    "tr": [
+      "ayrıca",
+      "bunun dışında"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "endlich"
+    ],
+    "tr": [
+      "nihayet",
+      "sonunda"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "normalerweise"
+    ],
+    "tr": [
+      "normalde",
+      "genellikle"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "ungefähr"
+    ],
+    "tr": [
+      "yaklaşık",
+      "aşağı yukarı"
+    ]
+  },
+  {
+    "lv": "B1",
+    "de": [
+      "tatsächlich"
+    ],
+    "tr": [
+      "gerçekten",
+      "sahiden"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Herausforderung"
+    ],
+    "tr": [
+      "zorluk",
+      "meydan okuma"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Voraussetzung"
+    ],
+    "tr": [
+      "ön koşul",
+      "önkoşul",
+      "şart"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Entwicklung"
+    ],
+    "tr": [
+      "gelişme",
+      "gelişim"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Forschung"
+    ],
+    "tr": [
+      "araştırma"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Wissenschaft"
+    ],
+    "tr": [
+      "bilim"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Nachhaltigkeit"
+    ],
+    "tr": [
+      "sürdürülebilirlik"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Klimawandel"
+    ],
+    "tr": [
+      "iklim değişikliği"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Bevölkerung"
+    ],
+    "tr": [
+      "nüfus",
+      "halk"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Wirtschaft"
+    ],
+    "tr": [
+      "ekonomi",
+      "iktisat"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Wettbewerb"
+    ],
+    "tr": [
+      "rekabet",
+      "yarışma"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Nachfrage"
+    ],
+    "tr": [
+      "talep"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "das Angebot"
+    ],
+    "tr": [
+      "teklif",
+      "arz"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Umsatz"
+    ],
+    "tr": [
+      "ciro"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Gewinn"
+    ],
+    "tr": [
+      "kâr",
+      "kazanç"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Verlust"
+    ],
+    "tr": [
+      "kayıp",
+      "zarar"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Steuer"
+    ],
+    "tr": [
+      "vergi"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Schulden"
+    ],
+    "tr": [
+      "borç",
+      "borçlar"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Arbeitslosigkeit"
+    ],
+    "tr": [
+      "işsizlik"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Gleichberechtigung"
+    ],
+    "tr": [
+      "eşit haklar",
+      "eşitlik",
+      "hak eşitliği"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Gerechtigkeit"
+    ],
+    "tr": [
+      "adalet"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Minderheit"
+    ],
+    "tr": [
+      "azınlık"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Mehrheit"
+    ],
+    "tr": [
+      "çoğunluk"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Einwanderung"
+    ],
+    "tr": [
+      "göç",
+      "içe göç"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Flüchtling"
+    ],
+    "tr": [
+      "mülteci",
+      "sığınmacı"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Behörde"
+    ],
+    "tr": [
+      "resmi makam",
+      "resmi daire",
+      "makam"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Antrag"
+    ],
+    "tr": [
+      "başvuru",
+      "dilekçe"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Genehmigung"
+    ],
+    "tr": [
+      "izin",
+      "onay",
+      "ruhsat"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Vereinbarung"
+    ],
+    "tr": [
+      "anlaşma",
+      "mutabakat"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Verhandlung"
+    ],
+    "tr": [
+      "müzakere",
+      "pazarlık",
+      "görüşme"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Zusammenhang"
+    ],
+    "tr": [
+      "bağlantı",
+      "ilişki",
+      "bağlam"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Ursache"
+    ],
+    "tr": [
+      "neden",
+      "sebep"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Auswirkung"
+    ],
+    "tr": [
+      "etki",
+      "sonuç"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Maßnahme"
+    ],
+    "tr": [
+      "önlem",
+      "tedbir"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Bedingung"
+    ],
+    "tr": [
+      "koşul",
+      "şart"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Eigenschaft"
+    ],
+    "tr": [
+      "özellik",
+      "nitelik"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Fähigkeit"
+    ],
+    "tr": [
+      "yetenek",
+      "beceri",
+      "kabiliyet"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Kenntnis"
+    ],
+    "tr": [
+      "bilgi"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Aufmerksamkeit"
+    ],
+    "tr": [
+      "dikkat",
+      "ilgi"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Bereitschaft"
+    ],
+    "tr": [
+      "hazır olma",
+      "isteklilik",
+      "gönüllülük"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Rücksicht"
+    ],
+    "tr": [
+      "düşüncelilik",
+      "anlayış",
+      "saygı"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Eindruck"
+    ],
+    "tr": [
+      "izlenim"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "das Verhalten"
+    ],
+    "tr": [
+      "davranış"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "das Bedürfnis"
+    ],
+    "tr": [
+      "ihtiyaç",
+      "gereksinim"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Erwartung"
+    ],
+    "tr": [
+      "beklenti"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Enttäuschung"
+    ],
+    "tr": [
+      "hayal kırıklığı"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Zweifel"
+    ],
+    "tr": [
+      "şüphe",
+      "kuşku"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Sucht"
+    ],
+    "tr": [
+      "bağımlılık"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Abhängigkeit"
+    ],
+    "tr": [
+      "bağımlılık"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Rohstoff"
+    ],
+    "tr": [
+      "hammadde",
+      "ham madde"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Verkehr"
+    ],
+    "tr": [
+      "trafik",
+      "ulaşım"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Veranstaltung"
+    ],
+    "tr": [
+      "etkinlik"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Vortrag"
+    ],
+    "tr": [
+      "sunum",
+      "konferans",
+      "konuşma"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Umfrage"
+    ],
+    "tr": [
+      "anket"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Statistik"
+    ],
+    "tr": [
+      "istatistik"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Durchschnitt"
+    ],
+    "tr": [
+      "ortalama"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Anteil"
+    ],
+    "tr": [
+      "pay",
+      "oran"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "beeinflussen"
+    ],
+    "tr": [
+      "etkilemek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "berücksichtigen"
+    ],
+    "tr": [
+      "dikkate almak",
+      "göz önünde bulundurmak",
+      "hesaba katmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "behaupten"
+    ],
+    "tr": [
+      "iddia etmek",
+      "öne sürmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "begründen"
+    ],
+    "tr": [
+      "gerekçelendirmek",
+      "gerekçe göstermek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "beweisen"
+    ],
+    "tr": [
+      "kanıtlamak",
+      "ispatlamak",
+      "ispat etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "bezweifeln"
+    ],
+    "tr": [
+      "şüphe duymak",
+      "şüphe etmek",
+      "kuşku duymak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "vermuten"
+    ],
+    "tr": [
+      "tahmin etmek",
+      "sanmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "bestätigen"
+    ],
+    "tr": [
+      "onaylamak",
+      "doğrulamak",
+      "teyit etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "widersprechen"
+    ],
+    "tr": [
+      "karşı çıkmak",
+      "itiraz etmek",
+      "çelişmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "verzichten"
+    ],
+    "tr": [
+      "vazgeçmek",
+      "feragat etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "sich beteiligen"
+    ],
+    "tr": [
+      "katılmak",
+      "iştirak etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "sich auseinandersetzen"
+    ],
+    "tr": [
+      "ele almak",
+      "tartışmak",
+      "üzerinde durmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "sich bemühen"
+    ],
+    "tr": [
+      "çabalamak",
+      "gayret etmek",
+      "çaba göstermek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "sich weigern"
+    ],
+    "tr": [
+      "reddetmek",
+      "kaçınmak",
+      "direnmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "sich anpassen"
+    ],
+    "tr": [
+      "uyum sağlamak",
+      "uymak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "bewältigen"
+    ],
+    "tr": [
+      "üstesinden gelmek",
+      "başa çıkmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "vermeiden"
+    ],
+    "tr": [
+      "kaçınmak",
+      "sakınmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "verursachen"
+    ],
+    "tr": [
+      "neden olmak",
+      "sebep olmak",
+      "yol açmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "steigern"
+    ],
+    "tr": [
+      "artırmak",
+      "arttırmak",
+      "yükseltmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "senken"
+    ],
+    "tr": [
+      "düşürmek",
+      "azaltmak",
+      "indirmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "abnehmen"
+    ],
+    "tr": [
+      "azalmak",
+      "kilo vermek",
+      "zayıflamak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "zunehmen"
+    ],
+    "tr": [
+      "artmak",
+      "kilo almak",
+      "çoğalmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "unterstützen"
+    ],
+    "tr": [
+      "desteklemek",
+      "destek olmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "ermöglichen"
+    ],
+    "tr": [
+      "mümkün kılmak",
+      "olanak sağlamak",
+      "imkan vermek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "herstellen"
+    ],
+    "tr": [
+      "üretmek",
+      "imal etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "entsorgen"
+    ],
+    "tr": [
+      "atmak",
+      "bertaraf etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "verbrauchen"
+    ],
+    "tr": [
+      "tüketmek",
+      "harcamak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "betonen"
+    ],
+    "tr": [
+      "vurgulamak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "erwähnen"
+    ],
+    "tr": [
+      "bahsetmek",
+      "değinmek",
+      "söz etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "veröffentlichen"
+    ],
+    "tr": [
+      "yayımlamak",
+      "yayınlamak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "überzeugen"
+    ],
+    "tr": [
+      "ikna etmek",
+      "inandırmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "enttäuschen"
+    ],
+    "tr": [
+      "hayal kırıklığına uğratmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "scheitern"
+    ],
+    "tr": [
+      "başarısız olmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "gelingen"
+    ],
+    "tr": [
+      "başarmak",
+      "başarılı olmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "verfügen"
+    ],
+    "tr": [
+      "sahip olmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "angemessen"
+    ],
+    "tr": [
+      "uygun",
+      "makul",
+      "yerinde"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "ausführlich"
+    ],
+    "tr": [
+      "ayrıntılı",
+      "detaylı"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "erforderlich"
+    ],
+    "tr": [
+      "gerekli"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "umstritten"
+    ],
+    "tr": [
+      "tartışmalı"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "überflüssig"
+    ],
+    "tr": [
+      "gereksiz",
+      "lüzumsuz",
+      "fuzuli"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "vielfältig"
+    ],
+    "tr": [
+      "çeşitli",
+      "çok yönlü"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "oberflächlich"
+    ],
+    "tr": [
+      "yüzeysel"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "gründlich"
+    ],
+    "tr": [
+      "titiz",
+      "derinlemesine",
+      "esaslı"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "wirksam"
+    ],
+    "tr": [
+      "etkili"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "ehrgeizig"
+    ],
+    "tr": [
+      "hırslı",
+      "azimli"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "empfindlich"
+    ],
+    "tr": [
+      "hassas",
+      "duyarlı",
+      "alıngan"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "selbstbewusst"
+    ],
+    "tr": [
+      "özgüvenli",
+      "kendine güvenen"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "großzügig"
+    ],
+    "tr": [
+      "cömert"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "rücksichtslos"
+    ],
+    "tr": [
+      "saygısız",
+      "düşüncesiz"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "gemeinsam"
+    ],
+    "tr": [
+      "birlikte",
+      "ortak",
+      "beraber"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "allmählich"
+    ],
+    "tr": [
+      "yavaş yavaş",
+      "giderek",
+      "gitgide"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "mittlerweile",
+      "inzwischen"
+    ],
+    "tr": [
+      "bu arada",
+      "artık"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "beziehungsweise"
+    ],
+    "tr": [
+      "ya da",
+      "daha doğrusu",
+      "veya"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "dennoch"
+    ],
+    "tr": [
+      "yine de",
+      "buna rağmen"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Einfluss"
+    ],
+    "tr": [
+      "etki",
+      "nüfuz"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Folge"
+    ],
+    "tr": [
+      "sonuç",
+      "netice"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Fortschritt"
+    ],
+    "tr": [
+      "ilerleme",
+      "gelişme"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Wandel"
+    ],
+    "tr": [
+      "değişim",
+      "dönüşüm"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Veränderung"
+    ],
+    "tr": [
+      "değişiklik",
+      "değişim"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "das Wachstum"
+    ],
+    "tr": [
+      "büyüme",
+      "gelişme"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Ungerechtigkeit"
+    ],
+    "tr": [
+      "adaletsizlik",
+      "haksızlık"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Menschenrechte"
+    ],
+    "tr": [
+      "insan hakları"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Abstimmung"
+    ],
+    "tr": [
+      "oylama"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Partei"
+    ],
+    "tr": [
+      "siyasi parti",
+      "parti"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Bürger"
+    ],
+    "tr": [
+      "vatandaş",
+      "yurttaş"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Demokratie"
+    ],
+    "tr": [
+      "demokrasi"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Abgeordnete"
+    ],
+    "tr": [
+      "milletvekili"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Macht"
+    ],
+    "tr": [
+      "iktidar",
+      "güç"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Bildung"
+    ],
+    "tr": [
+      "eğitim",
+      "öğrenim"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "das Vermögen"
+    ],
+    "tr": [
+      "servet",
+      "mal varlığı"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Ausgabe",
+      "die Ausgaben"
+    ],
+    "tr": [
+      "gider",
+      "harcama"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "das Einkommen"
+    ],
+    "tr": [
+      "gelir"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Haushalt"
+    ],
+    "tr": [
+      "hane",
+      "bütçe",
+      "ev işi"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Handel"
+    ],
+    "tr": [
+      "ticaret"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "das Unternehmen"
+    ],
+    "tr": [
+      "şirket",
+      "işletme"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Aktie"
+    ],
+    "tr": [
+      "hisse senedi",
+      "hisse"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Wert"
+    ],
+    "tr": [
+      "değer",
+      "kıymet"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Ware"
+    ],
+    "tr": [
+      "mal",
+      "ürün"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Herstellung"
+    ],
+    "tr": [
+      "üretim",
+      "imalat"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Auftrag"
+    ],
+    "tr": [
+      "sipariş",
+      "görev"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Absicht"
+    ],
+    "tr": [
+      "niyet",
+      "maksat"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Versuch"
+    ],
+    "tr": [
+      "deneme",
+      "deney"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Erfindung"
+    ],
+    "tr": [
+      "icat",
+      "buluş"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Entdeckung"
+    ],
+    "tr": [
+      "keşif"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Quelle"
+    ],
+    "tr": [
+      "kaynak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Beweis"
+    ],
+    "tr": [
+      "kanıt",
+      "delil"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Behauptung"
+    ],
+    "tr": [
+      "iddia",
+      "sav"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Kritik"
+    ],
+    "tr": [
+      "eleştiri"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Widerstand"
+    ],
+    "tr": [
+      "direniş",
+      "direnç"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Gewalt"
+    ],
+    "tr": [
+      "şiddet",
+      "zor"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Bedrohung"
+    ],
+    "tr": [
+      "tehdit"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Gefahr"
+    ],
+    "tr": [
+      "tehlike"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Sicherheit"
+    ],
+    "tr": [
+      "güvenlik",
+      "emniyet"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Schutz"
+    ],
+    "tr": [
+      "koruma",
+      "korunma"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Umweltschutz"
+    ],
+    "tr": [
+      "çevre koruma",
+      "çevrenin korunması"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Erderwärmung"
+    ],
+    "tr": [
+      "küresel ısınma"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Treibhauseffekt"
+    ],
+    "tr": [
+      "sera etkisi"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "das Abgas",
+      "die Abgase"
+    ],
+    "tr": [
+      "egzoz gazı",
+      "egzoz"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Dürre"
+    ],
+    "tr": [
+      "kuraklık"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Ernte"
+    ],
+    "tr": [
+      "hasat"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Landwirtschaft"
+    ],
+    "tr": [
+      "tarım",
+      "çiftçilik"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Industrie"
+    ],
+    "tr": [
+      "sanayi",
+      "endüstri"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "das Kraftwerk"
+    ],
+    "tr": [
+      "enerji santrali",
+      "santral"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Verpackung"
+    ],
+    "tr": [
+      "ambalaj",
+      "paketleme"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Belastung"
+    ],
+    "tr": [
+      "yük",
+      "külfet"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Druck"
+    ],
+    "tr": [
+      "baskı",
+      "basınç"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Geduld"
+    ],
+    "tr": [
+      "sabır"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Mut"
+    ],
+    "tr": [
+      "cesaret"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Neugier"
+    ],
+    "tr": [
+      "merak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Neid"
+    ],
+    "tr": [
+      "haset",
+      "kıskançlık"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Eifersucht"
+    ],
+    "tr": [
+      "kıskançlık"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "der Stolz"
+    ],
+    "tr": [
+      "gurur"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Wut"
+    ],
+    "tr": [
+      "öfke",
+      "hiddet"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Trauer"
+    ],
+    "tr": [
+      "yas",
+      "keder"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "das Mitleid"
+    ],
+    "tr": [
+      "acıma",
+      "merhamet"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "das Vorbild"
+    ],
+    "tr": [
+      "rol model",
+      "örnek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Begabung",
+      "das Talent"
+    ],
+    "tr": [
+      "yetenek",
+      "kabiliyet"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Persönlichkeit"
+    ],
+    "tr": [
+      "kişilik",
+      "şahsiyet"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "die Umgebung"
+    ],
+    "tr": [
+      "çevre",
+      "etraf"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "anerkennen"
+    ],
+    "tr": [
+      "takdir etmek",
+      "tanımak",
+      "kabul etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "anwenden"
+    ],
+    "tr": [
+      "uygulamak",
+      "kullanmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "aufgeben"
+    ],
+    "tr": [
+      "pes etmek",
+      "vazgeçmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "ausdrücken"
+    ],
+    "tr": [
+      "ifade etmek",
+      "dile getirmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "ausnutzen"
+    ],
+    "tr": [
+      "istismar etmek",
+      "faydalanmak",
+      "sömürmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "beantragen"
+    ],
+    "tr": [
+      "başvuruda bulunmak",
+      "başvurmak",
+      "talep etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "bedrohen"
+    ],
+    "tr": [
+      "tehdit etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "befreien"
+    ],
+    "tr": [
+      "serbest bırakmak",
+      "kurtarmak",
+      "özgür bırakmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "begegnen"
+    ],
+    "tr": [
+      "karşılaşmak",
+      "rastlamak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "belohnen"
+    ],
+    "tr": [
+      "ödüllendirmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "bereuen",
+      "bedauern"
+    ],
+    "tr": [
+      "pişman olmak",
+      "pişmanlık duymak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "bestrafen"
+    ],
+    "tr": [
+      "cezalandırmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "betrachten"
+    ],
+    "tr": [
+      "incelemek",
+      "seyretmek",
+      "bakmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "betreffen"
+    ],
+    "tr": [
+      "ilgilendirmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "betrügen"
+    ],
+    "tr": [
+      "dolandırmak",
+      "aldatmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "bevorzugen"
+    ],
+    "tr": [
+      "tercih etmek",
+      "yeğlemek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "bewundern"
+    ],
+    "tr": [
+      "hayran olmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "ersetzen"
+    ],
+    "tr": [
+      "yerine koymak",
+      "değiştirmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "ertragen"
+    ],
+    "tr": [
+      "katlanmak",
+      "dayanmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "erweitern"
+    ],
+    "tr": [
+      "genişletmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "erzeugen"
+    ],
+    "tr": [
+      "üretmek",
+      "meydana getirmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "fordern"
+    ],
+    "tr": [
+      "talep etmek",
+      "istemek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "fliehen"
+    ],
+    "tr": [
+      "kaçmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "führen"
+    ],
+    "tr": [
+      "yönetmek",
+      "yönlendirmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "nachdenken"
+    ],
+    "tr": [
+      "üzerine düşünmek",
+      "düşünmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "schaden"
+    ],
+    "tr": [
+      "zarar vermek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "schätzen"
+    ],
+    "tr": [
+      "değer vermek",
+      "tahmin etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "überprüfen"
+    ],
+    "tr": [
+      "kontrol etmek",
+      "denetlemek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "übertreiben"
+    ],
+    "tr": [
+      "abartmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "überwinden"
+    ],
+    "tr": [
+      "aşmak",
+      "üstesinden gelmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "unterbrechen"
+    ],
+    "tr": [
+      "yarıda kesmek",
+      "ara vermek",
+      "bölmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "unterscheiden"
+    ],
+    "tr": [
+      "ayırt etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "verarbeiten"
+    ],
+    "tr": [
+      "işlemek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "verdächtigen"
+    ],
+    "tr": [
+      "şüphelenmek",
+      "kuşkulanmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "verlangen"
+    ],
+    "tr": [
+      "talep etmek",
+      "istemek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "verschieben"
+    ],
+    "tr": [
+      "ertelemek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "verteidigen"
+    ],
+    "tr": [
+      "savunmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "verteilen"
+    ],
+    "tr": [
+      "dağıtmak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "vertreten"
+    ],
+    "tr": [
+      "temsil etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "verwirklichen"
+    ],
+    "tr": [
+      "gerçekleştirmek",
+      "hayata geçirmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "verzeihen"
+    ],
+    "tr": [
+      "affetmek",
+      "bağışlamak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "wahrnehmen"
+    ],
+    "tr": [
+      "algılamak",
+      "fark etmek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "zusammenfassen"
+    ],
+    "tr": [
+      "özetlemek"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "zustimmen"
+    ],
+    "tr": [
+      "aynı fikirde olmak",
+      "onaylamak"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "abhängig"
+    ],
+    "tr": [
+      "bağımlı",
+      "bağlı"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "aktuell"
+    ],
+    "tr": [
+      "güncel"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "anstrengend"
+    ],
+    "tr": [
+      "yorucu"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "ausgezeichnet"
+    ],
+    "tr": [
+      "mükemmel",
+      "kusursuz"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "außergewöhnlich"
+    ],
+    "tr": [
+      "olağanüstü",
+      "sıra dışı"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "bedeutend"
+    ],
+    "tr": [
+      "önemli",
+      "mühim"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "begeistert"
+    ],
+    "tr": [
+      "coşkulu",
+      "hevesli"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "dringend"
+    ],
+    "tr": [
+      "acil",
+      "ivedi"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "beeindruckend",
+      "eindrucksvoll"
+    ],
+    "tr": [
+      "etkileyici"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "einzigartig"
+    ],
+    "tr": [
+      "eşsiz",
+      "benzersiz"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "gleichzeitig"
+    ],
+    "tr": [
+      "aynı anda",
+      "eş zamanlı"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "glaubwürdig"
+    ],
+    "tr": [
+      "inandırıcı",
+      "güvenilir"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "grausam"
+    ],
+    "tr": [
+      "acımasız",
+      "zalim"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "heftig"
+    ],
+    "tr": [
+      "şiddetli",
+      "sert"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "künstlich"
+    ],
+    "tr": [
+      "yapay",
+      "suni"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "leidenschaftlich"
+    ],
+    "tr": [
+      "tutkulu"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "misstrauisch"
+    ],
+    "tr": [
+      "şüpheci",
+      "kuşkucu"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "offensichtlich"
+    ],
+    "tr": [
+      "besbelli",
+      "açıkça",
+      "belli"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "schädlich"
+    ],
+    "tr": [
+      "zararlı"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "seltsam",
+      "merkwürdig"
+    ],
+    "tr": [
+      "tuhaf",
+      "garip"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "sinnvoll"
+    ],
+    "tr": [
+      "mantıklı",
+      "anlamlı"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "sorgfältig"
+    ],
+    "tr": [
+      "özenli",
+      "dikkatli"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "sparsam"
+    ],
+    "tr": [
+      "tutumlu",
+      "tasarruflu"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "ständig"
+    ],
+    "tr": [
+      "sürekli",
+      "durmadan"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "unvergesslich"
+    ],
+    "tr": [
+      "unutulmaz"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "verantwortlich"
+    ],
+    "tr": [
+      "sorumlu",
+      "mesul"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "vergeblich"
+    ],
+    "tr": [
+      "boşuna",
+      "nafile"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "zahlreich"
+    ],
+    "tr": [
+      "çok sayıda",
+      "sayısız"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "jedoch"
+    ],
+    "tr": [
+      "ancak",
+      "fakat"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "einerseits"
+    ],
+    "tr": [
+      "bir yandan",
+      "bir taraftan"
+    ]
+  },
+  {
+    "lv": "B2",
+    "de": [
+      "andererseits"
+    ],
+    "tr": [
+      "öte yandan",
+      "diğer yandan",
+      "diğer taraftan"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Auseinandersetzung"
+    ],
+    "tr": [
+      "tartışma",
+      "çatışma",
+      "anlaşmazlık"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Errungenschaft"
+    ],
+    "tr": [
+      "kazanım",
+      "başarı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Beeinträchtigung"
+    ],
+    "tr": [
+      "olumsuz etki",
+      "engel",
+      "kısıtlama"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Gegebenheit"
+    ],
+    "tr": [
+      "mevcut durum",
+      "koşul"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Erkenntnis"
+    ],
+    "tr": [
+      "bulgu",
+      "kavrayış",
+      "bilgi"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Annahme"
+    ],
+    "tr": [
+      "varsayım",
+      "kabul"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Schlussfolgerung"
+    ],
+    "tr": [
+      "çıkarım",
+      "sonuç"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Sachverhalt"
+    ],
+    "tr": [
+      "olgu",
+      "durum"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Vorgehensweise"
+    ],
+    "tr": [
+      "yöntem",
+      "izlenen yol",
+      "hareket tarzı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Ansatz"
+    ],
+    "tr": [
+      "yaklaşım"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Aspekt"
+    ],
+    "tr": [
+      "bakış açısı",
+      "yön",
+      "açı",
+      "husus"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Widerspruch"
+    ],
+    "tr": [
+      "çelişki",
+      "itiraz"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Zuwanderung"
+    ],
+    "tr": [
+      "göç",
+      "içe göç"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "das Bewusstsein"
+    ],
+    "tr": [
+      "bilinç",
+      "farkındalık"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Wahrnehmung"
+    ],
+    "tr": [
+      "algı",
+      "algılama"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Einschränkung"
+    ],
+    "tr": [
+      "kısıtlama",
+      "sınırlama"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Verpflichtung"
+    ],
+    "tr": [
+      "yükümlülük",
+      "zorunluluk"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Befugnis"
+    ],
+    "tr": [
+      "yetki"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Zuständigkeit"
+    ],
+    "tr": [
+      "yetki alanı",
+      "yetki",
+      "sorumluluk alanı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Aufschwung"
+    ],
+    "tr": [
+      "yükseliş",
+      "canlanma",
+      "ekonomik canlanma"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Rückgang"
+    ],
+    "tr": [
+      "düşüş",
+      "gerileme",
+      "azalma"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Verschwendung"
+    ],
+    "tr": [
+      "israf",
+      "savurganlık"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Ausbeutung"
+    ],
+    "tr": [
+      "sömürü",
+      "istismar"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Wohlstand"
+    ],
+    "tr": [
+      "refah"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Armut"
+    ],
+    "tr": [
+      "yoksulluk",
+      "fakirlik"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Ungleichheit"
+    ],
+    "tr": [
+      "eşitsizlik"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Vielfalt"
+    ],
+    "tr": [
+      "çeşitlilik"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Zusammenhalt"
+    ],
+    "tr": [
+      "dayanışma",
+      "birlik",
+      "birlik beraberlik"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Glaubwürdigkeit"
+    ],
+    "tr": [
+      "inandırıcılık",
+      "güvenilirlik"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Vorwurf"
+    ],
+    "tr": [
+      "suçlama",
+      "sitem"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "das Missverständnis"
+    ],
+    "tr": [
+      "yanlış anlaşılma",
+      "yanlış anlama"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Kompromiss"
+    ],
+    "tr": [
+      "uzlaşma",
+      "uzlaşı",
+      "orta yol"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Gelassenheit"
+    ],
+    "tr": [
+      "soğukkanlılık",
+      "sakinlik",
+      "dinginlik"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Sehnsucht"
+    ],
+    "tr": [
+      "özlem",
+      "hasret"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Leidenschaft"
+    ],
+    "tr": [
+      "tutku"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Ehrgeiz"
+    ],
+    "tr": [
+      "hırs",
+      "azim"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Überfluss"
+    ],
+    "tr": [
+      "bolluk",
+      "fazlalık"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Mangel"
+    ],
+    "tr": [
+      "eksiklik",
+      "kıtlık",
+      "yokluk"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Hürde"
+    ],
+    "tr": [
+      "engel"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Rückschlag"
+    ],
+    "tr": [
+      "aksilik",
+      "gerileme",
+      "darbe"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "das Verfahren"
+    ],
+    "tr": [
+      "prosedür",
+      "yöntem",
+      "dava"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Entwurf"
+    ],
+    "tr": [
+      "taslak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Abhandlung"
+    ],
+    "tr": [
+      "bilimsel inceleme",
+      "inceleme"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Gliederung"
+    ],
+    "tr": [
+      "bölümleme",
+      "ana hatlar",
+      "taslak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Fachkraft"
+    ],
+    "tr": [
+      "nitelikli eleman",
+      "uzman",
+      "kalifiye eleman"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Digitalisierung"
+    ],
+    "tr": [
+      "dijitalleşme"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Datenschutzerklärung"
+    ],
+    "tr": [
+      "gizlilik politikası",
+      "gizlilik bildirimi"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "beanspruchen"
+    ],
+    "tr": [
+      "talep etmek",
+      "hak iddia etmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "beeinträchtigen"
+    ],
+    "tr": [
+      "olumsuz etkilemek",
+      "zarar vermek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "beitragen"
+    ],
+    "tr": [
+      "katkıda bulunmak",
+      "katkı sağlamak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "bewirken"
+    ],
+    "tr": [
+      "yol açmak",
+      "sağlamak",
+      "etki yaratmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "einschränken"
+    ],
+    "tr": [
+      "kısıtlamak",
+      "sınırlamak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "erläutern"
+    ],
+    "tr": [
+      "açıklamak",
+      "izah etmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "ergänzen"
+    ],
+    "tr": [
+      "tamamlamak",
+      "eklemek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "gewährleisten"
+    ],
+    "tr": [
+      "güvence altına almak",
+      "garanti etmek",
+      "sağlamak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "hervorheben"
+    ],
+    "tr": [
+      "vurgulamak",
+      "öne çıkarmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "hinweisen"
+    ],
+    "tr": [
+      "işaret etmek",
+      "dikkat çekmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "hinterfragen"
+    ],
+    "tr": [
+      "sorgulamak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "nachvollziehen"
+    ],
+    "tr": [
+      "anlamak",
+      "kavramak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "unterschätzen"
+    ],
+    "tr": [
+      "hafife almak",
+      "küçümsemek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "überschätzen"
+    ],
+    "tr": [
+      "gözünde büyütmek",
+      "abartmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "verdeutlichen"
+    ],
+    "tr": [
+      "açıklığa kavuşturmak",
+      "netleştirmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "vernachlässigen"
+    ],
+    "tr": [
+      "ihmal etmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "voraussetzen"
+    ],
+    "tr": [
+      "varsaymak",
+      "gerektirmek",
+      "şart koşmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "zurückführen"
+    ],
+    "tr": [
+      "dayandırmak",
+      "bağlamak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "aufweisen"
+    ],
+    "tr": [
+      "sergilemek",
+      "göstermek",
+      "sahip olmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "ausschließen"
+    ],
+    "tr": [
+      "dışlamak",
+      "ihtimal dışı bırakmak",
+      "hariç tutmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "abwägen"
+    ],
+    "tr": [
+      "tartmak",
+      "ölçüp biçmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "befürworten"
+    ],
+    "tr": [
+      "desteklemek",
+      "savunmak",
+      "taraftar olmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "beurteilen"
+    ],
+    "tr": [
+      "değerlendirmek",
+      "yargılamak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "bewahren"
+    ],
+    "tr": [
+      "korumak",
+      "muhafaza etmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "fördern"
+    ],
+    "tr": [
+      "teşvik etmek",
+      "desteklemek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "umsetzen"
+    ],
+    "tr": [
+      "uygulamak",
+      "hayata geçirmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "verfassen"
+    ],
+    "tr": [
+      "yazmak",
+      "kaleme almak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "verknüpfen"
+    ],
+    "tr": [
+      "bağlamak",
+      "ilişkilendirmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "veranschaulichen"
+    ],
+    "tr": [
+      "örneklerle göstermek",
+      "somutlaştırmak",
+      "görselleştirmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "sich durchsetzen"
+    ],
+    "tr": [
+      "kendini kabul ettirmek",
+      "sözünü geçirmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "sich herausstellen"
+    ],
+    "tr": [
+      "ortaya çıkmak",
+      "anlaşılmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "sich ereignen"
+    ],
+    "tr": [
+      "meydana gelmek",
+      "vuku bulmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "sich verschlechtern"
+    ],
+    "tr": [
+      "kötüleşmek",
+      "kötüye gitmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "anspruchsvoll"
+    ],
+    "tr": [
+      "zorlayıcı",
+      "talepkar",
+      "iddialı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "ausschlaggebend"
+    ],
+    "tr": [
+      "belirleyici"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "beträchtlich",
+      "erheblich"
+    ],
+    "tr": [
+      "önemli ölçüde",
+      "kayda değer",
+      "hatırı sayılır"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "eindeutig"
+    ],
+    "tr": [
+      "açık",
+      "kesin",
+      "net"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "einleuchtend"
+    ],
+    "tr": [
+      "akla yatkın",
+      "anlaşılır",
+      "makul"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "entscheidend"
+    ],
+    "tr": [
+      "belirleyici",
+      "kesin"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "gegenwärtig"
+    ],
+    "tr": [
+      "şu anki",
+      "günümüzdeki",
+      "halihazırda"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "gravierend"
+    ],
+    "tr": [
+      "ciddi",
+      "vahim",
+      "ağır"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "hartnäckig"
+    ],
+    "tr": [
+      "inatçı",
+      "ısrarcı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "maßgeblich"
+    ],
+    "tr": [
+      "belirleyici",
+      "büyük ölçüde"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "nachhaltig"
+    ],
+    "tr": [
+      "sürdürülebilir",
+      "kalıcı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "unabdingbar",
+      "unerlässlich"
+    ],
+    "tr": [
+      "vazgeçilmez",
+      "olmazsa olmaz"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "unvermeidlich"
+    ],
+    "tr": [
+      "kaçınılmaz"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "voreingenommen"
+    ],
+    "tr": [
+      "önyargılı",
+      "taraflı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "vorläufig"
+    ],
+    "tr": [
+      "geçici",
+      "şimdilik"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "weitgehend"
+    ],
+    "tr": [
+      "büyük ölçüde",
+      "geniş ölçüde"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "widersprüchlich"
+    ],
+    "tr": [
+      "çelişkili"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "zwiespältig"
+    ],
+    "tr": [
+      "ikilemli",
+      "ikircikli"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "zweifellos"
+    ],
+    "tr": [
+      "şüphesiz",
+      "kuşkusuz"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "zeitgemäß"
+    ],
+    "tr": [
+      "çağdaş",
+      "çağa uygun",
+      "güncel"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "wohlhabend"
+    ],
+    "tr": [
+      "zengin",
+      "varlıklı",
+      "hali vakti yerinde"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "überwiegend"
+    ],
+    "tr": [
+      "çoğunlukla",
+      "ağırlıklı olarak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "angeblich"
+    ],
+    "tr": [
+      "sözde",
+      "güya"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "folglich",
+      "infolgedessen"
+    ],
+    "tr": [
+      "dolayısıyla",
+      "sonuç olarak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "hingegen",
+      "dagegen"
+    ],
+    "tr": [
+      "buna karşın",
+      "oysa",
+      "ise"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "nichtsdestotrotz"
+    ],
+    "tr": [
+      "her şeye rağmen",
+      "yine de",
+      "buna rağmen"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "sofern"
+    ],
+    "tr": [
+      "şartıyla",
+      "koşuluyla",
+      "sürece"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Abweichung"
+    ],
+    "tr": [
+      "sapma"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Anforderung"
+    ],
+    "tr": [
+      "gereklilik",
+      "talep",
+      "beklenti"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Anerkennung"
+    ],
+    "tr": [
+      "takdir",
+      "tanınma",
+      "kabul"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Auffassung"
+    ],
+    "tr": [
+      "görüş",
+      "anlayış",
+      "kanı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "das Ausmaß"
+    ],
+    "tr": [
+      "boyut",
+      "kapsam",
+      "ölçü"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Aussage"
+    ],
+    "tr": [
+      "ifade",
+      "beyan"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Beitrag"
+    ],
+    "tr": [
+      "katkı",
+      "aidat"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Benachteiligung"
+    ],
+    "tr": [
+      "ayrımcılık",
+      "mağduriyet"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Bestrebung"
+    ],
+    "tr": [
+      "çaba",
+      "gayret",
+      "uğraş"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "das Dilemma",
+      "die Zwickmühle"
+    ],
+    "tr": [
+      "ikilem",
+      "çıkmaz"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Diskurs"
+    ],
+    "tr": [
+      "söylem"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Dringlichkeit"
+    ],
+    "tr": [
+      "aciliyet",
+      "ivedilik"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Einwand"
+    ],
+    "tr": [
+      "itiraz"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Einstellung"
+    ],
+    "tr": [
+      "tutum",
+      "tavır"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Entfremdung"
+    ],
+    "tr": [
+      "yabancılaşma"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Ermittlung",
+      "die Ermittlungen"
+    ],
+    "tr": [
+      "soruşturma"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Fachbegriff"
+    ],
+    "tr": [
+      "terim",
+      "teknik terim"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Gesetzgebung"
+    ],
+    "tr": [
+      "yasama"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "das Gleichgewicht"
+    ],
+    "tr": [
+      "denge"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Grundlage"
+    ],
+    "tr": [
+      "temel",
+      "esas"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "das Gutachten"
+    ],
+    "tr": [
+      "bilirkişi raporu",
+      "uzman raporu"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Hintergrund"
+    ],
+    "tr": [
+      "arka plan"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "das Hindernis"
+    ],
+    "tr": [
+      "engel",
+      "mani"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Hypothese"
+    ],
+    "tr": [
+      "hipotez",
+      "varsayım"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Kluft"
+    ],
+    "tr": [
+      "uçurum",
+      "ayrılık"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Konsequenz"
+    ],
+    "tr": [
+      "sonuç",
+      "netice"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Lebensqualität"
+    ],
+    "tr": [
+      "yaşam kalitesi"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Meinungsfreiheit"
+    ],
+    "tr": [
+      "ifade özgürlüğü",
+      "düşünce özgürlüğü"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "das Merkmal"
+    ],
+    "tr": [
+      "özellik",
+      "nitelik"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Nachweis"
+    ],
+    "tr": [
+      "kanıt",
+      "belge",
+      "ispat"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Neigung"
+    ],
+    "tr": [
+      "eğilim",
+      "meyil"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Tendenz"
+    ],
+    "tr": [
+      "eğilim",
+      "meyil"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Nutzen"
+    ],
+    "tr": [
+      "fayda",
+      "yarar"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Redewendung"
+    ],
+    "tr": [
+      "deyim"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Schattenseite"
+    ],
+    "tr": [
+      "olumsuz yan",
+      "karanlık yüz"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Schwerpunkt"
+    ],
+    "tr": [
+      "ağırlık noktası",
+      "odak noktası"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Skepsis"
+    ],
+    "tr": [
+      "şüphecilik",
+      "kuşku",
+      "şüphe"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Standpunkt"
+    ],
+    "tr": [
+      "bakış açısı",
+      "görüş"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Stellungnahme"
+    ],
+    "tr": [
+      "görüş bildirme",
+      "açıklama",
+      "görüş"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Überlegung"
+    ],
+    "tr": [
+      "düşünce",
+      "değerlendirme"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "das Umfeld"
+    ],
+    "tr": [
+      "ortam",
+      "çevre"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Unterdrückung"
+    ],
+    "tr": [
+      "zulüm",
+      "baskı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Vermutung"
+    ],
+    "tr": [
+      "tahmin",
+      "sanı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "das Versagen"
+    ],
+    "tr": [
+      "başarısızlık"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Vorbehalt"
+    ],
+    "tr": [
+      "çekince"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "der Vorrang"
+    ],
+    "tr": [
+      "öncelik"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "das Weltbild"
+    ],
+    "tr": [
+      "dünya görüşü"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Zensur"
+    ],
+    "tr": [
+      "sansür"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Zerstörung"
+    ],
+    "tr": [
+      "yıkım",
+      "tahribat"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "die Zustimmung"
+    ],
+    "tr": [
+      "onay",
+      "rıza"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "ableiten"
+    ],
+    "tr": [
+      "türetmek",
+      "çıkarım yapmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "anregen"
+    ],
+    "tr": [
+      "teşvik etmek",
+      "canlandırmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "aufklären"
+    ],
+    "tr": [
+      "aydınlatmak",
+      "bilgilendirmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "aufrechterhalten"
+    ],
+    "tr": [
+      "sürdürmek",
+      "devam ettirmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "ausüben"
+    ],
+    "tr": [
+      "icra etmek",
+      "uygulamak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "auswerten"
+    ],
+    "tr": [
+      "analiz etmek",
+      "değerlendirmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "beabsichtigen"
+    ],
+    "tr": [
+      "niyet etmek",
+      "amaçlamak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "begünstigen"
+    ],
+    "tr": [
+      "kayırmak",
+      "kolaylaştırmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "belegen"
+    ],
+    "tr": [
+      "belgelemek",
+      "kanıtlamak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "bemängeln"
+    ],
+    "tr": [
+      "kusur bulmak",
+      "eleştirmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "beseitigen"
+    ],
+    "tr": [
+      "ortadan kaldırmak",
+      "gidermek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "bestreiten"
+    ],
+    "tr": [
+      "inkar etmek",
+      "reddetmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "einhalten"
+    ],
+    "tr": [
+      "riayet etmek",
+      "uymak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "einleiten"
+    ],
+    "tr": [
+      "başlatmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "entkräften",
+      "widerlegen"
+    ],
+    "tr": [
+      "çürütmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "entsprechen"
+    ],
+    "tr": [
+      "karşılık gelmek",
+      "uymak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "erfassen"
+    ],
+    "tr": [
+      "kavramak",
+      "kaydetmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "erörtern"
+    ],
+    "tr": [
+      "tartışmak",
+      "ele almak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "festlegen"
+    ],
+    "tr": [
+      "belirlemek",
+      "saptamak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "feststellen"
+    ],
+    "tr": [
+      "tespit etmek",
+      "saptamak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "gefährden"
+    ],
+    "tr": [
+      "tehlikeye atmak",
+      "tehlikeye sokmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "herbeiführen"
+    ],
+    "tr": [
+      "sebep olmak",
+      "yol açmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "hindern"
+    ],
+    "tr": [
+      "engellemek",
+      "engel olmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "missachten"
+    ],
+    "tr": [
+      "hiçe saymak",
+      "saygısızlık etmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "missbrauchen"
+    ],
+    "tr": [
+      "kötüye kullanmak",
+      "istismar etmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "prägen"
+    ],
+    "tr": [
+      "şekillendirmek",
+      "damga vurmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "überwachen"
+    ],
+    "tr": [
+      "gözetlemek",
+      "denetlemek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "unterdrücken"
+    ],
+    "tr": [
+      "bastırmak",
+      "baskı altında tutmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "unterliegen"
+    ],
+    "tr": [
+      "tabi olmak",
+      "yenilmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "verharmlosen"
+    ],
+    "tr": [
+      "küçümsemek",
+      "hafife almak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "verringern"
+    ],
+    "tr": [
+      "azaltmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "verschärfen"
+    ],
+    "tr": [
+      "sertleştirmek",
+      "ağırlaştırmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "vertiefen"
+    ],
+    "tr": [
+      "derinleştirmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "verurteilen"
+    ],
+    "tr": [
+      "mahkum etmek",
+      "kınamak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "vorbeugen"
+    ],
+    "tr": [
+      "önlem almak",
+      "önlemek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "vortäuschen"
+    ],
+    "tr": [
+      "numara yapmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "widerspiegeln"
+    ],
+    "tr": [
+      "yansıtmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "zugeben"
+    ],
+    "tr": [
+      "itiraf etmek",
+      "kabul etmek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "zusammenhängen"
+    ],
+    "tr": [
+      "bağlantılı olmak",
+      "ilişkili olmak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "sich aneignen"
+    ],
+    "tr": [
+      "edinmek",
+      "benimsemek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "sich auswirken"
+    ],
+    "tr": [
+      "etki etmek",
+      "etkilemek"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "aufschlussreich"
+    ],
+    "tr": [
+      "aydınlatıcı",
+      "bilgilendirici"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "bedenklich"
+    ],
+    "tr": [
+      "endişe verici",
+      "kaygı verici"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "bemerkenswert"
+    ],
+    "tr": [
+      "dikkate değer",
+      "kayda değer"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "fragwürdig"
+    ],
+    "tr": [
+      "şüpheli",
+      "tartışmalı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "gängig",
+      "geläufig"
+    ],
+    "tr": [
+      "yaygın",
+      "bilindik"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "geeignet"
+    ],
+    "tr": [
+      "elverişli",
+      "uygun"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "grundlegend"
+    ],
+    "tr": [
+      "temel",
+      "esaslı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "herkömmlich"
+    ],
+    "tr": [
+      "geleneksel",
+      "alışılagelmiş"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "heikel"
+    ],
+    "tr": [
+      "hassas",
+      "nazik"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "irreführend"
+    ],
+    "tr": [
+      "yanıltıcı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "langfristig"
+    ],
+    "tr": [
+      "uzun vadeli"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "kurzfristig"
+    ],
+    "tr": [
+      "kısa vadeli"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "mehrdeutig"
+    ],
+    "tr": [
+      "çok anlamlı",
+      "belirsiz"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "nahezu"
+    ],
+    "tr": [
+      "neredeyse",
+      "hemen hemen"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "rechtswidrig"
+    ],
+    "tr": [
+      "hukuka aykırı",
+      "yasa dışı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "sachlich"
+    ],
+    "tr": [
+      "nesnel",
+      "tarafsız"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "schlüssig"
+    ],
+    "tr": [
+      "tutarlı",
+      "mantıklı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "unzureichend"
+    ],
+    "tr": [
+      "yetersiz"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "verbindlich"
+    ],
+    "tr": [
+      "bağlayıcı"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "vergleichbar"
+    ],
+    "tr": [
+      "karşılaştırılabilir",
+      "benzer"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "vorübergehend"
+    ],
+    "tr": [
+      "geçici",
+      "geçici olarak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "zwangsläufig"
+    ],
+    "tr": [
+      "ister istemez",
+      "kaçınılmaz olarak"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "demnach",
+      "somit"
+    ],
+    "tr": [
+      "buna göre",
+      "böylece"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "ebenso"
+    ],
+    "tr": [
+      "aynı şekilde",
+      "keza"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "gleichwohl"
+    ],
+    "tr": [
+      "bununla birlikte",
+      "yine de"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "hinsichtlich",
+      "bezüglich"
+    ],
+    "tr": [
+      "ilişkin",
+      "hakkında",
+      "ile ilgili"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "insbesondere"
+    ],
+    "tr": [
+      "özellikle"
+    ]
+  },
+  {
+    "lv": "C1",
+    "de": [
+      "lediglich"
+    ],
+    "tr": [
+      "yalnızca",
+      "sadece"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Guten Morgen"
+    ],
+    "tr": [
+      "günaydın"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Guten Tag"
+    ],
+    "tr": [
+      "iyi günler",
+      "merhaba"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Guten Abend"
+    ],
+    "tr": [
+      "iyi akşamlar"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Gute Nacht"
+    ],
+    "tr": [
+      "iyi geceler"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Auf Wiedersehen"
+    ],
+    "tr": [
+      "hoşça kal",
+      "hoşça kalın",
+      "görüşmek üzere",
+      "güle güle"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Bis morgen"
+    ],
+    "tr": [
+      "yarın görüşürüz",
+      "yarına kadar"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Bis später",
+      "Bis dann"
+    ],
+    "tr": [
+      "sonra görüşürüz",
+      "görüşürüz"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Wie geht es dir",
+      "Wie geht's"
+    ],
+    "tr": [
+      "nasılsın",
+      "ne haber"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Vielen Dank",
+      "Danke schön"
+    ],
+    "tr": [
+      "çok teşekkürler",
+      "teşekkür ederim",
+      "çok teşekkür ederim"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Gern geschehen",
+      "Bitte schön"
+    ],
+    "tr": [
+      "rica ederim",
+      "bir şey değil"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Entschuldigung",
+      "Verzeihung"
+    ],
+    "tr": [
+      "affedersiniz",
+      "özür dilerim",
+      "pardon"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Es tut mir leid",
+      "Tut mir leid"
+    ],
+    "tr": [
+      "üzgünüm",
+      "özür dilerim"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Guten Appetit"
+    ],
+    "tr": [
+      "afiyet olsun"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Gute Besserung"
+    ],
+    "tr": [
+      "geçmiş olsun"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Gute Reise"
+    ],
+    "tr": [
+      "iyi yolculuklar"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Viel Erfolg"
+    ],
+    "tr": [
+      "başarılar"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Viel Glück"
+    ],
+    "tr": [
+      "bol şans",
+      "iyi şanslar"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Viel Spaß"
+    ],
+    "tr": [
+      "iyi eğlenceler"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Herzlichen Glückwunsch",
+      "Herzliche Glückwünsche"
+    ],
+    "tr": [
+      "tebrikler",
+      "tebrik ederim",
+      "kutlarım"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Alles Gute zum Geburtstag"
+    ],
+    "tr": [
+      "doğum günün kutlu olsun",
+      "iyi ki doğdun"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Frohes neues Jahr",
+      "Guten Rutsch"
+    ],
+    "tr": [
+      "mutlu yıllar"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Herzlich willkommen",
+      "Willkommen"
+    ],
+    "tr": [
+      "hoş geldin",
+      "hoş geldiniz"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Schönes Wochenende"
+    ],
+    "tr": [
+      "iyi hafta sonları"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich verstehe nicht",
+      "Das verstehe ich nicht"
+    ],
+    "tr": [
+      "anlamıyorum",
+      "anlamadım"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich weiß nicht",
+      "Das weiß ich nicht"
+    ],
+    "tr": [
+      "bilmiyorum"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Keine Ahnung"
+    ],
+    "tr": [
+      "hiçbir fikrim yok",
+      "fikrim yok"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Wie spät ist es",
+      "Wie viel Uhr ist es"
+    ],
+    "tr": [
+      "saat kaç"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Was kostet das",
+      "Wie viel kostet das"
+    ],
+    "tr": [
+      "bu ne kadar",
+      "ne kadar",
+      "kaç para"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Woher kommst du"
+    ],
+    "tr": [
+      "nerelisin",
+      "nereden geliyorsun"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Wo wohnst du"
+    ],
+    "tr": [
+      "nerede oturuyorsun",
+      "nerede yaşıyorsun"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Wie heißt du"
+    ],
+    "tr": [
+      "adın ne",
+      "ismin ne"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich habe Hunger",
+      "Ich bin hungrig"
+    ],
+    "tr": [
+      "acıktım",
+      "açım",
+      "karnım aç"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich habe Durst",
+      "Ich bin durstig"
+    ],
+    "tr": [
+      "susadım"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich bin müde"
+    ],
+    "tr": [
+      "yorgunum"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich liebe dich"
+    ],
+    "tr": [
+      "seni seviyorum"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Kein Problem"
+    ],
+    "tr": [
+      "sorun değil",
+      "problem değil",
+      "sorun yok"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Natürlich",
+      "Selbstverständlich"
+    ],
+    "tr": [
+      "tabii ki",
+      "elbette",
+      "tabii"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Das stimmt",
+      "Stimmt"
+    ],
+    "tr": [
+      "doğru",
+      "bu doğru"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Das ist mir egal",
+      "Egal"
+    ],
+    "tr": [
+      "fark etmez",
+      "umurumda değil"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Zum Beispiel"
+    ],
+    "tr": [
+      "örneğin",
+      "mesela"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Meiner Meinung nach"
+    ],
+    "tr": [
+      "bence",
+      "bana göre",
+      "benim fikrime göre"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Im Gegenteil"
+    ],
+    "tr": [
+      "aksine",
+      "tam tersine"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Auf keinen Fall"
+    ],
+    "tr": [
+      "kesinlikle hayır",
+      "asla",
+      "hiçbir şekilde"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Auf jeden Fall"
+    ],
+    "tr": [
+      "kesinlikle",
+      "mutlaka",
+      "her halükarda"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich drücke dir die Daumen"
+    ],
+    "tr": [
+      "sana şans diliyorum",
+      "şans diliyorum"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Das ist mir Wurst"
+    ],
+    "tr": [
+      "umurumda değil",
+      "bana ne"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich verstehe nur Bahnhof"
+    ],
+    "tr": [
+      "hiçbir şey anlamıyorum",
+      "hiçbir şey anlamadım"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Übung macht den Meister"
+    ],
+    "tr": [
+      "pratik mükemmelleştirir",
+      "işleyen demir ışıldar"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ende gut alles gut"
+    ],
+    "tr": [
+      "sonu iyi biten her şey iyidir"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Beeil dich"
+    ],
+    "tr": [
+      "acele et",
+      "çabuk ol"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Hallo"
+    ],
+    "tr": [
+      "selam",
+      "merhaba"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Tschüss"
+    ],
+    "tr": [
+      "güle güle",
+      "hoşça kal",
+      "görüşürüz"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Gesundheit"
+    ],
+    "tr": [
+      "çok yaşa"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Prost",
+      "Zum Wohl"
+    ],
+    "tr": [
+      "şerefe"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Frohe Weihnachten"
+    ],
+    "tr": [
+      "mutlu noeller",
+      "iyi noeller"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Schönen Tag noch"
+    ],
+    "tr": [
+      "iyi günler dilerim",
+      "iyi günler"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Wie bitte"
+    ],
+    "tr": [
+      "efendim",
+      "nasıl"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Einen Moment bitte",
+      "Moment mal"
+    ],
+    "tr": [
+      "bir dakika",
+      "bir saniye"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Mach dir keine Sorgen",
+      "Keine Sorge"
+    ],
+    "tr": [
+      "merak etme",
+      "endişelenme"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich habe keine Zeit"
+    ],
+    "tr": [
+      "vaktim yok",
+      "zamanım yok"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich habe eine Frage"
+    ],
+    "tr": [
+      "bir sorum var",
+      "sorum var"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Kannst du mir helfen",
+      "Können Sie mir helfen"
+    ],
+    "tr": [
+      "bana yardım eder misin"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Wo ist die Toilette"
+    ],
+    "tr": [
+      "tuvalet nerede"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Die Rechnung bitte",
+      "Zahlen bitte"
+    ],
+    "tr": [
+      "hesap lütfen"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich bin krank"
+    ],
+    "tr": [
+      "hastayım"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Mir ist kalt"
+    ],
+    "tr": [
+      "üşüyorum",
+      "üşüdüm"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Das macht nichts",
+      "Macht nichts"
+    ],
+    "tr": [
+      "önemli değil",
+      "bir şey olmaz"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich bin dran",
+      "Ich bin an der Reihe"
+    ],
+    "tr": [
+      "sıra bende"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Du bist dran",
+      "Du bist an der Reihe"
+    ],
+    "tr": [
+      "sıra sende"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Das gefällt mir"
+    ],
+    "tr": [
+      "hoşuma gidiyor",
+      "beğendim"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Pass auf",
+      "Vorsicht"
+    ],
+    "tr": [
+      "dikkat et",
+      "dikkat"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Bis bald"
+    ],
+    "tr": [
+      "yakında görüşürüz",
+      "görüşmek üzere"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Wie alt bist du"
+    ],
+    "tr": [
+      "kaç yaşındasın"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Was machst du"
+    ],
+    "tr": [
+      "ne yapıyorsun"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Was ist los",
+      "Was ist passiert"
+    ],
+    "tr": [
+      "ne oldu",
+      "ne oluyor"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich habe es eilig"
+    ],
+    "tr": [
+      "acelem var"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Gute Idee"
+    ],
+    "tr": [
+      "iyi fikir",
+      "güzel fikir"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Noch einmal bitte",
+      "Noch mal bitte"
+    ],
+    "tr": [
+      "bir daha lütfen",
+      "tekrar lütfen"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Wie schade",
+      "Schade"
+    ],
+    "tr": [
+      "ne yazık",
+      "yazık"
+    ]
+  },
+  {
+    "lv": "Genel",
+    "de": [
+      "Ich komme aus der Türkei"
+    ],
+    "tr": [
+      "türkiye'den geliyorum",
+      "türkiyeliyim"
+    ]
+  }
+]

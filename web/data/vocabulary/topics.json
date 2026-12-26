@@ -1,0 +1,5024 @@
+[
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Brot"
+    ],
+    "tr": [
+      "ekmek"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Brötchen",
+      "die Semmel"
+    ],
+    "tr": [
+      "küçük ekmek",
+      "sandviç ekmeği"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Butter"
+    ],
+    "tr": [
+      "tereyağı"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Käse"
+    ],
+    "tr": [
+      "peynir"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Schafskäse"
+    ],
+    "tr": [
+      "beyaz peynir",
+      "koyun peyniri"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Wurst"
+    ],
+    "tr": [
+      "sosis",
+      "sucuk"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Schinken"
+    ],
+    "tr": [
+      "jambon"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Ei"
+    ],
+    "tr": [
+      "yumurta"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Spiegelei"
+    ],
+    "tr": [
+      "sahanda yumurta"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Rührei"
+    ],
+    "tr": [
+      "çırpılmış yumurta",
+      "omlet"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Milch"
+    ],
+    "tr": [
+      "süt"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Joghurt"
+    ],
+    "tr": [
+      "yoğurt"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Sahne"
+    ],
+    "tr": [
+      "krema",
+      "kaymak"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Honig"
+    ],
+    "tr": [
+      "bal"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Marmelade"
+    ],
+    "tr": [
+      "reçel",
+      "marmelat"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Fleisch"
+    ],
+    "tr": [
+      "et"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Rindfleisch"
+    ],
+    "tr": [
+      "dana eti",
+      "sığır eti"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Schweinefleisch"
+    ],
+    "tr": [
+      "domuz eti"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Lammfleisch"
+    ],
+    "tr": [
+      "kuzu eti"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Hackfleisch"
+    ],
+    "tr": [
+      "kıyma"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Hähnchen"
+    ],
+    "tr": [
+      "tavuk",
+      "piliç"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Fisch"
+    ],
+    "tr": [
+      "balık"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Thunfisch"
+    ],
+    "tr": [
+      "ton balığı"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Garnele"
+    ],
+    "tr": [
+      "karides"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Reis"
+    ],
+    "tr": [
+      "pirinç",
+      "pilav"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Nudeln"
+    ],
+    "tr": [
+      "makarna"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Kartoffel"
+    ],
+    "tr": [
+      "patates"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Pommes"
+    ],
+    "tr": [
+      "patates kızartması",
+      "kızarmış patates"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Suppe"
+    ],
+    "tr": [
+      "çorba"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Linse"
+    ],
+    "tr": [
+      "mercimek"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Bohne"
+    ],
+    "tr": [
+      "fasulye"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Kichererbse"
+    ],
+    "tr": [
+      "nohut"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Erbse"
+    ],
+    "tr": [
+      "bezelye"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Tomate"
+    ],
+    "tr": [
+      "domates"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Gurke"
+    ],
+    "tr": [
+      "salatalık",
+      "hıyar"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Paprika"
+    ],
+    "tr": [
+      "biber"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Zwiebel"
+    ],
+    "tr": [
+      "soğan"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Knoblauch"
+    ],
+    "tr": [
+      "sarımsak"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Karotte",
+      "die Möhre"
+    ],
+    "tr": [
+      "havuç"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Aubergine"
+    ],
+    "tr": [
+      "patlıcan"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Zucchini"
+    ],
+    "tr": [
+      "kabak"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Kürbis"
+    ],
+    "tr": [
+      "bal kabağı",
+      "kabak"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Kohl"
+    ],
+    "tr": [
+      "lahana"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Blumenkohl"
+    ],
+    "tr": [
+      "karnabahar"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Spinat"
+    ],
+    "tr": [
+      "ıspanak"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Salat"
+    ],
+    "tr": [
+      "salata",
+      "marul"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Pilz"
+    ],
+    "tr": [
+      "mantar"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Mais"
+    ],
+    "tr": [
+      "mısır"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Olive"
+    ],
+    "tr": [
+      "zeytin"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Olivenöl"
+    ],
+    "tr": [
+      "zeytinyağı"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Essig"
+    ],
+    "tr": [
+      "sirke"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Salz"
+    ],
+    "tr": [
+      "tuz"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Pfeffer"
+    ],
+    "tr": [
+      "karabiber"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Zucker"
+    ],
+    "tr": [
+      "şeker"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Mehl"
+    ],
+    "tr": [
+      "un"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Gewürz"
+    ],
+    "tr": [
+      "baharat"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Petersilie"
+    ],
+    "tr": [
+      "maydanoz"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Minze"
+    ],
+    "tr": [
+      "nane"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Zimt"
+    ],
+    "tr": [
+      "tarçın"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Apfel"
+    ],
+    "tr": [
+      "elma"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Birne"
+    ],
+    "tr": [
+      "armut"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Orange"
+    ],
+    "tr": [
+      "portakal"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Zitrone"
+    ],
+    "tr": [
+      "limon"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Banane"
+    ],
+    "tr": [
+      "muz"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Erdbeere"
+    ],
+    "tr": [
+      "çilek"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Kirsche"
+    ],
+    "tr": [
+      "kiraz",
+      "vişne"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Traube"
+    ],
+    "tr": [
+      "üzüm"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Pfirsich"
+    ],
+    "tr": [
+      "şeftali"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Aprikose"
+    ],
+    "tr": [
+      "kayısı"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Pflaume"
+    ],
+    "tr": [
+      "erik"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Wassermelone"
+    ],
+    "tr": [
+      "karpuz"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Melone"
+    ],
+    "tr": [
+      "kavun"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Feige"
+    ],
+    "tr": [
+      "incir"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Granatapfel"
+    ],
+    "tr": [
+      "nar"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Himbeere"
+    ],
+    "tr": [
+      "ahududu"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Brombeere"
+    ],
+    "tr": [
+      "böğürtlen"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Walnuss"
+    ],
+    "tr": [
+      "ceviz"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Haselnuss"
+    ],
+    "tr": [
+      "fındık"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Erdnuss"
+    ],
+    "tr": [
+      "yer fıstığı",
+      "fıstık"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Mandel"
+    ],
+    "tr": [
+      "badem"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Kuchen"
+    ],
+    "tr": [
+      "kek",
+      "pasta"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Torte"
+    ],
+    "tr": [
+      "pasta",
+      "yaş pasta"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Keks"
+    ],
+    "tr": [
+      "bisküvi",
+      "kurabiye"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Eis"
+    ],
+    "tr": [
+      "dondurma",
+      "buz"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Saft"
+    ],
+    "tr": [
+      "meyve suyu"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Tee"
+    ],
+    "tr": [
+      "çay"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Kaffee"
+    ],
+    "tr": [
+      "kahve"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Bier"
+    ],
+    "tr": [
+      "bira"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Wein"
+    ],
+    "tr": [
+      "şarap"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Frühstück"
+    ],
+    "tr": [
+      "kahvaltı"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Mittagessen"
+    ],
+    "tr": [
+      "öğle yemeği"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "das Abendessen"
+    ],
+    "tr": [
+      "akşam yemeği"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "der Nachtisch",
+      "die Nachspeise"
+    ],
+    "tr": [
+      "tatlı"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "die Vorspeise"
+    ],
+    "tr": [
+      "başlangıç",
+      "meze",
+      "ön yemek"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "scharf"
+    ],
+    "tr": [
+      "acı",
+      "baharatlı"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "salzig"
+    ],
+    "tr": [
+      "tuzlu"
+    ]
+  },
+  {
+    "lv": "Yemekler",
+    "de": [
+      "sauer"
+    ],
+    "tr": [
+      "ekşi"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Hund"
+    ],
+    "tr": [
+      "köpek"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Katze"
+    ],
+    "tr": [
+      "kedi"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Vogel"
+    ],
+    "tr": [
+      "kuş"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Pferd"
+    ],
+    "tr": [
+      "at"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Kuh"
+    ],
+    "tr": [
+      "inek"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Stier",
+      "der Bulle"
+    ],
+    "tr": [
+      "boğa"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Kalb"
+    ],
+    "tr": [
+      "buzağı",
+      "dana"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Schaf"
+    ],
+    "tr": [
+      "koyun"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Lamm"
+    ],
+    "tr": [
+      "kuzu"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Ziege"
+    ],
+    "tr": [
+      "keçi"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Schwein"
+    ],
+    "tr": [
+      "domuz"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Esel"
+    ],
+    "tr": [
+      "eşek"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Huhn",
+      "die Henne"
+    ],
+    "tr": [
+      "tavuk"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Hahn"
+    ],
+    "tr": [
+      "horoz"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Küken"
+    ],
+    "tr": [
+      "civciv"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Ente"
+    ],
+    "tr": [
+      "ördek"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Gans"
+    ],
+    "tr": [
+      "kaz"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Truthahn",
+      "die Pute"
+    ],
+    "tr": [
+      "hindi"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Kaninchen"
+    ],
+    "tr": [
+      "tavşan",
+      "ada tavşanı"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Hase"
+    ],
+    "tr": [
+      "tavşan",
+      "yaban tavşanı"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Maus"
+    ],
+    "tr": [
+      "fare"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Ratte"
+    ],
+    "tr": [
+      "sıçan",
+      "fare"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Eichhörnchen"
+    ],
+    "tr": [
+      "sincap"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Igel"
+    ],
+    "tr": [
+      "kirpi"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Maulwurf"
+    ],
+    "tr": [
+      "köstebek"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Fledermaus"
+    ],
+    "tr": [
+      "yarasa"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Fuchs"
+    ],
+    "tr": [
+      "tilki"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Wolf"
+    ],
+    "tr": [
+      "kurt"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Bär"
+    ],
+    "tr": [
+      "ayı"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Reh"
+    ],
+    "tr": [
+      "karaca",
+      "ceylan"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Hirsch"
+    ],
+    "tr": [
+      "geyik"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Wildschwein"
+    ],
+    "tr": [
+      "yaban domuzu"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Löwe"
+    ],
+    "tr": [
+      "aslan"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Tiger"
+    ],
+    "tr": [
+      "kaplan"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Gepard"
+    ],
+    "tr": [
+      "çita"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Elefant"
+    ],
+    "tr": [
+      "fil"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Giraffe"
+    ],
+    "tr": [
+      "zürafa"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Affe"
+    ],
+    "tr": [
+      "maymun"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Nashorn"
+    ],
+    "tr": [
+      "gergedan"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Nilpferd",
+      "das Flusspferd"
+    ],
+    "tr": [
+      "su aygırı",
+      "hipopotam"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Kamel"
+    ],
+    "tr": [
+      "deve"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Krokodil"
+    ],
+    "tr": [
+      "timsah"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Schlange"
+    ],
+    "tr": [
+      "yılan"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Eidechse"
+    ],
+    "tr": [
+      "kertenkele"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Schildkröte"
+    ],
+    "tr": [
+      "kaplumbağa"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Frosch"
+    ],
+    "tr": [
+      "kurbağa"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Hai"
+    ],
+    "tr": [
+      "köpek balığı"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Wal"
+    ],
+    "tr": [
+      "balina"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Delfin"
+    ],
+    "tr": [
+      "yunus",
+      "yunus balığı"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Robbe"
+    ],
+    "tr": [
+      "fok"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Tintenfisch"
+    ],
+    "tr": [
+      "mürekkep balığı",
+      "kalamar"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Krake",
+      "die Krake",
+      "der Oktopus"
+    ],
+    "tr": [
+      "ahtapot"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Krebs"
+    ],
+    "tr": [
+      "yengeç"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Qualle"
+    ],
+    "tr": [
+      "deniz anası"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Muschel"
+    ],
+    "tr": [
+      "midye"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Lachs"
+    ],
+    "tr": [
+      "somon"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Forelle"
+    ],
+    "tr": [
+      "alabalık"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Biene"
+    ],
+    "tr": [
+      "arı"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Wespe"
+    ],
+    "tr": [
+      "yaban arısı",
+      "eşek arısı"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Ameise"
+    ],
+    "tr": [
+      "karınca"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Fliege"
+    ],
+    "tr": [
+      "sinek"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Mücke"
+    ],
+    "tr": [
+      "sivrisinek"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Schmetterling"
+    ],
+    "tr": [
+      "kelebek"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Spinne"
+    ],
+    "tr": [
+      "örümcek"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Käfer"
+    ],
+    "tr": [
+      "böcek"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Marienkäfer"
+    ],
+    "tr": [
+      "uğur böceği"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Heuschrecke"
+    ],
+    "tr": [
+      "çekirge"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Regenwurm",
+      "der Wurm"
+    ],
+    "tr": [
+      "solucan"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Schnecke"
+    ],
+    "tr": [
+      "salyangoz"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Skorpion"
+    ],
+    "tr": [
+      "akrep"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Adler"
+    ],
+    "tr": [
+      "kartal"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Falke"
+    ],
+    "tr": [
+      "şahin",
+      "doğan"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Eule"
+    ],
+    "tr": [
+      "baykuş"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Taube"
+    ],
+    "tr": [
+      "güvercin"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Möwe"
+    ],
+    "tr": [
+      "martı"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Rabe"
+    ],
+    "tr": [
+      "kuzgun",
+      "karga"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Krähe"
+    ],
+    "tr": [
+      "karga"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Spatz"
+    ],
+    "tr": [
+      "serçe"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Storch"
+    ],
+    "tr": [
+      "leylek"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Schwan"
+    ],
+    "tr": [
+      "kuğu"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Papagei"
+    ],
+    "tr": [
+      "papağan"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Strauß"
+    ],
+    "tr": [
+      "deve kuşu"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Pfau"
+    ],
+    "tr": [
+      "tavus kuşu"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Specht"
+    ],
+    "tr": [
+      "ağaçkakan"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Haustier"
+    ],
+    "tr": [
+      "evcil hayvan"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Schwanz"
+    ],
+    "tr": [
+      "kuyruk"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Flügel"
+    ],
+    "tr": [
+      "kanat"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Fell"
+    ],
+    "tr": [
+      "kürk",
+      "post"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "die Feder"
+    ],
+    "tr": [
+      "tüy"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Nest"
+    ],
+    "tr": [
+      "yuva"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "der Käfig"
+    ],
+    "tr": [
+      "kafes"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "das Futter"
+    ],
+    "tr": [
+      "yem",
+      "mama"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "bellen"
+    ],
+    "tr": [
+      "havlamak"
+    ]
+  },
+  {
+    "lv": "Hayvanlar",
+    "de": [
+      "füttern"
+    ],
+    "tr": [
+      "beslemek"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Anmeldung"
+    ],
+    "tr": [
+      "kayıt",
+      "ikamet kaydı"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "das Rathaus"
+    ],
+    "tr": [
+      "belediye",
+      "belediye binası"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Ausländerbehörde"
+    ],
+    "tr": [
+      "yabancılar dairesi",
+      "yabancılar şubesi"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Aufenthaltserlaubnis",
+      "der Aufenthaltstitel"
+    ],
+    "tr": [
+      "oturma izni",
+      "oturum izni",
+      "ikamet izni"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "das Visum"
+    ],
+    "tr": [
+      "vize"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Reisepass",
+      "der Pass"
+    ],
+    "tr": [
+      "pasaport"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Personalausweis",
+      "der Ausweis"
+    ],
+    "tr": [
+      "kimlik",
+      "kimlik kartı"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Termin"
+    ],
+    "tr": [
+      "randevu"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "das Formular"
+    ],
+    "tr": [
+      "form"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Antrag"
+    ],
+    "tr": [
+      "başvuru",
+      "dilekçe"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Unterschrift"
+    ],
+    "tr": [
+      "imza"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Bescheinigung"
+    ],
+    "tr": [
+      "belge"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Geburtsurkunde"
+    ],
+    "tr": [
+      "doğum belgesi"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Frist"
+    ],
+    "tr": [
+      "son tarih",
+      "süre"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Gebühr"
+    ],
+    "tr": [
+      "ücret",
+      "harç"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Staatsangehörigkeit"
+    ],
+    "tr": [
+      "vatandaşlık",
+      "uyruk"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Behörde",
+      "das Amt"
+    ],
+    "tr": [
+      "resmi daire",
+      "devlet dairesi"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Wohnung"
+    ],
+    "tr": [
+      "daire",
+      "ev"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Wohngemeinschaft",
+      "die WG"
+    ],
+    "tr": [
+      "ortak ev",
+      "paylaşımlı ev",
+      "öğrenci evi"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "das Studentenwohnheim",
+      "das Wohnheim"
+    ],
+    "tr": [
+      "öğrenci yurdu",
+      "yurt"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Mitbewohner"
+    ],
+    "tr": [
+      "ev arkadaşı"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Miete"
+    ],
+    "tr": [
+      "kira"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Mietvertrag"
+    ],
+    "tr": [
+      "kira sözleşmesi",
+      "kira kontratı"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Vermieter"
+    ],
+    "tr": [
+      "ev sahibi",
+      "kiraya veren"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Mieter"
+    ],
+    "tr": [
+      "kiracı"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Kaution"
+    ],
+    "tr": [
+      "depozito"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Nebenkosten"
+    ],
+    "tr": [
+      "yan giderler",
+      "ek giderler",
+      "aidat"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Umzug"
+    ],
+    "tr": [
+      "taşınma"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "umziehen"
+    ],
+    "tr": [
+      "taşınmak"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Schlüssel"
+    ],
+    "tr": [
+      "anahtar"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Briefkasten"
+    ],
+    "tr": [
+      "posta kutusu"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Nachbar"
+    ],
+    "tr": [
+      "komşu"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Hausordnung"
+    ],
+    "tr": [
+      "ev kuralları",
+      "bina kuralları",
+      "apartman kuralları"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Mülltrennung"
+    ],
+    "tr": [
+      "çöp ayrıştırma",
+      "çöp ayırma",
+      "çöpleri ayırma"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Müll"
+    ],
+    "tr": [
+      "çöp"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "das Pfand"
+    ],
+    "tr": [
+      "şişe depozitosu",
+      "depozito"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "das Konto",
+      "das Bankkonto",
+      "das Girokonto"
+    ],
+    "tr": [
+      "banka hesabı",
+      "hesap"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Überweisung"
+    ],
+    "tr": [
+      "havale",
+      "para transferi"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "das Bargeld"
+    ],
+    "tr": [
+      "nakit",
+      "nakit para"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Rechnung"
+    ],
+    "tr": [
+      "fatura",
+      "hesap"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Quittung",
+      "der Kassenbon"
+    ],
+    "tr": [
+      "fiş",
+      "makbuz"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Steuer"
+    ],
+    "tr": [
+      "vergi"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Steuererklärung"
+    ],
+    "tr": [
+      "vergi beyannamesi",
+      "vergi beyanı"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "das Gehalt",
+      "der Lohn"
+    ],
+    "tr": [
+      "maaş"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Arbeitsvertrag"
+    ],
+    "tr": [
+      "iş sözleşmesi"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Nebenjob"
+    ],
+    "tr": [
+      "ek iş",
+      "yan iş"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Bewerbung"
+    ],
+    "tr": [
+      "başvuru",
+      "iş başvurusu"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Lebenslauf"
+    ],
+    "tr": [
+      "özgeçmiş",
+      "cv"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Kündigung"
+    ],
+    "tr": [
+      "fesih",
+      "işten çıkarma",
+      "iptal"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Krankenversicherung",
+      "die Krankenkasse"
+    ],
+    "tr": [
+      "sağlık sigortası"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Haftpflichtversicherung"
+    ],
+    "tr": [
+      "sorumluluk sigortası",
+      "mali sorumluluk sigortası"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Versicherung"
+    ],
+    "tr": [
+      "sigorta"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Hausarzt"
+    ],
+    "tr": [
+      "aile hekimi",
+      "aile doktoru"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "das Rezept"
+    ],
+    "tr": [
+      "reçete",
+      "tarif"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Krankmeldung",
+      "die Krankschreibung"
+    ],
+    "tr": [
+      "hastalık raporu",
+      "rapor"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Apotheke"
+    ],
+    "tr": [
+      "eczane"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Notfall"
+    ],
+    "tr": [
+      "acil durum"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Notruf"
+    ],
+    "tr": [
+      "acil çağrı",
+      "acil arama"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Bahnhof"
+    ],
+    "tr": [
+      "tren istasyonu",
+      "istasyon",
+      "gar"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Fahrkarte",
+      "das Ticket"
+    ],
+    "tr": [
+      "bilet"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Verspätung"
+    ],
+    "tr": [
+      "gecikme",
+      "rötar"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Bahnsteig"
+    ],
+    "tr": [
+      "peron"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Haltestelle"
+    ],
+    "tr": [
+      "durak"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "umsteigen"
+    ],
+    "tr": [
+      "aktarma yapmak",
+      "aktarma"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Radweg",
+      "der Fahrradweg"
+    ],
+    "tr": [
+      "bisiklet yolu"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Schwarzfahrer"
+    ],
+    "tr": [
+      "kaçak yolcu"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Führerschein"
+    ],
+    "tr": [
+      "ehliyet",
+      "sürücü belgesi"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "das Sonderangebot",
+      "das Angebot"
+    ],
+    "tr": [
+      "indirim",
+      "kampanya",
+      "özel teklif"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Flohmarkt"
+    ],
+    "tr": [
+      "bit pazarı"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Feiertag"
+    ],
+    "tr": [
+      "resmi tatil",
+      "tatil günü",
+      "bayram"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Öffnungszeiten"
+    ],
+    "tr": [
+      "açılış saatleri",
+      "çalışma saatleri"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "geschlossen"
+    ],
+    "tr": [
+      "kapalı"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Immatrikulation"
+    ],
+    "tr": [
+      "üniversite kaydı",
+      "kayıt"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Studentenausweis"
+    ],
+    "tr": [
+      "öğrenci kimliği",
+      "öğrenci kartı"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Vorlesung"
+    ],
+    "tr": [
+      "ders"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Prüfung"
+    ],
+    "tr": [
+      "sınav"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Mensa"
+    ],
+    "tr": [
+      "yemekhane"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "das Stipendium"
+    ],
+    "tr": [
+      "burs"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Stundenplan"
+    ],
+    "tr": [
+      "ders programı"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Bibliothek"
+    ],
+    "tr": [
+      "kütüphane"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "das Praktikum"
+    ],
+    "tr": [
+      "staj"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Verein"
+    ],
+    "tr": [
+      "dernek",
+      "kulüp"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Feierabend"
+    ],
+    "tr": [
+      "paydos",
+      "iş çıkışı"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "der Rundfunkbeitrag"
+    ],
+    "tr": [
+      "yayın ücreti",
+      "radyo televizyon ücreti"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "die Post"
+    ],
+    "tr": [
+      "posta",
+      "postane"
+    ]
+  },
+  {
+    "lv": "Almanya'da yaşam",
+    "de": [
+      "das Paket"
+    ],
+    "tr": [
+      "paket",
+      "kargo"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Ingenieur"
+    ],
+    "tr": [
+      "mühendis"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Gleichung"
+    ],
+    "tr": [
+      "denklem"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Ableitung"
+    ],
+    "tr": [
+      "türev"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Bruch"
+    ],
+    "tr": [
+      "kesir"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Wurzel"
+    ],
+    "tr": [
+      "kök",
+      "karekök"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Fläche"
+    ],
+    "tr": [
+      "alan",
+      "yüzey"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Volumen",
+      "der Rauminhalt"
+    ],
+    "tr": [
+      "hacim"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Winkel"
+    ],
+    "tr": [
+      "açı"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Kreis"
+    ],
+    "tr": [
+      "daire",
+      "çember"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Dreieck"
+    ],
+    "tr": [
+      "üçgen"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Viereck"
+    ],
+    "tr": [
+      "dörtgen"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Durchmesser"
+    ],
+    "tr": [
+      "çap"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Radius",
+      "der Halbmesser"
+    ],
+    "tr": [
+      "yarıçap"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Achse"
+    ],
+    "tr": [
+      "eksen",
+      "dingil"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Menge"
+    ],
+    "tr": [
+      "miktar",
+      "küme"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Berechnung"
+    ],
+    "tr": [
+      "hesaplama",
+      "hesap"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Wahrscheinlichkeit"
+    ],
+    "tr": [
+      "olasılık",
+      "ihtimal"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Durchschnitt",
+      "der Mittelwert"
+    ],
+    "tr": [
+      "ortalama"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Genauigkeit"
+    ],
+    "tr": [
+      "kesinlik",
+      "doğruluk",
+      "hassasiyet"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Messung"
+    ],
+    "tr": [
+      "ölçüm",
+      "ölçme"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Einheit"
+    ],
+    "tr": [
+      "birim"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Maßstab"
+    ],
+    "tr": [
+      "ölçek"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Kraft"
+    ],
+    "tr": [
+      "kuvvet",
+      "güç"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Geschwindigkeit"
+    ],
+    "tr": [
+      "hız"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Beschleunigung"
+    ],
+    "tr": [
+      "ivme",
+      "hızlanma"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Masse"
+    ],
+    "tr": [
+      "kütle"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Gewicht"
+    ],
+    "tr": [
+      "ağırlık"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Dichte"
+    ],
+    "tr": [
+      "yoğunluk"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Druck"
+    ],
+    "tr": [
+      "basınç"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Reibung"
+    ],
+    "tr": [
+      "sürtünme"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Wärme"
+    ],
+    "tr": [
+      "ısı"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Temperatur"
+    ],
+    "tr": [
+      "sıcaklık"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Leistung"
+    ],
+    "tr": [
+      "güç",
+      "performans"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Wirkungsgrad"
+    ],
+    "tr": [
+      "verim",
+      "verimlilik"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Schwingung"
+    ],
+    "tr": [
+      "titreşim",
+      "salınım"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Welle"
+    ],
+    "tr": [
+      "dalga",
+      "mil",
+      "şaft"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Drehmoment"
+    ],
+    "tr": [
+      "tork",
+      "dönme momenti",
+      "moment"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Festigkeit"
+    ],
+    "tr": [
+      "dayanım",
+      "mukavemet",
+      "dayanıklılık"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Spannung"
+    ],
+    "tr": [
+      "gerilim",
+      "voltaj",
+      "gerilme"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Strom"
+    ],
+    "tr": [
+      "akım",
+      "elektrik"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Widerstand"
+    ],
+    "tr": [
+      "direnç"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Leiter"
+    ],
+    "tr": [
+      "iletken"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Halbleiter"
+    ],
+    "tr": [
+      "yarı iletken"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Schaltung"
+    ],
+    "tr": [
+      "devre"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Schalter"
+    ],
+    "tr": [
+      "anahtar",
+      "şalter",
+      "düğme"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Kabel"
+    ],
+    "tr": [
+      "kablo"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Draht"
+    ],
+    "tr": [
+      "tel"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Steckdose"
+    ],
+    "tr": [
+      "priz"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Stecker"
+    ],
+    "tr": [
+      "fiş"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Kondensator"
+    ],
+    "tr": [
+      "kondansatör",
+      "kapasitör"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Spule"
+    ],
+    "tr": [
+      "bobin"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Batterie"
+    ],
+    "tr": [
+      "pil",
+      "batarya"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Netzteil"
+    ],
+    "tr": [
+      "güç kaynağı",
+      "adaptör"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Maschine"
+    ],
+    "tr": [
+      "makine"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Zahnrad"
+    ],
+    "tr": [
+      "dişli",
+      "dişli çark"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Getriebe"
+    ],
+    "tr": [
+      "şanzıman",
+      "vites kutusu",
+      "dişli kutusu"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Kugellager",
+      "das Lager"
+    ],
+    "tr": [
+      "rulman",
+      "bilyalı rulman",
+      "yatak"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Schraube"
+    ],
+    "tr": [
+      "vida",
+      "cıvata"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Schraubenmutter",
+      "die Mutter"
+    ],
+    "tr": [
+      "somun"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Bohrmaschine"
+    ],
+    "tr": [
+      "matkap"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "schweißen"
+    ],
+    "tr": [
+      "kaynak yapmak",
+      "kaynaklamak"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Feder"
+    ],
+    "tr": [
+      "yay"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Hebel"
+    ],
+    "tr": [
+      "kaldıraç",
+      "kol"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Pumpe"
+    ],
+    "tr": [
+      "pompa"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Ventil"
+    ],
+    "tr": [
+      "vana",
+      "valf",
+      "supap"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Rohr"
+    ],
+    "tr": [
+      "boru"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Dichtung"
+    ],
+    "tr": [
+      "conta"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Kolben"
+    ],
+    "tr": [
+      "piston"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Kupplung"
+    ],
+    "tr": [
+      "debriyaj",
+      "kavrama"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Förderband"
+    ],
+    "tr": [
+      "taşıma bandı",
+      "konveyör",
+      "konveyör bandı"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Werkzeug"
+    ],
+    "tr": [
+      "alet",
+      "takım"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Werkstoff",
+      "das Material"
+    ],
+    "tr": [
+      "malzeme"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Stahl"
+    ],
+    "tr": [
+      "çelik"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Eisen"
+    ],
+    "tr": [
+      "demir"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Kupfer"
+    ],
+    "tr": [
+      "bakır"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Blei"
+    ],
+    "tr": [
+      "kurşun"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Kunststoff",
+      "das Plastik"
+    ],
+    "tr": [
+      "plastik"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Legierung"
+    ],
+    "tr": [
+      "alaşım"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Blech"
+    ],
+    "tr": [
+      "sac",
+      "metal levha"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Brücke"
+    ],
+    "tr": [
+      "köprü"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Zeichnung"
+    ],
+    "tr": [
+      "çizim",
+      "teknik resim",
+      "resim"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Entwurf"
+    ],
+    "tr": [
+      "tasarım",
+      "taslak"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Bauteil"
+    ],
+    "tr": [
+      "parça",
+      "bileşen",
+      "yapı elemanı"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Herstellung",
+      "die Fertigung"
+    ],
+    "tr": [
+      "üretim",
+      "imalat"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Versuch",
+      "das Experiment"
+    ],
+    "tr": [
+      "deney",
+      "deneme"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Gerät"
+    ],
+    "tr": [
+      "cihaz",
+      "alet"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Wartung"
+    ],
+    "tr": [
+      "bakım"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Störung"
+    ],
+    "tr": [
+      "arıza"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Sicherheit"
+    ],
+    "tr": [
+      "güvenlik"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Schleife"
+    ],
+    "tr": [
+      "döngü"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Variable"
+    ],
+    "tr": [
+      "değişken"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Quellcode",
+      "der Quelltext"
+    ],
+    "tr": [
+      "kaynak kod",
+      "kaynak kodu"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Speicher"
+    ],
+    "tr": [
+      "bellek",
+      "hafıza"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Datei"
+    ],
+    "tr": [
+      "dosya"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Daten"
+    ],
+    "tr": [
+      "veri",
+      "veriler"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Datenbank"
+    ],
+    "tr": [
+      "veri tabanı"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Bildschirm"
+    ],
+    "tr": [
+      "ekran"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Schnittstelle"
+    ],
+    "tr": [
+      "arayüz"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Netzwerk"
+    ],
+    "tr": [
+      "ağ"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Verschlüsselung"
+    ],
+    "tr": [
+      "şifreleme"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Fehler"
+    ],
+    "tr": [
+      "hata"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "der Befehl"
+    ],
+    "tr": [
+      "komut",
+      "emir"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die Steuerung"
+    ],
+    "tr": [
+      "kontrol",
+      "kumanda"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "das Kraftwerk"
+    ],
+    "tr": [
+      "santral",
+      "elektrik santrali",
+      "enerji santrali"
+    ]
+  },
+  {
+    "lv": "Mühendislik",
+    "de": [
+      "die erneuerbare Energie"
+    ],
+    "tr": [
+      "yenilenebilir enerji"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Schaubild"
+    ],
+    "tr": [
+      "grafik",
+      "şema"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Diagramm"
+    ],
+    "tr": [
+      "diyagram",
+      "grafik"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Tabelle"
+    ],
+    "tr": [
+      "tablo",
+      "çizelge"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Säulendiagramm"
+    ],
+    "tr": [
+      "sütun grafiği",
+      "sütun grafik"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Kreisdiagramm"
+    ],
+    "tr": [
+      "pasta grafiği",
+      "pasta grafik",
+      "daire grafiği"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Kurve"
+    ],
+    "tr": [
+      "eğri",
+      "viraj"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Angabe"
+    ],
+    "tr": [
+      "veri",
+      "bilgi"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Prozentsatz"
+    ],
+    "tr": [
+      "yüzde oranı",
+      "yüzde"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Anteil"
+    ],
+    "tr": [
+      "pay",
+      "oran"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Zunahme"
+    ],
+    "tr": [
+      "artış",
+      "artma"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Abnahme"
+    ],
+    "tr": [
+      "azalma",
+      "azalış"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Anstieg"
+    ],
+    "tr": [
+      "yükseliş",
+      "artış"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Rückgang"
+    ],
+    "tr": [
+      "düşüş",
+      "gerileme",
+      "azalma"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Höchstwert"
+    ],
+    "tr": [
+      "en yüksek değer",
+      "maksimum değer"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Zeitraum"
+    ],
+    "tr": [
+      "zaman aralığı",
+      "dönem",
+      "süre"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Durchschnitt"
+    ],
+    "tr": [
+      "ortalama"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Verteilung"
+    ],
+    "tr": [
+      "dağılım",
+      "dağıtım"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Verhältnis"
+    ],
+    "tr": [
+      "oran",
+      "ilişki"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "ansteigen"
+    ],
+    "tr": [
+      "yükselmek",
+      "artmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "sinken"
+    ],
+    "tr": [
+      "düşmek",
+      "azalmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "zunehmen"
+    ],
+    "tr": [
+      "artmak",
+      "kilo almak",
+      "çoğalmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "abnehmen"
+    ],
+    "tr": [
+      "azalmak",
+      "kilo vermek",
+      "zayıflamak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "sich verdoppeln"
+    ],
+    "tr": [
+      "ikiye katlanmak",
+      "iki katına çıkmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "sich halbieren"
+    ],
+    "tr": [
+      "yarıya inmek",
+      "yarıya düşmek"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "betragen"
+    ],
+    "tr": [
+      "tutarında olmak",
+      "tutmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "schwanken"
+    ],
+    "tr": [
+      "dalgalanmak",
+      "değişmek"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "stagnieren"
+    ],
+    "tr": [
+      "yerinde saymak",
+      "durgunlaşmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "darstellen"
+    ],
+    "tr": [
+      "göstermek",
+      "betimlemek",
+      "sunmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "hervorgehen"
+    ],
+    "tr": [
+      "anlaşılmak",
+      "ortaya çıkmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "im Vergleich zu"
+    ],
+    "tr": [
+      "-e kıyasla",
+      "kıyasla",
+      "karşılaştırıldığında"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Studie"
+    ],
+    "tr": [
+      "çalışma",
+      "araştırma"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Untersuchung"
+    ],
+    "tr": [
+      "inceleme",
+      "muayene"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Umfrage"
+    ],
+    "tr": [
+      "anket"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Befragten"
+    ],
+    "tr": [
+      "ankete katılanlar",
+      "katılımcılar"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Stichprobe"
+    ],
+    "tr": [
+      "örneklem",
+      "örnek"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Ergebnis"
+    ],
+    "tr": [
+      "sonuç",
+      "netice"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Erkenntnis"
+    ],
+    "tr": [
+      "bulgu",
+      "kavrayış",
+      "bilgi"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die These"
+    ],
+    "tr": [
+      "tez",
+      "sav"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Hypothese"
+    ],
+    "tr": [
+      "hipotez",
+      "varsayım"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Nachweis"
+    ],
+    "tr": [
+      "kanıt",
+      "belge",
+      "ispat"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Methode"
+    ],
+    "tr": [
+      "yöntem",
+      "metot"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Experiment"
+    ],
+    "tr": [
+      "deney"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Versuch"
+    ],
+    "tr": [
+      "deneme",
+      "deney"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Auswertung"
+    ],
+    "tr": [
+      "değerlendirme",
+      "analiz"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Erhebung"
+    ],
+    "tr": [
+      "veri toplama",
+      "anket"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Forscher"
+    ],
+    "tr": [
+      "araştırmacı"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Phänomen"
+    ],
+    "tr": [
+      "olgu",
+      "fenomen"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Theorie"
+    ],
+    "tr": [
+      "teori",
+      "kuram"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Faktor"
+    ],
+    "tr": [
+      "etken",
+      "faktör"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Ursache"
+    ],
+    "tr": [
+      "neden",
+      "sebep"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Folge"
+    ],
+    "tr": [
+      "sonuç",
+      "netice"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Voraussetzung"
+    ],
+    "tr": [
+      "ön koşul",
+      "önkoşul",
+      "şart"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "untersuchen"
+    ],
+    "tr": [
+      "incelemek",
+      "araştırmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "feststellen"
+    ],
+    "tr": [
+      "tespit etmek",
+      "saptamak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "nachweisen"
+    ],
+    "tr": [
+      "kanıtlamak",
+      "ispatlamak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "belegen"
+    ],
+    "tr": [
+      "belgelemek",
+      "kanıtlamak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "auswerten"
+    ],
+    "tr": [
+      "analiz etmek",
+      "değerlendirmek"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "erheben"
+    ],
+    "tr": [
+      "veri toplamak",
+      "yükseltmek"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "befragen"
+    ],
+    "tr": [
+      "anket yapmak",
+      "soru sormak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "ermitteln"
+    ],
+    "tr": [
+      "saptamak",
+      "belirlemek",
+      "soruşturmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Argument"
+    ],
+    "tr": [
+      "argüman",
+      "sav"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Standpunkt"
+    ],
+    "tr": [
+      "bakış açısı",
+      "görüş"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Vorteil"
+    ],
+    "tr": [
+      "avantaj",
+      "yarar",
+      "üstünlük"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Nachteil"
+    ],
+    "tr": [
+      "dezavantaj",
+      "sakınca"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Einwand"
+    ],
+    "tr": [
+      "itiraz"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Stellungnahme"
+    ],
+    "tr": [
+      "görüş bildirme",
+      "açıklama",
+      "görüş"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "befürworten"
+    ],
+    "tr": [
+      "desteklemek",
+      "savunmak",
+      "taraftar olmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "ablehnen"
+    ],
+    "tr": [
+      "reddetmek",
+      "geri çevirmek"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "abwägen"
+    ],
+    "tr": [
+      "tartmak",
+      "ölçüp biçmek"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "vertreten"
+    ],
+    "tr": [
+      "savunmak",
+      "temsil etmek"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "begründen"
+    ],
+    "tr": [
+      "gerekçelendirmek",
+      "gerekçe göstermek"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "widerlegen"
+    ],
+    "tr": [
+      "çürütmek"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "dafür sprechen"
+    ],
+    "tr": [
+      "lehine olmak",
+      "lehinde olmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "dagegen sprechen"
+    ],
+    "tr": [
+      "aleyhine olmak",
+      "aleyhinde olmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "einerseits"
+    ],
+    "tr": [
+      "bir yandan",
+      "bir taraftan"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "andererseits"
+    ],
+    "tr": [
+      "öte yandan",
+      "diğer yandan",
+      "diğer taraftan"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "hingegen"
+    ],
+    "tr": [
+      "buna karşın",
+      "oysa",
+      "ise"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "dennoch"
+    ],
+    "tr": [
+      "yine de",
+      "buna rağmen"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "somit"
+    ],
+    "tr": [
+      "böylece",
+      "buna göre"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "demzufolge"
+    ],
+    "tr": [
+      "buna göre",
+      "dolayısıyla"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "darüber hinaus"
+    ],
+    "tr": [
+      "bunun ötesinde",
+      "ayrıca",
+      "bunun yanı sıra"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "im Gegensatz zu"
+    ],
+    "tr": [
+      "-in aksine",
+      "aksine"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "laut"
+    ],
+    "tr": [
+      "-e göre",
+      "göre"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "zusammenfassend"
+    ],
+    "tr": [
+      "özetle",
+      "özetlemek gerekirse",
+      "özet olarak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "meines Erachtens"
+    ],
+    "tr": [
+      "kanımca",
+      "bence",
+      "bana göre"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Vorlesung"
+    ],
+    "tr": [
+      "ders",
+      "üniversite dersi"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Seminar"
+    ],
+    "tr": [
+      "seminer"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Hausarbeit"
+    ],
+    "tr": [
+      "yazılı ödev",
+      "ev ödevi",
+      "ev işi"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Referat"
+    ],
+    "tr": [
+      "sunum",
+      "seminer sunumu"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Sprechstunde"
+    ],
+    "tr": [
+      "görüşme saati",
+      "danışma saati"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Immatrikulation"
+    ],
+    "tr": [
+      "üniversite kaydı",
+      "üniversiteye kayıt"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Dozent"
+    ],
+    "tr": [
+      "öğretim görevlisi",
+      "okutman"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Klausur"
+    ],
+    "tr": [
+      "yazılı sınav",
+      "sınav"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Stipendium"
+    ],
+    "tr": [
+      "burs"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Studiengang"
+    ],
+    "tr": [
+      "bölüm",
+      "üniversite bölümü"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Mensa"
+    ],
+    "tr": [
+      "yemekhane",
+      "üniversite yemekhanesi"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Semester"
+    ],
+    "tr": [
+      "dönem",
+      "sömestr"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Zulassung"
+    ],
+    "tr": [
+      "kabul",
+      "izin"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Bewerbungsfrist"
+    ],
+    "tr": [
+      "son başvuru tarihi",
+      "başvuru süresi"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Leistungsnachweis"
+    ],
+    "tr": [
+      "başarı belgesi",
+      "not belgesi"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Auslandssemester"
+    ],
+    "tr": [
+      "yurt dışı dönemi",
+      "yurt dışında dönem"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Abschlussarbeit"
+    ],
+    "tr": [
+      "bitirme tezi",
+      "bitirme ödevi",
+      "tez"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Studiengebühren"
+    ],
+    "tr": [
+      "öğrenim ücreti",
+      "harç",
+      "üniversite harcı"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Wohnheim"
+    ],
+    "tr": [
+      "yurt",
+      "öğrenci yurdu"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Praktikum"
+    ],
+    "tr": [
+      "staj"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Fachrichtung"
+    ],
+    "tr": [
+      "uzmanlık alanı",
+      "bölüm",
+      "branş"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Kommilitone"
+    ],
+    "tr": [
+      "üniversite arkadaşı",
+      "okul arkadaşı"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "sich einschreiben"
+    ],
+    "tr": [
+      "kaydolmak",
+      "kayıt yaptırmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "teilnehmen"
+    ],
+    "tr": [
+      "katılmak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Anmeldung"
+    ],
+    "tr": [
+      "kayıt",
+      "başvuru"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Nachhaltigkeit"
+    ],
+    "tr": [
+      "sürdürülebilirlik"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Klimawandel"
+    ],
+    "tr": [
+      "iklim değişikliği"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die erneuerbaren Energien"
+    ],
+    "tr": [
+      "yenilenebilir enerji",
+      "yenilenebilir enerjiler"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Energieverbrauch"
+    ],
+    "tr": [
+      "enerji tüketimi"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Ressource"
+    ],
+    "tr": [
+      "kaynak"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Ausstoß"
+    ],
+    "tr": [
+      "salım",
+      "emisyon"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Konsum"
+    ],
+    "tr": [
+      "tüketim"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Bevölkerung"
+    ],
+    "tr": [
+      "nüfus",
+      "halk"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der demografische Wandel"
+    ],
+    "tr": [
+      "demografik değişim",
+      "nüfus değişimi"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Lebenserwartung"
+    ],
+    "tr": [
+      "yaşam beklentisi",
+      "ortalama ömür"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Alterung"
+    ],
+    "tr": [
+      "yaşlanma"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Geburtenrate"
+    ],
+    "tr": [
+      "doğum oranı"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Mobilität"
+    ],
+    "tr": [
+      "hareketlilik",
+      "mobilite"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Verstädterung"
+    ],
+    "tr": [
+      "kentleşme",
+      "şehirleşme"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Wohlstand"
+    ],
+    "tr": [
+      "refah"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Integration"
+    ],
+    "tr": [
+      "uyum",
+      "entegrasyon"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Chancengleichheit"
+    ],
+    "tr": [
+      "fırsat eşitliği"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Globalisierung"
+    ],
+    "tr": [
+      "küreselleşme"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Auswirkung"
+    ],
+    "tr": [
+      "etki",
+      "sonuç"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Vereinbarkeit"
+    ],
+    "tr": [
+      "bağdaşabilirlik",
+      "uyumluluk"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Erwerbstätigkeit"
+    ],
+    "tr": [
+      "çalışma hayatında olma",
+      "gelir getiren iş",
+      "çalışma"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "der Arbeitsmarkt"
+    ],
+    "tr": [
+      "iş piyasası"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Arbeitsbedingungen"
+    ],
+    "tr": [
+      "çalışma koşulları",
+      "çalışma şartları"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Bildungssystem"
+    ],
+    "tr": [
+      "eğitim sistemi"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Digitalisierung"
+    ],
+    "tr": [
+      "dijitalleşme"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die künstliche Intelligenz"
+    ],
+    "tr": [
+      "yapay zeka"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Ernährung"
+    ],
+    "tr": [
+      "beslenme"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Gedächtnis"
+    ],
+    "tr": [
+      "hafıza",
+      "bellek"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "das Verhalten"
+    ],
+    "tr": [
+      "davranış"
+    ]
+  },
+  {
+    "lv": "TestDaF",
+    "de": [
+      "die Wahrnehmung"
+    ],
+    "tr": [
+      "algı",
+      "algılama"
+    ]
+  }
+]

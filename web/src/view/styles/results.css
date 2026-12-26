@@ -1,0 +1,13 @@
+/* Sonuç: orijinaldeki gibi, iki yanda oyuncular, ortada tek satır sonuç */
+.game.over{color:#fff}
+.over .cam{border-color:#fff}.over .on .cam{border-color:var(--gelb)}
+.stack{order:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:4px 0 12vh}
+.stack h1{font-size:clamp(2.3rem,5.2vw,4.7rem);line-height:1.02;font-weight:850;overflow-wrap:anywhere}
+.stack p{font-size:1.2rem}.stack p b{font-weight:800}
+.stack .btns{justify-content:center;margin-top:10px}
+body[data-s=end][data-win="0"]{background:#b32a0f}body[data-s=end][data-win="1"]{background:var(--blau-d)}
+body[data-s=end]{background:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+dialog{border:0;border-radius:22px;padding:24px;width:min(420px,92vw);color:var(--ink)}
+dialog::backdrop{background:#1c1420b0}
+dialog form{display:grid;gap:14px}

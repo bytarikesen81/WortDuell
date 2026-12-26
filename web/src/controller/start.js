@@ -1,0 +1,30 @@
+import { find } from "./network/matchmaking.js";
+import { live } from "./network/presence.js";
+import { net } from "./network/peer.js";
+import { chat } from "./session/chat-controller.js";
+import { session, mine } from "./session/runtime.js";
+import { ear, PHONE, langOf } from "./audio/recognition.js";
+import { bip } from "./audio/effects.js";
+import { voice } from "./audio/voice.js";
+import { copyInvite, setCfg, host } from "./session/room-controller.js";
+import { bindDialogs } from "../view/ui/components/dialogs.js";
+import { bindRenderer } from "../view/ui/renderer.js";
+import { bindGame } from "../view/ui/screens/game.js";
+import { bindResults } from "../view/ui/screens/results.js";
+import { bindLobby } from "../view/ui/screens/lobby.js";
+import { bindSelection } from "../view/ui/screens/selection.js";
+import { bindHome } from "../view/ui/screens/home.js";
+import { bindEvents } from "./input/events.js";
+import { bindKeyboard } from "./input/keyboard.js";
+
+// Pass controller callbacks to views only after module initialization.
+const actions = { find, live, net, chat, session, ear, bip, PHONE, voice, langOf, mine, copyInvite, setCfg, host };
+bindDialogs(actions);
+bindRenderer(actions);
+bindGame(actions);
+bindResults(actions);
+bindLobby(actions);
+bindSelection(actions);
+bindHome(actions);
+bindKeyboard();
+bindEvents();

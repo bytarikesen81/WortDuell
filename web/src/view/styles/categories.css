@@ -1,0 +1,16 @@
+/* Seviyeler / Konular */
+[data-g=s] .gk,[data-g=k] .gs{display:none}
+.cards.c4,[data-g=k] #pLvs,[data-g=k] .lvs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile.gk.w{grid-column:1/-1;aspect-ratio:auto;min-height:62px}
+.card.t b{font-size:1.02rem;line-height:1.15}
+.tile.t{aspect-ratio:1.6}
+.tile.t b{font-size:clamp(.72rem,1.15vw,1rem);line-height:1.15}
+[data-g=k] .board{grid-template-columns:repeat(3,1fr)}
+.block.t span{font-size:1.05rem;line-height:1.2;text-align:center;padding:0 8px}
+.tabs button{min-height:44px;align-content:center}
+.boardbox{text-align:center}
+.boardbox .tabs{background:#ffffff26;margin-bottom:22px}
+.boardbox .tabs button:not([aria-pressed=true]){color:#fff}
+.frage .d{white-space:pre-line}
+.gen{white-space:pre}.dar{display:none}
+#bYaz{color:var(--ink);text-decoration:none}

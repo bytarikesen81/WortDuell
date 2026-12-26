@@ -1,0 +1,38 @@
+/* Oyun */
+body[data-s=game]{background:var(--ink)}
+body[data-turn="0"]{background:#b32a0f}
+body[data-turn="1"]{background:var(--blau-d)}
+.game{flex:1;display:grid;grid-template-columns:240px minmax(0,1fr) 240px;gap:0 32px;padding:0 28px;min-height:0;color:#fff}
+.seat{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.seat:first-child{order:0}.play{order:1}.seat.two{order:2;display:flex;gap:0}
+.cam{aspect-ratio:4/3;border:5px solid #fff;border-radius:16px;background:var(--ink);overflow:hidden;display:grid;place-items:center;font:850 4rem var(--disp)}
+
+.on .cam{border-color:var(--gelb);box-shadow:0 0 0 4px var(--gelb)}
+.who{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 4px 7px}
+.who b{font:700 1.05rem var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who small{white-space:nowrap;font-size:.92rem}
+.clock{height:calc(96px + var(--r,1)*30vh);background:var(--rot);border-radius:14px 14px 0 0;display:grid;place-items:center;align-content:center;gap:6px;font:850 3.3rem/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums;transition:height .12s linear}
+.clock small{font:700 1rem/1 var(--disp);letter-spacing:0}
+.two .clock{background:var(--blau)}
+.seat:not(.on) .clock{opacity:.72}
+.low .clock{color:#ffe9ad}
+.play{display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px 0 26px;min-width:0}
+.last{min-height:2.4em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:1.1rem;text-align:center}
+.last b{background:#fff;color:var(--ink);border-radius:9px;padding:3px 12px;font-weight:750}
+.frage{flex:1;min-height:200px;align-self:stretch;background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 8px #0004;display:grid;place-content:center;gap:16px;text-align:center;padding:20px}
+.frage.cnt{background:var(--gelb)}
+.frage .w0{font:850 clamp(2.2rem,5.6vw,5.4rem)/1.05 var(--disp);letter-spacing:-.04em;overflow-wrap:anywhere;text-wrap:balance}
+.frage .w0.long{font-size:clamp(1.5rem,3.3vw,3.1rem)}
+.frage.cnt .w0{font-size:clamp(5rem,14vw,10rem)}
+.frage .d{font-size:1.15rem;font-weight:650}
+.frage.pas{animation:sh .3s}
+.heard{min-height:1.6em;font-size:1.1rem;font-weight:650;text-align:center;overflow-wrap:anywhere;display:flex;gap:10px;align-items:center;justify-content:center}
+.heard.live::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--gelb);animation:pul 1s infinite alternate}
+@keyframes pul{to{transform:scale(1.5);opacity:.5}}
+@keyframes sh{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.ans{display:flex;flex-wrap:wrap;gap:10px;width:min(640px,100%);justify-content:center}
+.ans input{flex:1 1 200px;width:auto;background:#fff}
+.ans.no input{animation:sh .3s}
+.ans .btn{padding:13px 16px;font-size:.88rem;flex:1 0 auto}
+.keys{display:flex;gap:6px}.keys .mini{width:46px;padding:0;font-size:1.15rem}
+.game.solo{grid-template-columns:240px minmax(0,1fr)}

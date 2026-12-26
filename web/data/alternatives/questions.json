@@ -1,0 +1,340 @@
+{
+  "Zıt anlam": {
+    "groß": [
+      "winzig"
+    ],
+    "alt": [
+      "modern",
+      "frisch"
+    ],
+    "gut": [
+      "schlimm"
+    ],
+    "hell": [
+      "finster"
+    ],
+    "dick": [
+      "mager"
+    ],
+    "stark": [
+      "kraftlos"
+    ],
+    "sauber": [
+      "verschmutzt",
+      "unsauber"
+    ],
+    "hoch": [
+      "flach"
+    ],
+    "richtig": [
+      "verkehrt"
+    ],
+    "offen": [
+      "verschlossen"
+    ],
+    "glücklich": [
+      "unzufrieden"
+    ],
+    "müde": [
+      "ausgeschlafen",
+      "ausgeruht"
+    ],
+    "höflich": [
+      "unfreundlich",
+      "respektlos"
+    ],
+    "süß": [
+      "scharf",
+      "herb"
+    ],
+    "hart": [
+      "sanft"
+    ],
+    "gerade": [
+      "schräg"
+    ],
+    "gefährlich": [
+      "gefahrlos"
+    ],
+    "modern": [
+      "traditionell",
+      "unmodern"
+    ],
+    "öffentlich": [
+      "geheim"
+    ],
+    "lebendig": [
+      "leblos",
+      "gestorben"
+    ],
+    "geizig": [
+      "freigiebig",
+      "spendabel"
+    ],
+    "langweilig": [
+      "aufregend",
+      "lustig"
+    ],
+    "kompliziert": [
+      "simpel"
+    ],
+    "öffnen": [
+      "abschließen",
+      "zuschließen"
+    ],
+    "kommen": [
+      "fahren",
+      "verlassen"
+    ],
+    "ankommen": [
+      "losgehen",
+      "verlassen",
+      "starten"
+    ],
+    "geben": [
+      "erhalten",
+      "kriegen"
+    ],
+    "einschlafen": [
+      "aufstehen",
+      "erwachen"
+    ],
+    "steigen": [
+      "zurückgehen",
+      "abnehmen"
+    ],
+    "annehmen": [
+      "absagen",
+      "verweigern",
+      "zurückweisen"
+    ],
+    "loben": [
+      "schimpfen",
+      "beschimpfen"
+    ],
+    "erlauben": [
+      "untersagen"
+    ]
+  },
+  "Eş anlam": {
+    "müde": [
+      "kaputt",
+      "ermüdet",
+      "fertig"
+    ],
+    "klug": [
+      "clever",
+      "weise"
+    ],
+    "erlauben": [
+      "zulassen"
+    ],
+    "bekommen": [
+      "empfangen"
+    ],
+    "sprechen": [
+      "plaudern",
+      "quatschen",
+      "kommunizieren"
+    ],
+    "schnell": [
+      "flink",
+      "eilig",
+      "geschwind"
+    ],
+    "ungefähr": [
+      "zirka",
+      "in etwa",
+      "annähernd"
+    ],
+    "sofort": [
+      "prompt",
+      "augenblicklich"
+    ],
+    "oft": [
+      "regelmäßig",
+      "mehrmals"
+    ],
+    "immer": [
+      "die ganze Zeit",
+      "permanent",
+      "andauernd"
+    ],
+    "schön": [
+      "reizend"
+    ],
+    "dumm": [
+      "bescheuert",
+      "dämlich"
+    ],
+    "froh": [
+      "zufrieden",
+      "heiter"
+    ],
+    "wütend": [
+      "aufgebracht"
+    ],
+    "toll": [
+      "cool",
+      "genial",
+      "geil",
+      "perfekt",
+      "sehr gut",
+      "herrlich",
+      "fabelhaft"
+    ],
+    "schlimm": [
+      "böse",
+      "übel",
+      "entsetzlich"
+    ],
+    "wichtig": [
+      "relevant",
+      "entscheidend"
+    ],
+    "schwierig": [
+      "hart",
+      "anspruchsvoll"
+    ],
+    "billig": [
+      "kostengünstig"
+    ],
+    "berühmt": [
+      "populär"
+    ],
+    "ruhig": [
+      "gelassen",
+      "lautlos",
+      "friedlich"
+    ],
+    "traurig": [
+      "deprimiert",
+      "niedergeschlagen"
+    ],
+    "kaputt": [
+      "zerstört",
+      "zerbrochen"
+    ],
+    "notwendig": [
+      "benötigt",
+      "unerlässlich",
+      "unabdingbar"
+    ],
+    "die Arbeit": [
+      "der Beruf"
+    ],
+    "der Chef": [
+      "der Direktor",
+      "der Manager",
+      "der Arbeitgeber"
+    ],
+    "das Ziel": [
+      "das Vorhaben"
+    ],
+    "das Ende": [
+      "der Abschluss"
+    ],
+    "der Fehler": [
+      "das Versehen"
+    ],
+    "das Bild": [
+      "die Abbildung",
+      "die Fotografie",
+      "die Zeichnung"
+    ],
+    "die Angst": [
+      "die Panik"
+    ],
+    "die Reise": [
+      "die Tour"
+    ],
+    "das Geschäft": [
+      "der Shop"
+    ],
+    "der Streit": [
+      "der Krach",
+      "der Zank"
+    ],
+    "das Gehalt": [
+      "die Bezahlung",
+      "die Vergütung"
+    ],
+    "die Nachricht": [
+      "die Meldung",
+      "die Neuigkeit"
+    ],
+    "der Junge": [
+      "der Bursche"
+    ],
+    "antworten": [
+      "beantworten",
+      "reagieren"
+    ],
+    "passieren": [
+      "stattfinden"
+    ],
+    "verstehen": [
+      "nachvollziehen",
+      "checken"
+    ],
+    "schauen": [
+      "anschauen",
+      "betrachten",
+      "ansehen"
+    ],
+    "benutzen": [
+      "anwenden"
+    ],
+    "mitteilen": [
+      "melden",
+      "berichten",
+      "erzählen"
+    ],
+    "entscheiden": [
+      "wählen"
+    ],
+    "glauben": [
+      "annehmen"
+    ],
+    "enden": [
+      "zu Ende gehen"
+    ],
+    "beenden": [
+      "fertig machen",
+      "aufhören"
+    ],
+    "kontrollieren": [
+      "testen"
+    ],
+    "jetzt": [
+      "im Moment",
+      "zurzeit",
+      "derzeit",
+      "aktuell",
+      "gegenwärtig"
+    ],
+    "manchmal": [
+      "ab und an",
+      "von Zeit zu Zeit"
+    ],
+    "trotzdem": [
+      "doch"
+    ],
+    "deshalb": [
+      "also",
+      "folglich",
+      "demzufolge"
+    ],
+    "nur": [
+      "ausschließlich"
+    ],
+    "genug": [
+      "hinreichend"
+    ],
+    "normalerweise": [
+      "meistens",
+      "im Normalfall",
+      "generell"
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wortduell: Almanca kelime düellosu</title>
+<meta name="description" content="Arkadaşınla sesli Almanca-Türkçe kelime düellosu. A1'den C1'e seviyeler, konular, zıt ve eş anlam, bağlaçlar, edatlı fiiller.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;650;750&family=Unbounded:wght@700;850&display=swap">
+<link rel="stylesheet" href="./src/view/styles/variables.css">
+<link rel="stylesheet" href="./src/view/styles/base.css">
+<link rel="stylesheet" href="./src/view/styles/components.css">
+<link rel="stylesheet" href="./src/view/styles/home.css">
+<link rel="stylesheet" href="./src/view/styles/waiting.css">
+<link rel="stylesheet" href="./src/view/styles/game.css">
+<link rel="stylesheet" href="./src/view/styles/lobby.css">
+<link rel="stylesheet" href="./src/view/styles/chat.css">
+<link rel="stylesheet" href="./src/view/styles/results.css">
+<link rel="stylesheet" href="./src/view/styles/categories.css">
+<link rel="stylesheet" href="./src/view/styles/responsive.css">
+</head>
+<body data-s="home" data-g="s">
+<header>
+  <button class="logo" id="bLogo">Wortduell</button>
+  <span class="online" id="online" role="status" hidden><i aria-hidden="true"></i><span></span></span>
+  <button class="mini" id="bInv" hidden></button>
+  <button class="mini" id="bTry"></button>
+  <a class="mini" id="bYaz" href="https://www.instagram.com/mehmet.emr_esen/" target="_blank" rel="noopener noreferrer" aria-label="İstek, öneri, şikayet: Instagram’dan yaz" title="Instagram’dan yaz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span class="gen">İstek, öneri, şikayet</span><span class="dar">Öneri yaz</span></a>
+  <button class="mini" id="bHear" hidden></button>
+  <button class="mini" id="bTalk" hidden></button>
+  <button class="mini" id="bChat" aria-expanded="false" aria-controls="chat" hidden></button>
+  <button class="mini" id="bQuit" hidden>Çık</button>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <div class="pitch">
+      <h1>Gör, söyle, süreyi kap.</h1>
+      <p id="invite">Arkadaşınla sesli Almanca düellosu. Çeviriyi söyle, sıra ona geçsin. Önce süresi biten kaybeder.</p>
+      <form class="gate" id="fOnline">
+        <label class="f">Adın<input id="n3" maxlength="18" autocomplete="off"></label>
+
+        <button class="btn" type="button" id="bHost">Oda kur</button>
+        <div class="join"><label class="f">Oda kodu<input id="code" maxlength="5" autocomplete="off"></label><button class="btn q">Katıl</button></div>
+        <button class="btn q" type="button" id="bFind"></button>
+        <div class="two"><button class="btn q" type="button" id="bLocal">Aynı ekranda 2 kişi</button><button class="btn q" type="button" id="bSolo">Tek başına oyna</button></div>
+        <p class="msg" id="msg" role="alert"></p>
+      </form>
+    </div>
+    <div class="boardbox">
+      <div class="pill tabs" role="group" aria-label="Kategori türü"></div>
+      <div class="board" id="board"></div>
+      <p class="hint">Güvendiğin kategoriye bas, odanı onunla kur. Odada başkalarını da ekleyebilirsin.</p>
+    </div>
+  </div>
+  <section class="how">
+    <div><h2>Çağır</h2><p>Oda kurup kodu arkadaşına gönder ya da aynı ekranda karşılıklı oynayın.</p></div>
+    <div><h2>Çevir</h2><p>Cevabı cümle içinde söylesen de sayılır, istersen yazarsın. Bilemezsen Pas’a bas ya da “Weiter ya da pas deyince geçsin”i açıp söyle: cevap 3 saniye gösterilir, o sırada süren akar.</p></div>
+    <div><h2>Kazan</h2><p>Süre yalnızca sırası gelende işler. Süresi önce biten kaybeder.</p></div>
+  </section>
+  <section class="band"><p style="max-width:70ch">Sesli cevap Chrome ve Edge’de çalışır. Sesini yazıya tarayıcının ses tanıma servisi çevirir, oyun ses kaydı tutmaz. Rakip ararken adın bekleyenler listesinde görünür.</p></section>
+</main>
+
+<main id="pick" class="pick" hidden>
+  <h1 id="pT"></h1>
+  <p id="pP"></p>
+  <section class="voices" id="voices" aria-label="Ses seçimleri">
+    <fieldset id="fHear"><legend>Rakibini duymak ister misin?</legend><div><button type="button" data-v="1">Evet, duyayım</button><button type="button" data-v="0">Hayır</button></div></fieldset>
+    <fieldset id="fTalk"><legend>Sesin rakibine gitsin mi?</legend><div><button type="button" data-v="1">Evet, gitsin</button><button type="button" data-v="0">Hayır</button></div></fieldset>
+    <small>Oyun cevaplarını her durumda duyar. Maçta da değiştirebilirsin.</small>
+  </section>
+  <div class="rowc"><button class="btn" id="bAny"></button><button class="btn wh" id="bPickX">Vazgeç</button></div>
+  <h2>Şu an rakip bekleyenler</h2>
+  <div class="queue" id="queue" aria-live="polite"></div>
+  <div class="pill" id="pDirs" role="group" aria-label="Çeviri yönü">
+    <button data-d="de"><b>DE → TR</b><small>Türkçesini söyle</small></button>
+    <button data-d="tr"><b>TR → DE</b><small>Almancasını söyle</small></button>
+    <button data-d="mix"><b>Karışık</b><small>İki yön birden</small></button>
+  </div>
+  <div class="pill tabs" role="group" aria-label="Kategori türü"></div>
+  <div class="cokr"><p class="cok" id="cokP" aria-live="polite"></p><button class="mini" type="button" id="bSilP" aria-label="Seçili kategorileri temizle" hidden>Temizle</button></div>
+  <div class="cards" id="pLvs"></div>
+  <div class="ara"><button class="btn" id="bGo" disabled></button></div>
+</main>
+
+<main id="lobby" class="lobby" hidden>
+  <h1 id="lobT"></h1>
+  <div class="code" id="lobCode"></div>
+  <p id="lobP"></p>
+
+  <button class="link" id="bLeave">Vazgeç</button>
+</main>
+
+<main id="game" class="game" hidden>
+  <div class="seat"><div class="cam"><span></span></div><div class="who"><b></b><small></small></div><div class="clock"><span></span><small>saniye</small></div></div>
+  <div class="seat two"><div class="cam"><span></span></div><div class="who"><b></b><small></small></div><div class="clock"><span></span><small>saniye</small></div></div>
+  <div class="setup">
+    <div class="pill" id="dirs" role="group" aria-label="Çeviri yönü">
+      <button data-d="de"><b>DE → TR</b><small>Türkçesini söyle</small></button>
+      <button data-d="tr"><b>TR → DE</b><small>Almancasını söyle</small></button>
+      <button data-d="mix"><b>Karışık</b><small>İki yön birden</small></button>
+    </div>
+    <div class="stage">
+      <div class="block" id="block"><div><span></span></div><em class="yon" aria-hidden="true"><i class="fde"></i><u></u><i class="ftr"></i></em></div>
+      <div class="info">
+        <h2 id="rT"></h2><p id="rP"></p>
+        <div class="go">
+          <label class="f">Kişi başı süre<select id="sSec"><option value="30">30 sn</option><option value="45">45 sn</option><option value="60">60 sn</option><option value="90">90 sn</option></select></label>
+          <button class="btn" id="bStart">Başlat</button>
+          <button class="mini" id="bRnd">Rastgele</button>
+        </div>
+        <label class="check" id="artBox"><input type="checkbox" id="art">Artikel (der, die, das) şart olsun</label>
+        <label class="check"><input type="checkbox" class="sayPas" autocomplete="off">“Weiter” ya da “pas” deyince geçsin (sadece sende)</label>
+      </div>
+    </div>
+    <div class="pill tabs" role="group" aria-label="Kategori türü"></div>
+    <div class="cokr"><p class="cok" id="cokT" aria-live="polite"></p><button class="mini" type="button" id="bSil" aria-label="Seçili kategorileri temizle" hidden>Temizle</button></div>
+    <div class="lvs" id="lvs"></div>
+  </div>
+  <div class="play">
+    <div class="last" id="last" aria-live="polite"></div>
+    <div class="frage" id="ort"><div class="w0" id="word"></div><div class="d" id="ask"></div></div>
+    <div class="heard" id="heard"></div>
+    <form class="ans" id="ans">
+      <input id="txt" aria-label="Cevabını yaz" placeholder="ya da buraya yaz" autocomplete="off" autocorrect="off" spellcheck="false">
+      <div class="keys" id="keys"></div>
+      <button class="btn y">Cevapla</button>
+      <button class="btn q" type="button" id="bPass">Pas, −3 sn</button>
+    </form>
+    <label class="check"><input type="checkbox" class="sayPas" autocomplete="off">“Weiter” ya da “pas” deyince geçsin</label>
+  </div>
+</main>
+
+<main id="end" class="game room over" hidden>
+  <div class="seat"><div class="cam"><span></span></div><div class="who"><b></b><small></small></div></div>
+  <div class="seat two"><div class="cam"><span></span></div><div class="who"><b></b><small></small></div></div>
+  <div class="stack">
+    <h1 id="endT"></h1>
+    <p id="endS"></p>
+    <p id="endG" hidden></p>
+    <div class="btns"><button class="btn y" id="bAgain">Rövanş</button><button class="btn q" id="bRoom">Başka kategori</button><button class="btn q" id="bNew" hidden>Yeni rakip bul</button></div>
+  </div>
+</main>
+
+<dialog class="req" id="req" aria-labelledby="reqT"><form method="dialog"><p id="reqT"><b></b><span></span></p><div class="two"><button class="btn y" id="bYes">Katıl</button><button class="btn q" id="bNo">Vazgeç</button></div></form></dialog>
+<aside class="chat" id="chat" aria-label="Sohbet" hidden>
+  <div class="chatH"><b>Sohbet</b><button class="mini" type="button" id="bSus"></button><button class="mini" type="button" id="bChatX" aria-label="Sohbeti kapat">✕</button></div>
+  <div class="chatL" id="chatL" role="log"></div>
+  <form id="fChat"><input id="chatI" maxlength="200" aria-label="Mesajın" placeholder="Mesaj yaz" autocomplete="off"><button class="btn">Gönder</button></form>
+</aside>
+<button class="chatP" type="button" id="chatP" hidden></button>
+<div class="toast" id="toast" role="status" hidden></div>
+<audio id="rival" autoplay></audio>
+<dialog class="req" id="gone" aria-labelledby="goneT"><form method="dialog"><p><b id="goneT"></b><span id="goneP"></span></p><button class="btn y">Tamam</button></form></dialog>
+<dialog class="req" id="micDlg" aria-labelledby="micT"><form method="dialog"><p aria-live="polite"><b id="micT"></b><span id="micP"></span></p><button class="btn">Kapat</button></form></dialog>
+<dialog id="dlg"><form id="fLocal">
+  <h2>Kimler oynuyor?</h2>
+  <label class="f">1. oyuncu<input id="n1" maxlength="18" autocomplete="off"></label>
+  <label class="f">2. oyuncu<input id="n2" maxlength="18" autocomplete="off"></label>
+  <button class="btn">Oda kur</button>
+  <button class="link" type="button" id="bDlg">Vazgeç</button>
+</form></dialog>
+
+<script type="module" src="./src/controller/main.js"></script>
+</body>
+</html>

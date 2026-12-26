@@ -1,0 +1,3648 @@
+[
+  {
+    "lv": "Zıt anlam",
+    "q": "groß",
+    "de": [
+      "klein"
+    ],
+    "tr": [
+      "büyük, küçük"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "alt",
+    "de": [
+      "jung",
+      "neu"
+    ],
+    "tr": [
+      "yaşlı ya da eski, genç ya da yeni"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "gut",
+    "de": [
+      "schlecht",
+      "böse"
+    ],
+    "tr": [
+      "iyi, kötü"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "schnell",
+    "de": [
+      "langsam"
+    ],
+    "tr": [
+      "hızlı, yavaş"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "heiß",
+    "de": [
+      "kalt"
+    ],
+    "tr": [
+      "sıcak, soğuk"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "hell",
+    "de": [
+      "dunkel"
+    ],
+    "tr": [
+      "aydınlık, karanlık"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "laut",
+    "de": [
+      "leise",
+      "ruhig",
+      "still"
+    ],
+    "tr": [
+      "gürültülü, sessiz"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "lang",
+    "de": [
+      "kurz"
+    ],
+    "tr": [
+      "uzun, kısa"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "breit",
+    "de": [
+      "schmal",
+      "eng"
+    ],
+    "tr": [
+      "geniş, dar"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "dick",
+    "de": [
+      "dünn",
+      "schlank"
+    ],
+    "tr": [
+      "kalın, ince"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "schwer",
+    "de": [
+      "leicht",
+      "einfach"
+    ],
+    "tr": [
+      "ağır ya da zor, hafif ya da kolay"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "stark",
+    "de": [
+      "schwach"
+    ],
+    "tr": [
+      "güçlü, zayıf"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "reich",
+    "de": [
+      "arm"
+    ],
+    "tr": [
+      "zengin, fakir"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "teuer",
+    "de": [
+      "billig",
+      "günstig",
+      "preiswert"
+    ],
+    "tr": [
+      "pahalı, ucuz"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "voll",
+    "de": [
+      "leer"
+    ],
+    "tr": [
+      "dolu, boş"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "sauber",
+    "de": [
+      "schmutzig",
+      "dreckig"
+    ],
+    "tr": [
+      "temiz, kirli"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "nass",
+    "de": [
+      "trocken"
+    ],
+    "tr": [
+      "ıslak, kuru"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "hoch",
+    "de": [
+      "niedrig",
+      "tief"
+    ],
+    "tr": [
+      "yüksek, alçak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "früh",
+    "de": [
+      "spät"
+    ],
+    "tr": [
+      "erken, geç"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "richtig",
+    "de": [
+      "falsch"
+    ],
+    "tr": [
+      "doğru, yanlış"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "offen",
+    "de": [
+      "geschlossen",
+      "zu"
+    ],
+    "tr": [
+      "açık, kapalı"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "gesund",
+    "de": [
+      "krank",
+      "ungesund"
+    ],
+    "tr": [
+      "sağlıklı, hasta"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "glücklich",
+    "de": [
+      "unglücklich",
+      "traurig"
+    ],
+    "tr": [
+      "mutlu, mutsuz"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "traurig",
+    "de": [
+      "fröhlich",
+      "glücklich",
+      "froh",
+      "lustig"
+    ],
+    "tr": [
+      "üzgün, neşeli"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "müde",
+    "de": [
+      "wach",
+      "munter",
+      "fit"
+    ],
+    "tr": [
+      "yorgun, dinç"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "fleißig",
+    "de": [
+      "faul"
+    ],
+    "tr": [
+      "çalışkan, tembel"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "klug",
+    "de": [
+      "dumm",
+      "blöd",
+      "doof"
+    ],
+    "tr": [
+      "zeki, aptal"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "mutig",
+    "de": [
+      "feige",
+      "ängstlich"
+    ],
+    "tr": [
+      "cesur, korkak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "höflich",
+    "de": [
+      "unhöflich",
+      "frech"
+    ],
+    "tr": [
+      "kibar, kaba"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "schön",
+    "de": [
+      "hässlich"
+    ],
+    "tr": [
+      "güzel, çirkin"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "süß",
+    "de": [
+      "sauer",
+      "salzig",
+      "bitter"
+    ],
+    "tr": [
+      "tatlı, ekşi"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "hart",
+    "de": [
+      "weich"
+    ],
+    "tr": [
+      "sert, yumuşak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "gerade",
+    "de": [
+      "krumm",
+      "schief",
+      "ungerade"
+    ],
+    "tr": [
+      "düz ya da çift, eğri ya da tek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "nah",
+    "de": [
+      "fern",
+      "weit",
+      "entfernt"
+    ],
+    "tr": [
+      "yakın, uzak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "oben",
+    "de": [
+      "unten"
+    ],
+    "tr": [
+      "yukarıda, aşağıda"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "links",
+    "de": [
+      "rechts"
+    ],
+    "tr": [
+      "solda, sağda"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "vorne",
+    "de": [
+      "hinten"
+    ],
+    "tr": [
+      "önde, arkada"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "drinnen",
+    "de": [
+      "draußen"
+    ],
+    "tr": [
+      "içeride, dışarıda"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "immer",
+    "de": [
+      "nie",
+      "niemals"
+    ],
+    "tr": [
+      "her zaman, hiçbir zaman"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "oft",
+    "de": [
+      "selten"
+    ],
+    "tr": [
+      "sık sık, nadiren"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "viel",
+    "de": [
+      "wenig"
+    ],
+    "tr": [
+      "çok, az"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "alles",
+    "de": [
+      "nichts"
+    ],
+    "tr": [
+      "her şey, hiçbir şey"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "jemand",
+    "de": [
+      "niemand",
+      "keiner"
+    ],
+    "tr": [
+      "birisi, hiç kimse"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "mit",
+    "de": [
+      "ohne"
+    ],
+    "tr": [
+      "ile, olmadan"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "für",
+    "de": [
+      "gegen"
+    ],
+    "tr": [
+      "için ya da lehine, karşı"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "über",
+    "de": [
+      "unter"
+    ],
+    "tr": [
+      "üstünde, altında"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "möglich",
+    "de": [
+      "unmöglich"
+    ],
+    "tr": [
+      "mümkün, imkansız"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "gefährlich",
+    "de": [
+      "sicher",
+      "ungefährlich",
+      "harmlos"
+    ],
+    "tr": [
+      "tehlikeli, güvenli"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "bekannt",
+    "de": [
+      "unbekannt",
+      "fremd"
+    ],
+    "tr": [
+      "tanınmış, bilinmeyen"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "modern",
+    "de": [
+      "altmodisch",
+      "veraltet",
+      "alt"
+    ],
+    "tr": [
+      "modern, eski moda"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "öffentlich",
+    "de": [
+      "privat"
+    ],
+    "tr": [
+      "halka açık, özel"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "lebendig",
+    "de": [
+      "tot"
+    ],
+    "tr": [
+      "canlı, ölü"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "geizig",
+    "de": [
+      "großzügig"
+    ],
+    "tr": [
+      "cimri, cömert"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "kompliziert",
+    "de": [
+      "einfach",
+      "leicht",
+      "unkompliziert"
+    ],
+    "tr": [
+      "karmaşık, basit"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "langweilig",
+    "de": [
+      "interessant",
+      "spannend",
+      "unterhaltsam"
+    ],
+    "tr": [
+      "sıkıcı, ilginç"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "ledig",
+    "de": [
+      "verheiratet"
+    ],
+    "tr": [
+      "bekar, evli"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "roh",
+    "de": [
+      "gekocht",
+      "gar",
+      "gebraten"
+    ],
+    "tr": [
+      "çiğ, pişmiş"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "kaufen",
+    "de": [
+      "verkaufen"
+    ],
+    "tr": [
+      "satın almak, satmak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "öffnen",
+    "de": [
+      "schließen",
+      "zumachen"
+    ],
+    "tr": [
+      "açmak, kapatmak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "beginnen",
+    "de": [
+      "enden",
+      "aufhören",
+      "beenden"
+    ],
+    "tr": [
+      "başlamak, bitmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "kommen",
+    "de": [
+      "gehen",
+      "weggehen"
+    ],
+    "tr": [
+      "gelmek, gitmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "einsteigen",
+    "de": [
+      "aussteigen"
+    ],
+    "tr": [
+      "binmek, inmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "ankommen",
+    "de": [
+      "abfahren",
+      "abreisen",
+      "losfahren"
+    ],
+    "tr": [
+      "varmak, yola çıkmak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "finden",
+    "de": [
+      "verlieren",
+      "suchen"
+    ],
+    "tr": [
+      "bulmak, kaybetmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "gewinnen",
+    "de": [
+      "verlieren"
+    ],
+    "tr": [
+      "kazanmak, kaybetmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "lachen",
+    "de": [
+      "weinen"
+    ],
+    "tr": [
+      "gülmek, ağlamak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "lieben",
+    "de": [
+      "hassen"
+    ],
+    "tr": [
+      "sevmek, nefret etmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "fragen",
+    "de": [
+      "antworten",
+      "beantworten"
+    ],
+    "tr": [
+      "sormak, cevap vermek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "geben",
+    "de": [
+      "nehmen",
+      "bekommen"
+    ],
+    "tr": [
+      "vermek, almak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "einschalten",
+    "de": [
+      "ausschalten",
+      "ausmachen",
+      "abschalten"
+    ],
+    "tr": [
+      "açmak (cihaz), kapatmak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "anziehen",
+    "de": [
+      "ausziehen"
+    ],
+    "tr": [
+      "giymek, çıkarmak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "sich erinnern",
+    "de": [
+      "vergessen"
+    ],
+    "tr": [
+      "hatırlamak, unutmak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "erlauben",
+    "de": [
+      "verbieten"
+    ],
+    "tr": [
+      "izin vermek, yasaklamak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "einschlafen",
+    "de": [
+      "aufwachen"
+    ],
+    "tr": [
+      "uykuya dalmak, uyanmak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "steigen",
+    "de": [
+      "sinken",
+      "fallen"
+    ],
+    "tr": [
+      "yükselmek, düşmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "sprechen",
+    "de": [
+      "schweigen"
+    ],
+    "tr": [
+      "konuşmak, susmak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "zunehmen",
+    "de": [
+      "abnehmen"
+    ],
+    "tr": [
+      "kilo almak, kilo vermek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "mieten",
+    "de": [
+      "vermieten"
+    ],
+    "tr": [
+      "kiralamak, kiraya vermek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "annehmen",
+    "de": [
+      "ablehnen"
+    ],
+    "tr": [
+      "kabul etmek, reddetmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "loben",
+    "de": [
+      "kritisieren",
+      "tadeln"
+    ],
+    "tr": [
+      "övmek, eleştirmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "der Tag",
+    "de": [
+      "die Nacht"
+    ],
+    "tr": [
+      "gündüz, gece"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "der Anfang",
+    "de": [
+      "das Ende",
+      "der Schluss"
+    ],
+    "tr": [
+      "başlangıç, son"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "der Freund",
+    "de": [
+      "der Feind"
+    ],
+    "tr": [
+      "dost, düşman"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "die Frage",
+    "de": [
+      "die Antwort"
+    ],
+    "tr": [
+      "soru, cevap"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "der Krieg",
+    "de": [
+      "der Frieden"
+    ],
+    "tr": [
+      "savaş, barış"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "der Himmel",
+    "de": [
+      "die Erde",
+      "die Hölle"
+    ],
+    "tr": [
+      "gökyüzü ya da cennet, yer ya da cehennem"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "der Eingang",
+    "de": [
+      "der Ausgang"
+    ],
+    "tr": [
+      "giriş, çıkış"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "der Sieg",
+    "de": [
+      "die Niederlage"
+    ],
+    "tr": [
+      "zafer, yenilgi"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "der Vorteil",
+    "de": [
+      "der Nachteil"
+    ],
+    "tr": [
+      "avantaj, dezavantaj"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "die Vergangenheit",
+    "de": [
+      "die Zukunft"
+    ],
+    "tr": [
+      "geçmiş, gelecek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "das Problem",
+    "de": [
+      "die Lösung"
+    ],
+    "tr": [
+      "sorun, çözüm"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "der Norden",
+    "de": [
+      "der Süden"
+    ],
+    "tr": [
+      "kuzey, güney"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "der Osten",
+    "de": [
+      "der Westen"
+    ],
+    "tr": [
+      "doğu, batı"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "der Sommer",
+    "de": [
+      "der Winter"
+    ],
+    "tr": [
+      "yaz, kış"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "die Stadt",
+    "de": [
+      "das Land",
+      "das Dorf"
+    ],
+    "tr": [
+      "şehir, köy"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "das Leben",
+    "de": [
+      "der Tod"
+    ],
+    "tr": [
+      "yaşam, ölüm"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "die Liebe",
+    "de": [
+      "der Hass"
+    ],
+    "tr": [
+      "aşk, nefret"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "die Wahrheit",
+    "de": [
+      "die Lüge"
+    ],
+    "tr": [
+      "gerçek, yalan"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "die Ankunft",
+    "de": [
+      "die Abfahrt",
+      "der Abflug"
+    ],
+    "tr": [
+      "varış, kalkış"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "der Gewinn",
+    "de": [
+      "der Verlust"
+    ],
+    "tr": [
+      "kâr, zarar"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Zıt anlam",
+    "q": "die Theorie",
+    "de": [
+      "die Praxis"
+    ],
+    "tr": [
+      "teori, pratik"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "beginnen",
+    "de": [
+      "anfangen",
+      "starten"
+    ],
+    "tr": [
+      "başlamak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "bekommen",
+    "de": [
+      "erhalten",
+      "kriegen"
+    ],
+    "tr": [
+      "almak, elde etmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "sprechen",
+    "de": [
+      "reden",
+      "sich unterhalten"
+    ],
+    "tr": [
+      "konuşmak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "das Auto",
+    "de": [
+      "der Wagen",
+      "das Fahrzeug",
+      "der PKW"
+    ],
+    "tr": [
+      "araba"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "schnell",
+    "de": [
+      "rasch",
+      "zügig",
+      "flott"
+    ],
+    "tr": [
+      "hızlı"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "vielleicht",
+    "de": [
+      "möglicherweise",
+      "eventuell"
+    ],
+    "tr": [
+      "belki"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "ungefähr",
+    "de": [
+      "etwa",
+      "circa",
+      "rund"
+    ],
+    "tr": [
+      "yaklaşık"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "sofort",
+    "de": [
+      "gleich",
+      "direkt",
+      "umgehend",
+      "unverzüglich"
+    ],
+    "tr": [
+      "hemen"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "oft",
+    "de": [
+      "häufig",
+      "öfter",
+      "öfters"
+    ],
+    "tr": [
+      "sık sık"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "immer",
+    "de": [
+      "stets",
+      "ständig",
+      "dauernd",
+      "jederzeit"
+    ],
+    "tr": [
+      "her zaman"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "schön",
+    "de": [
+      "hübsch",
+      "wunderschön",
+      "attraktiv"
+    ],
+    "tr": [
+      "güzel"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "klug",
+    "de": [
+      "intelligent",
+      "schlau",
+      "gescheit"
+    ],
+    "tr": [
+      "zeki"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "dumm",
+    "de": [
+      "blöd",
+      "doof"
+    ],
+    "tr": [
+      "aptal"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "froh",
+    "de": [
+      "glücklich",
+      "fröhlich",
+      "erfreut"
+    ],
+    "tr": [
+      "mutlu"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "wütend",
+    "de": [
+      "sauer",
+      "zornig",
+      "böse",
+      "verärgert"
+    ],
+    "tr": [
+      "kızgın"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "toll",
+    "de": [
+      "super",
+      "großartig",
+      "wunderbar",
+      "klasse",
+      "prima",
+      "fantastisch",
+      "ausgezeichnet",
+      "hervorragend",
+      "spitze"
+    ],
+    "tr": [
+      "harika"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "schlimm",
+    "de": [
+      "schrecklich",
+      "furchtbar",
+      "schlecht"
+    ],
+    "tr": [
+      "kötü, korkunç"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "wichtig",
+    "de": [
+      "bedeutend",
+      "wesentlich",
+      "bedeutsam"
+    ],
+    "tr": [
+      "önemli"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "einfach",
+    "de": [
+      "leicht",
+      "simpel"
+    ],
+    "tr": [
+      "kolay"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "schwierig",
+    "de": [
+      "schwer",
+      "kompliziert"
+    ],
+    "tr": [
+      "zor"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "billig",
+    "de": [
+      "günstig",
+      "preiswert"
+    ],
+    "tr": [
+      "ucuz"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "berühmt",
+    "de": [
+      "bekannt",
+      "prominent"
+    ],
+    "tr": [
+      "ünlü"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "ruhig",
+    "de": [
+      "still",
+      "leise"
+    ],
+    "tr": [
+      "sessiz"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "müde",
+    "de": [
+      "schläfrig",
+      "erschöpft"
+    ],
+    "tr": [
+      "yorgun"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "traurig",
+    "de": [
+      "unglücklich",
+      "betrübt",
+      "bedrückt"
+    ],
+    "tr": [
+      "üzgün"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "kaputt",
+    "de": [
+      "defekt",
+      "beschädigt"
+    ],
+    "tr": [
+      "bozuk"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "notwendig",
+    "de": [
+      "nötig",
+      "erforderlich"
+    ],
+    "tr": [
+      "gerekli"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "die Arbeit",
+    "de": [
+      "der Job",
+      "die Beschäftigung",
+      "die Tätigkeit"
+    ],
+    "tr": [
+      "iş"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "der Chef",
+    "de": [
+      "der Vorgesetzte",
+      "der Boss",
+      "der Leiter"
+    ],
+    "tr": [
+      "patron, şef"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "der Arzt",
+    "de": [
+      "der Doktor",
+      "der Mediziner"
+    ],
+    "tr": [
+      "doktor"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "das Krankenhaus",
+    "de": [
+      "die Klinik",
+      "das Hospital",
+      "das Spital"
+    ],
+    "tr": [
+      "hastane"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "das Ziel",
+    "de": [
+      "der Zweck",
+      "die Absicht"
+    ],
+    "tr": [
+      "amaç"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "das Ende",
+    "de": [
+      "der Schluss"
+    ],
+    "tr": [
+      "son"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "der Fehler",
+    "de": [
+      "der Irrtum"
+    ],
+    "tr": [
+      "hata"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "das Bild",
+    "de": [
+      "das Foto",
+      "das Gemälde"
+    ],
+    "tr": [
+      "resim"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "die Möglichkeit",
+    "de": [
+      "die Chance",
+      "die Gelegenheit",
+      "die Option"
+    ],
+    "tr": [
+      "imkan, fırsat"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "die Angst",
+    "de": [
+      "die Furcht"
+    ],
+    "tr": [
+      "korku"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "die Reise",
+    "de": [
+      "die Fahrt",
+      "der Trip",
+      "der Ausflug"
+    ],
+    "tr": [
+      "yolculuk"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "die Ferien",
+    "de": [
+      "der Urlaub"
+    ],
+    "tr": [
+      "tatil"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "das Essen",
+    "de": [
+      "die Mahlzeit",
+      "das Gericht",
+      "die Speise"
+    ],
+    "tr": [
+      "yemek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "der Fahrstuhl",
+    "de": [
+      "der Aufzug",
+      "der Lift"
+    ],
+    "tr": [
+      "asansör"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "das Handy",
+    "de": [
+      "das Mobiltelefon",
+      "das Smartphone"
+    ],
+    "tr": [
+      "cep telefonu"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "die Fahrkarte",
+    "de": [
+      "das Ticket",
+      "der Fahrschein",
+      "die Karte"
+    ],
+    "tr": [
+      "bilet"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "der Müll",
+    "de": [
+      "der Abfall"
+    ],
+    "tr": [
+      "çöp"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "das Geschäft",
+    "de": [
+      "der Laden"
+    ],
+    "tr": [
+      "dükkan"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "der Streit",
+    "de": [
+      "der Konflikt",
+      "die Auseinandersetzung"
+    ],
+    "tr": [
+      "kavga"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "das Gehalt",
+    "de": [
+      "der Lohn",
+      "das Einkommen",
+      "der Verdienst"
+    ],
+    "tr": [
+      "maaş"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "das Ergebnis",
+    "de": [
+      "das Resultat"
+    ],
+    "tr": [
+      "sonuç"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "der Unterschied",
+    "de": [
+      "die Differenz"
+    ],
+    "tr": [
+      "fark"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "die Nachricht",
+    "de": [
+      "die Mitteilung",
+      "die Information",
+      "die Botschaft"
+    ],
+    "tr": [
+      "haber, mesaj"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "der Junge",
+    "de": [
+      "der Bub",
+      "der Bube",
+      "der Knabe"
+    ],
+    "tr": [
+      "oğlan"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "der Samstag",
+    "de": [
+      "der Sonnabend"
+    ],
+    "tr": [
+      "cumartesi"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "das Brötchen",
+    "de": [
+      "die Semmel"
+    ],
+    "tr": [
+      "küçük ekmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "die Karotte",
+    "de": [
+      "die Möhre"
+    ],
+    "tr": [
+      "havuç"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "anrufen",
+    "de": [
+      "telefonieren"
+    ],
+    "tr": [
+      "telefon etmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "antworten",
+    "de": [
+      "erwidern",
+      "entgegnen"
+    ],
+    "tr": [
+      "cevap vermek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "passieren",
+    "de": [
+      "geschehen",
+      "sich ereignen",
+      "vorkommen"
+    ],
+    "tr": [
+      "meydana gelmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "verstehen",
+    "de": [
+      "begreifen",
+      "kapieren"
+    ],
+    "tr": [
+      "anlamak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "schauen",
+    "de": [
+      "gucken",
+      "sehen",
+      "blicken"
+    ],
+    "tr": [
+      "bakmak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "benutzen",
+    "de": [
+      "verwenden",
+      "nutzen",
+      "gebrauchen"
+    ],
+    "tr": [
+      "kullanmak"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "probieren",
+    "de": [
+      "versuchen",
+      "testen",
+      "ausprobieren",
+      "kosten"
+    ],
+    "tr": [
+      "denemek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "mitteilen",
+    "de": [
+      "informieren",
+      "benachrichtigen",
+      "sagen"
+    ],
+    "tr": [
+      "bildirmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "entscheiden",
+    "de": [
+      "beschließen",
+      "bestimmen"
+    ],
+    "tr": [
+      "karar vermek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "schicken",
+    "de": [
+      "senden",
+      "verschicken",
+      "absenden"
+    ],
+    "tr": [
+      "göndermek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "glauben",
+    "de": [
+      "denken",
+      "meinen",
+      "vermuten"
+    ],
+    "tr": [
+      "sanmak, düşünmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "enden",
+    "de": [
+      "aufhören"
+    ],
+    "tr": [
+      "bitmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "erlauben",
+    "de": [
+      "gestatten",
+      "genehmigen"
+    ],
+    "tr": [
+      "izin vermek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "beenden",
+    "de": [
+      "abschließen",
+      "fertigstellen"
+    ],
+    "tr": [
+      "bitirmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "kontrollieren",
+    "de": [
+      "prüfen",
+      "überprüfen",
+      "checken"
+    ],
+    "tr": [
+      "kontrol etmek"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "jetzt",
+    "de": [
+      "nun",
+      "gerade",
+      "momentan"
+    ],
+    "tr": [
+      "şimdi"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "manchmal",
+    "de": [
+      "ab und zu",
+      "gelegentlich",
+      "hin und wieder"
+    ],
+    "tr": [
+      "bazen"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "trotzdem",
+    "de": [
+      "dennoch",
+      "nichtsdestotrotz"
+    ],
+    "tr": [
+      "yine de"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "deshalb",
+    "de": [
+      "deswegen",
+      "daher",
+      "darum",
+      "somit"
+    ],
+    "tr": [
+      "bu yüzden"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "aber",
+    "de": [
+      "jedoch",
+      "doch",
+      "allerdings"
+    ],
+    "tr": [
+      "ama"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "nur",
+    "de": [
+      "bloß",
+      "lediglich"
+    ],
+    "tr": [
+      "sadece"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "auch",
+    "de": [
+      "ebenfalls",
+      "ebenso",
+      "gleichfalls"
+    ],
+    "tr": [
+      "de, da"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "fast",
+    "de": [
+      "beinahe",
+      "nahezu"
+    ],
+    "tr": [
+      "neredeyse"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "genug",
+    "de": [
+      "ausreichend",
+      "genügend"
+    ],
+    "tr": [
+      "yeterli"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "normalerweise",
+    "de": [
+      "gewöhnlich",
+      "üblicherweise",
+      "in der Regel"
+    ],
+    "tr": [
+      "normalde"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Eş anlam",
+    "q": "zuerst",
+    "de": [
+      "zunächst",
+      "als Erstes"
+    ],
+    "tr": [
+      "önce"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ich bleibe zu Hause, ___ ich krank bin.",
+    "de": [
+      "weil",
+      "da"
+    ],
+    "tr": [
+      "Hasta olduğum için evde kalıyorum."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ich bleibe zu Hause, ___ ich bin krank.",
+    "de": [
+      "denn"
+    ],
+    "tr": [
+      "Evde kalıyorum, çünkü hastayım."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Mach das Fenster zu, ___ es ist kalt.",
+    "de": [
+      "denn"
+    ],
+    "tr": [
+      "Pencereyi kapat, çünkü hava soğuk."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Er geht raus, ___ es regnet.",
+    "de": [
+      "obwohl",
+      "obgleich",
+      "obschon"
+    ],
+    "tr": [
+      "Yağmur yağmasına rağmen dışarı çıkıyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Es regnet, ___ geht er raus.",
+    "de": [
+      "trotzdem",
+      "dennoch"
+    ],
+    "tr": [
+      "Yağmur yağıyor, yine de dışarı çıkıyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Er hat kein Geld, ___ kauft er ein Auto.",
+    "de": [
+      "trotzdem",
+      "dennoch"
+    ],
+    "tr": [
+      "Parası yok, buna rağmen araba alıyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ er kein Geld hat, kauft er ein Auto.",
+    "de": [
+      "obwohl",
+      "obgleich",
+      "obschon"
+    ],
+    "tr": [
+      "Parası olmamasına rağmen araba alıyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ich bin müde, ___ gehe ich ins Bett.",
+    "de": [
+      "deshalb",
+      "deswegen",
+      "darum",
+      "daher",
+      "also",
+      "somit",
+      "folglich"
+    ],
+    "tr": [
+      "Yorgunum, bu yüzden yatıyorum."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Sie ist krank, ___ kommt sie heute nicht.",
+    "de": [
+      "deshalb",
+      "deswegen",
+      "darum",
+      "daher",
+      "also",
+      "somit",
+      "folglich"
+    ],
+    "tr": [
+      "Hasta, bu yüzden bugün gelmiyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ich weiß, ___ du recht hast.",
+    "de": [
+      "dass"
+    ],
+    "tr": [
+      "Haklı olduğunu biliyorum."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ich hoffe, ___ du kommst.",
+    "de": [
+      "dass"
+    ],
+    "tr": [
+      "Umarım gelirsin."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Es war so kalt, ___ wir zu Hause blieben.",
+    "de": [
+      "dass"
+    ],
+    "tr": [
+      "Hava o kadar soğuktu ki evde kaldık."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Es regnete stark, ___ wir nass wurden.",
+    "de": [
+      "sodass"
+    ],
+    "tr": [
+      "Çok yağmur yağdı, öyle ki ıslandık."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ich weiß nicht, ___ er kommt.",
+    "de": [
+      "ob"
+    ],
+    "tr": [
+      "Gelip gelmeyeceğini bilmiyorum."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Er fragt, ___ du Zeit hast.",
+    "de": [
+      "ob"
+    ],
+    "tr": [
+      "Zamanın olup olmadığını soruyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ ich Zeit habe, besuche ich dich.",
+    "de": [
+      "wenn",
+      "falls",
+      "sofern"
+    ],
+    "tr": [
+      "Zamanım olursa seni ziyaret ederim."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ du willst, können wir gehen.",
+    "de": [
+      "wenn",
+      "falls"
+    ],
+    "tr": [
+      "İstersen gidebiliriz."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Nimm einen Schirm mit, ___ es regnet.",
+    "de": [
+      "falls",
+      "wenn"
+    ],
+    "tr": [
+      "Yağmur yağarsa diye yanına şemsiye al."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Immer ___ ich ihn anrufe, schläft er.",
+    "de": [
+      "wenn"
+    ],
+    "tr": [
+      "Onu ne zaman arasam uyuyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ ich klein war, wohnte ich in Ankara.",
+    "de": [
+      "als"
+    ],
+    "tr": [
+      "Ben küçükken Ankara'da oturuyordum."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ ich nach Hause kam, schlief sie schon.",
+    "de": [
+      "als"
+    ],
+    "tr": [
+      "Eve geldiğimde o çoktan uyuyordu."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Er ist größer ___ ich.",
+    "de": [
+      "als"
+    ],
+    "tr": [
+      "Benden daha uzun."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Er ist so groß ___ ich.",
+    "de": [
+      "wie"
+    ],
+    "tr": [
+      "Benim kadar uzun."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Er tut so, ___ ob er schläft.",
+    "de": [
+      "als"
+    ],
+    "tr": [
+      "Uyuyormuş gibi yapıyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ich lerne Deutsch, ___ in Berlin zu studieren.",
+    "de": [
+      "um"
+    ],
+    "tr": [
+      "Berlin'de okumak için Almanca öğreniyorum."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ich spreche lauter, ___ du mich verstehst.",
+    "de": [
+      "damit"
+    ],
+    "tr": [
+      "Beni anlayasın diye daha yüksek sesle konuşuyorum."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ich helfe dir, ___ du schneller fertig wirst.",
+    "de": [
+      "damit"
+    ],
+    "tr": [
+      "Daha çabuk bitiresin diye sana yardım ediyorum."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Er geht, ___ etwas zu sagen.",
+    "de": [
+      "ohne"
+    ],
+    "tr": [
+      "Bir şey söylemeden gidiyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Er spielt, ___ zu lernen.",
+    "de": [
+      "statt",
+      "anstatt"
+    ],
+    "tr": [
+      "Ders çalışmak yerine oyun oynuyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Möchtest du Tee ___ Kaffee?",
+    "de": [
+      "oder"
+    ],
+    "tr": [
+      "Çay mı yoksa kahve mi istersin?"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ich mag Tee ___ Kaffee.",
+    "de": [
+      "und",
+      "sowie"
+    ],
+    "tr": [
+      "Çayı ve kahveyi severim."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Das Auto ist alt, ___ es fährt gut.",
+    "de": [
+      "aber",
+      "doch",
+      "jedoch"
+    ],
+    "tr": [
+      "Araba eski ama iyi gidiyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Er kommt nicht heute, ___ morgen.",
+    "de": [
+      "sondern"
+    ],
+    "tr": [
+      "Bugün değil, yarın geliyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Sie spricht nicht nur Deutsch, ___ auch Englisch.",
+    "de": [
+      "sondern"
+    ],
+    "tr": [
+      "Sadece Almanca değil, İngilizce de konuşuyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Er spricht sowohl Deutsch ___ auch Türkisch.",
+    "de": [
+      "als",
+      "wie"
+    ],
+    "tr": [
+      "Hem Almanca hem Türkçe konuşuyor."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ich trinke weder Tee ___ Kaffee.",
+    "de": [
+      "noch"
+    ],
+    "tr": [
+      "Ne çay ne kahve içerim."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ Ali noch Can war da.",
+    "de": [
+      "weder"
+    ],
+    "tr": [
+      "Ne Ali ne Can oradaydı."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Wir fahren entweder mit dem Bus ___ mit dem Zug.",
+    "de": [
+      "oder"
+    ],
+    "tr": [
+      "Ya otobüsle ya trenle gidiyoruz."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ kommst du mit, oder du bleibst hier.",
+    "de": [
+      "entweder"
+    ],
+    "tr": [
+      "Ya bizimle gelirsin ya burada kalırsın."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Zwar ist es teuer, ___ es ist gut.",
+    "de": [
+      "aber",
+      "doch",
+      "jedoch"
+    ],
+    "tr": [
+      "Gerçi pahalı ama iyi."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ ist es teuer, aber es schmeckt gut.",
+    "de": [
+      "zwar"
+    ],
+    "tr": [
+      "Gerçi pahalı ama tadı güzel."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Je mehr ich lerne, ___ besser verstehe ich.",
+    "de": [
+      "desto",
+      "umso"
+    ],
+    "tr": [
+      "Ne kadar çok çalışırsam o kadar iyi anlıyorum."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ mehr du übst, desto besser wirst du.",
+    "de": [
+      "je"
+    ],
+    "tr": [
+      "Ne kadar çok alıştırma yaparsan o kadar iyi olursun."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Einerseits ist es schön, ___ ist es weit weg.",
+    "de": [
+      "andererseits",
+      "andrerseits"
+    ],
+    "tr": [
+      "Bir yandan güzel, öte yandan uzakta."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ich warte, ___ du fertig bist.",
+    "de": [
+      "bis"
+    ],
+    "tr": [
+      "Sen hazır olana kadar bekliyorum."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Wir bleiben hier, ___ der Regen aufhört.",
+    "de": [
+      "bis"
+    ],
+    "tr": [
+      "Yağmur dinene kadar burada kalıyoruz."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ ich esse, wasche ich mir die Hände.",
+    "de": [
+      "bevor",
+      "ehe"
+    ],
+    "tr": [
+      "Yemek yemeden önce ellerimi yıkarım."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ ich gegessen habe, gehe ich spazieren.",
+    "de": [
+      "nachdem",
+      "sobald",
+      "wenn"
+    ],
+    "tr": [
+      "Yemek yedikten sonra yürüyüşe çıkarım."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ ich koche, höre ich Musik.",
+    "de": [
+      "während",
+      "wenn"
+    ],
+    "tr": [
+      "Yemek yaparken müzik dinlerim."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Er verdient viel, ___ ich wenig verdiene.",
+    "de": [
+      "während",
+      "wohingegen"
+    ],
+    "tr": [
+      "O çok kazanıyor, bense az kazanıyorum."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ ich in Berlin wohne, spreche ich mehr Deutsch.",
+    "de": [
+      "seit",
+      "seitdem"
+    ],
+    "tr": [
+      "Berlin'de oturduğumdan beri daha çok Almanca konuşuyorum."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ruf mich an, ___ du zu Hause bist.",
+    "de": [
+      "sobald",
+      "wenn"
+    ],
+    "tr": [
+      "Eve varır varmaz beni ara."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Beeil dich, ___ verpasst du den Zug!",
+    "de": [
+      "sonst",
+      "ansonsten",
+      "andernfalls"
+    ],
+    "tr": [
+      "Acele et, yoksa treni kaçırırsın."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Zuerst esse ich, ___ lerne ich.",
+    "de": [
+      "dann",
+      "danach"
+    ],
+    "tr": [
+      "Önce yemek yerim, sonra ders çalışırım."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Weißt du, ___ er wohnt?",
+    "de": [
+      "wo"
+    ],
+    "tr": [
+      "Nerede oturduğunu biliyor musun?"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Weißt du, ___ der Zug kommt?",
+    "de": [
+      "wann"
+    ],
+    "tr": [
+      "Trenin ne zaman geleceğini biliyor musun?"
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Ich verstehe nicht, ___ er weint.",
+    "de": [
+      "warum",
+      "wieso",
+      "weshalb",
+      "weswegen"
+    ],
+    "tr": [
+      "Neden ağladığını anlamıyorum."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "Man lernt eine Sprache, ___ man viel spricht.",
+    "de": [
+      "indem",
+      "wenn"
+    ],
+    "tr": [
+      "Bir dil, çok konuşarak öğrenilir."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Bağlaçlar",
+    "q": "___ ich weiß, ist er krank.",
+    "de": [
+      "soweit",
+      "soviel"
+    ],
+    "tr": [
+      "Bildiğim kadarıyla hasta."
+    ],
+    "not": ""
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich warte ___ den Bus.",
+    "de": [
+      "auf"
+    ],
+    "tr": [
+      "Otobüsü bekliyorum."
+    ],
+    "not": "warten auf + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich freue mich ___ die Ferien nächste Woche.",
+    "de": [
+      "auf"
+    ],
+    "tr": [
+      "Haftaya başlayacak tatili sabırsızlıkla bekliyorum."
+    ],
+    "not": "sich freuen auf + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Danke! Ich freue mich ___ dein Geschenk.",
+    "de": [
+      "über"
+    ],
+    "tr": [
+      "Teşekkürler! Hediyene sevindim."
+    ],
+    "not": "sich freuen über + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich konzentriere mich ___ die Prüfung.",
+    "de": [
+      "auf"
+    ],
+    "tr": [
+      "Sınava odaklanıyorum."
+    ],
+    "not": "sich konzentrieren auf + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Bitte antworten Sie ___ meine E-Mail.",
+    "de": [
+      "auf"
+    ],
+    "tr": [
+      "Lütfen e-postama cevap verin."
+    ],
+    "not": "antworten auf + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Wir bereiten uns ___ die Prüfung vor.",
+    "de": [
+      "auf"
+    ],
+    "tr": [
+      "Sınava hazırlanıyoruz."
+    ],
+    "not": "sich vorbereiten auf + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich verlasse mich ___ dich.",
+    "de": [
+      "auf"
+    ],
+    "tr": [
+      "Sana güveniyorum."
+    ],
+    "not": "sich verlassen auf + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Es kommt ___ den Preis an.",
+    "de": [
+      "auf"
+    ],
+    "tr": [
+      "Fiyata bağlı."
+    ],
+    "not": "ankommen auf + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich verzichte heute ___ Zucker.",
+    "de": [
+      "auf"
+    ],
+    "tr": [
+      "Bugün şekerden vazgeçiyorum."
+    ],
+    "not": "verzichten auf + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Achte ___ die Zeit!",
+    "de": [
+      "auf"
+    ],
+    "tr": [
+      "Zamana dikkat et!"
+    ],
+    "not": "achten auf + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Kannst du bitte ___ meine Tasche aufpassen?",
+    "de": [
+      "auf"
+    ],
+    "tr": [
+      "Çantama göz kulak olur musun?"
+    ],
+    "not": "aufpassen auf + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Er reagiert nicht ___ meine Nachricht.",
+    "de": [
+      "auf"
+    ],
+    "tr": [
+      "Mesajıma tepki vermiyor."
+    ],
+    "not": "reagieren auf + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Sie ist stolz ___ ihre Tochter.",
+    "de": [
+      "auf"
+    ],
+    "tr": [
+      "Kızıyla gurur duyuyor."
+    ],
+    "not": "stolz sein auf + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Sie denkt oft ___ ihre Familie.",
+    "de": [
+      "an"
+    ],
+    "tr": [
+      "Sık sık ailesini düşünüyor."
+    ],
+    "not": "denken an + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich erinnere mich ___ meine Kindheit.",
+    "de": [
+      "an"
+    ],
+    "tr": [
+      "Çocukluğumu hatırlıyorum."
+    ],
+    "not": "sich erinnern an + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich habe mich ___ das Wetter gewöhnt.",
+    "de": [
+      "an"
+    ],
+    "tr": [
+      "Havaya alıştım."
+    ],
+    "not": "sich gewöhnen an + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Glaubst du ___ Geister?",
+    "de": [
+      "an"
+    ],
+    "tr": [
+      "Hayaletlere inanır mısın?"
+    ],
+    "not": "glauben an + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich schreibe eine E-Mail ___ meinen Professor.",
+    "de": [
+      "an"
+    ],
+    "tr": [
+      "Profesörüme bir e-posta yazıyorum."
+    ],
+    "not": "schreiben an + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Wir nehmen ___ einem Deutschkurs teil.",
+    "de": [
+      "an"
+    ],
+    "tr": [
+      "Bir Almanca kursuna katılıyoruz."
+    ],
+    "not": "teilnehmen an + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Er arbeitet ___ einem neuen Projekt.",
+    "de": [
+      "an"
+    ],
+    "tr": [
+      "Yeni bir proje üzerinde çalışıyor."
+    ],
+    "not": "arbeiten an + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich zweifle ___ seiner Geschichte.",
+    "de": [
+      "an"
+    ],
+    "tr": [
+      "Anlattığından şüphe ediyorum."
+    ],
+    "not": "zweifeln an + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Er leidet ___ einer seltenen Krankheit.",
+    "de": [
+      "an",
+      "unter"
+    ],
+    "tr": [
+      "Nadir bir hastalığı var."
+    ],
+    "not": "leiden an + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Er interessiert sich ___ Musik.",
+    "de": [
+      "für"
+    ],
+    "tr": [
+      "Müzikle ilgileniyor."
+    ],
+    "not": "sich interessieren für + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich entschuldige mich ___ die Verspätung.",
+    "de": [
+      "für"
+    ],
+    "tr": [
+      "Geciktiğim için özür dilerim."
+    ],
+    "not": "sich entschuldigen für + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich bedanke mich ___ Ihre Hilfe.",
+    "de": [
+      "für"
+    ],
+    "tr": [
+      "Yardımınız için teşekkür ederim."
+    ],
+    "not": "sich bedanken für + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich habe mich ___ das rote Auto entschieden.",
+    "de": [
+      "für"
+    ],
+    "tr": [
+      "Kırmızı arabada karar kıldım."
+    ],
+    "not": "sich entscheiden für + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich halte ihn ___ einen guten Lehrer.",
+    "de": [
+      "für"
+    ],
+    "tr": [
+      "Onun iyi bir öğretmen olduğunu düşünüyorum."
+    ],
+    "not": "halten für + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Deutschland ist ___ sein Brot bekannt.",
+    "de": [
+      "für"
+    ],
+    "tr": [
+      "Almanya ekmeğiyle ünlüdür."
+    ],
+    "not": "bekannt sein für + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Wir sprechen ___ das Wetter.",
+    "de": [
+      "über"
+    ],
+    "tr": [
+      "Hava hakkında konuşuyoruz."
+    ],
+    "not": "sprechen über + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Er ärgert sich ___ den Lärm.",
+    "de": [
+      "über"
+    ],
+    "tr": [
+      "Gürültüye sinirleniyor."
+    ],
+    "not": "sich ärgern über + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Wir diskutieren ___ Politik.",
+    "de": [
+      "über"
+    ],
+    "tr": [
+      "Siyaset tartışıyoruz."
+    ],
+    "not": "diskutieren über + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Alle lachen ___ den Witz.",
+    "de": [
+      "über"
+    ],
+    "tr": [
+      "Herkes şakaya gülüyor."
+    ],
+    "not": "lachen über + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich beschwere mich ___ das Essen.",
+    "de": [
+      "über"
+    ],
+    "tr": [
+      "Yemekten şikâyet ediyorum."
+    ],
+    "not": "sich beschweren über + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich informiere mich ___ das Studium.",
+    "de": [
+      "über"
+    ],
+    "tr": [
+      "Üniversite eğitimi hakkında bilgi alıyorum."
+    ],
+    "not": "sich informieren über + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich bitte dich ___ Hilfe.",
+    "de": [
+      "um"
+    ],
+    "tr": [
+      "Senden yardım istiyorum."
+    ],
+    "not": "bitten um + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Er bewirbt sich ___ ein Stipendium.",
+    "de": [
+      "um",
+      "für"
+    ],
+    "tr": [
+      "Bir bursa başvuruyor."
+    ],
+    "not": "sich bewerben um + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Sie kümmert sich ___ ihre kleine Schwester.",
+    "de": [
+      "um"
+    ],
+    "tr": [
+      "Küçük kız kardeşiyle ilgileniyor."
+    ],
+    "not": "sich kümmern um + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Es handelt sich ___ einen Fehler.",
+    "de": [
+      "um"
+    ],
+    "tr": [
+      "Söz konusu olan bir hata."
+    ],
+    "not": "sich handeln um + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "In dem Film geht es ___ eine Familie.",
+    "de": [
+      "um"
+    ],
+    "tr": [
+      "Film bir aileyi anlatıyor."
+    ],
+    "not": "es geht um + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich mache mir Sorgen ___ dich.",
+    "de": [
+      "um"
+    ],
+    "tr": [
+      "Senin için endişeleniyorum."
+    ],
+    "not": "sich Sorgen machen um + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Er hat sich ___ sie verliebt.",
+    "de": [
+      "in"
+    ],
+    "tr": [
+      "Ona âşık oldu."
+    ],
+    "not": "sich verlieben in + Akk."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich träume ___ einer Reise nach Japan.",
+    "de": [
+      "von"
+    ],
+    "tr": [
+      "Japonya'ya bir gezi hayal ediyorum."
+    ],
+    "not": "träumen von + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Das hängt ___ dem Wetter ab.",
+    "de": [
+      "von"
+    ],
+    "tr": [
+      "Bu havaya bağlı."
+    ],
+    "not": "abhängen von + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Was hältst du ___ meiner Idee?",
+    "de": [
+      "von"
+    ],
+    "tr": [
+      "Fikrim hakkında ne düşünüyorsun?"
+    ],
+    "not": "halten von + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Sie erzählt ___ ihrem Urlaub.",
+    "de": [
+      "von"
+    ],
+    "tr": [
+      "Tatilini anlatıyor."
+    ],
+    "not": "erzählen von + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Er verabschiedet sich ___ seinen Freunden.",
+    "de": [
+      "von"
+    ],
+    "tr": [
+      "Arkadaşlarıyla vedalaşıyor."
+    ],
+    "not": "sich verabschieden von + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich bin ___ deiner Arbeit begeistert.",
+    "de": [
+      "von"
+    ],
+    "tr": [
+      "Çalışmana bayıldım."
+    ],
+    "not": "begeistert sein von + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich bin ___ dem Plan einverstanden.",
+    "de": [
+      "mit"
+    ],
+    "tr": [
+      "Planı kabul ediyorum."
+    ],
+    "not": "einverstanden sein mit + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Sie beschäftigt sich ___ Robotik.",
+    "de": [
+      "mit"
+    ],
+    "tr": [
+      "Robotikle uğraşıyor."
+    ],
+    "not": "sich beschäftigen mit + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Der Kurs beginnt ___ einem Test.",
+    "de": [
+      "mit"
+    ],
+    "tr": [
+      "Kurs bir testle başlıyor."
+    ],
+    "not": "beginnen mit + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Er hört ___ dem Rauchen auf.",
+    "de": [
+      "mit"
+    ],
+    "tr": [
+      "Sigarayı bırakıyor."
+    ],
+    "not": "aufhören mit + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Vergleich dich nicht ___ anderen.",
+    "de": [
+      "mit"
+    ],
+    "tr": [
+      "Kendini başkalarıyla kıyaslama."
+    ],
+    "not": "vergleichen mit + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Sie telefoniert gerade ___ ihrer Mutter.",
+    "de": [
+      "mit"
+    ],
+    "tr": [
+      "Şu an annesiyle telefonda konuşuyor."
+    ],
+    "not": "telefonieren mit + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich treffe mich morgen ___ Ali.",
+    "de": [
+      "mit"
+    ],
+    "tr": [
+      "Yarın Ali'yle buluşuyorum."
+    ],
+    "not": "sich treffen mit + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Er streitet ___ seinem Bruder.",
+    "de": [
+      "mit"
+    ],
+    "tr": [
+      "Erkek kardeşiyle kavga ediyor."
+    ],
+    "not": "streiten mit + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Sie ist ___ ihrer Note zufrieden.",
+    "de": [
+      "mit"
+    ],
+    "tr": [
+      "Notundan memnun."
+    ],
+    "not": "zufrieden sein mit + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Sie hat Angst ___ Hunden.",
+    "de": [
+      "vor"
+    ],
+    "tr": [
+      "Köpeklerden korkuyor."
+    ],
+    "not": "Angst haben vor + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Die Polizei warnt ___ Taschendieben.",
+    "de": [
+      "vor"
+    ],
+    "tr": [
+      "Polis yankesicilere karşı uyarıyor."
+    ],
+    "not": "warnen vor + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Der Hut schützt ___ der Sonne.",
+    "de": [
+      "vor"
+    ],
+    "tr": [
+      "Şapka güneşten korur."
+    ],
+    "not": "schützen vor + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich suche ___ meinem Schlüssel.",
+    "de": [
+      "nach"
+    ],
+    "tr": [
+      "Anahtarımı arıyorum."
+    ],
+    "not": "suchen nach + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Er fragt ___ dem Weg.",
+    "de": [
+      "nach"
+    ],
+    "tr": [
+      "Yolu soruyor."
+    ],
+    "not": "fragen nach + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Hier riecht es ___ Kaffee.",
+    "de": [
+      "nach"
+    ],
+    "tr": [
+      "Burası kahve kokuyor."
+    ],
+    "not": "riechen nach + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Das schmeckt ___ Zitrone.",
+    "de": [
+      "nach"
+    ],
+    "tr": [
+      "Bunun limon tadı var."
+    ],
+    "not": "schmecken nach + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Sie sehnt sich ___ ihrer Heimat.",
+    "de": [
+      "nach"
+    ],
+    "tr": [
+      "Memleketini özlüyor."
+    ],
+    "not": "sich sehnen nach + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich gratuliere dir ___ deinem Erfolg.",
+    "de": [
+      "zu"
+    ],
+    "tr": [
+      "Başarını kutlarım."
+    ],
+    "not": "gratulieren zu + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich lade dich ___ meiner Party ein.",
+    "de": [
+      "zu"
+    ],
+    "tr": [
+      "Seni partime davet ediyorum."
+    ],
+    "not": "einladen zu + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Das gehört ___ meinen Aufgaben.",
+    "de": [
+      "zu"
+    ],
+    "tr": [
+      "Bu benim görevlerimden biri."
+    ],
+    "not": "gehören zu + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Das führt ___ großen Problemen.",
+    "de": [
+      "zu"
+    ],
+    "tr": [
+      "Bu büyük sorunlara yol açar."
+    ],
+    "not": "führen zu + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Das Team besteht ___ fünf Personen.",
+    "de": [
+      "aus"
+    ],
+    "tr": [
+      "Ekip beş kişiden oluşuyor."
+    ],
+    "not": "bestehen aus + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Er entschuldigt sich ___ seinem Lehrer.",
+    "de": [
+      "bei"
+    ],
+    "tr": [
+      "Öğretmeninden özür diliyor."
+    ],
+    "not": "sich entschuldigen bei + Dat."
+  },
+  {
+    "lv": "Verben mit Präposition",
+    "q": "Ich bin ___ Nüsse allergisch.",
+    "de": [
+      "gegen",
+      "auf"
+    ],
+    "tr": [
+      "Kuruyemişe alerjim var."
+    ],
+    "not": "allergisch sein gegen + Akk."
+  }
+]

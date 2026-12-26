@@ -1,0 +1,66 @@
+/* Ana sayfa */
+body[data-s=home]::before{content:"";position:absolute;inset:0 0 auto;height:100%;max-height:var(--hero,100dvh);background:var(--ink);clip-path:polygon(50% 0,100% 0,100% 100%,40% 100%)}
+.hero{position:relative;display:grid;grid-template-columns:minmax(360px,5fr) 7fr;gap:6vw;align-items:center;padding:6px 4vw 44px;min-height:calc(100dvh - 64px)}
+.pitch{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.pitch h1{font-size:clamp(2.2rem,4.7vw,4.4rem);line-height:1.02;font-weight:850}
+.pitch>p{font-size:1.12rem;max-width:36ch}
+.gate{background:#fff;border-radius:22px;box-shadow:0 8px #0003;padding:20px;display:grid;gap:14px;max-width:440px}
+.three{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:8px}
+.three select{padding:12px 8px}
+.join{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.join input{text-transform:uppercase}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .btn{padding:14px 8px;font-size:.88rem}
+.check{display:flex;gap:9px;align-items:center;font-size:.92rem;font-weight:650;cursor:pointer;min-height:32px}
+.check input{width:20px;height:20px;min-height:0;accent-color:var(--ink);flex:none}
+.msg{color:#b32a0f;font-weight:650}.msg:empty{display:none}
+
+/* 3B tahta */
+.boardbox{perspective:1300px;padding:20px 0}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;background:#fff;padding:13px;border-radius:14px;transform:rotateX(34deg) rotateY(-7deg) rotateZ(4deg);transform-style:preserve-3d;box-shadow:0 14px 0 #cfc6d6,0 40px 50px #0008;max-width:660px;margin:auto}
+.tile{border-radius:12px;color:#fff;aspect-ratio:1.18;padding:6px 4px;display:grid;place-content:center;gap:5px;text-align:center;color:var(--t,#fff);background:var(--bg,var(--c));box-shadow:0 13px 0 var(--d);transform:translateY(-9px);transition:transform .18s,box-shadow .18s;animation:drop .5s backwards;animation-delay:calc(var(--i)*45ms)}
+.tile b{font:850 clamp(1.2rem,2.5vw,2.1rem)/1 var(--disp);letter-spacing:-.04em}
+.tile small{font-size:clamp(.66rem,.95vw,.84rem);font-weight:650;line-height:1.15}
+.w{--c:#ece4f1;--d:#bfb1c9;--t:var(--ink)}
+.tile:hover{transform:translateY(-15px);box-shadow:0 19px 0 var(--d)}
+.tile[aria-pressed=true]{--c:var(--gelb);--d:#c98a00;color:var(--ink);transform:translateY(-26px);box-shadow:0 30px 0 var(--d)}
+@keyframes drop{from{transform:translateY(-160px);opacity:0}}
+.hint{color:#fff;text-align:center;margin-top:34px;font-weight:650}
+
+/* Bantlar */
+.band{position:relative;background:var(--ink);color:#fff;padding:clamp(40px,6vw,80px) 4vw}
+.band h2{font-size:clamp(1.6rem,3.6vw,3rem);line-height:1.1}
+.band>p{margin-top:8px;font-size:1.08rem}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 12px;margin-top:24px}
+.card{position:relative;background:var(--bg,var(--c));color:var(--t,#fff);text-align:left;border-radius:15px;box-shadow:0 6px 0 var(--d);padding:14px;min-height:124px;display:grid;gap:4px;align-content:space-between;transition:transform .1s,box-shadow .1s}
+/* Köşedeki işaret: seviyede zorluk çubukları, konuda simge */
+.sign{position:absolute;top:13px;right:13px;display:flex;align-items:flex-end;gap:3px;height:24px}
+.sign svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sign i{width:5px;border-radius:2px;background:currentColor;opacity:.32}.sign i.f{opacity:1}
+.card.t .sign{top:auto;bottom:12px}
+/* Çeviri yönü: iki bayrak ve ok. Cevabın söyleneceği dilin bayrağı büyüktür. */
+.yon{display:inline-flex;align-items:center;gap:6px;font-style:normal;justify-self:start}
+.yon i{width:21px;height:14px;border-radius:3px;flex:none;box-shadow:0 0 0 1.5px #fff}
+.yon .fde{background:linear-gradient(#111 33.3%,#d00 0 66.6%,#ffce00 0)}
+.yon .ftr{background:#e30a17 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Ccircle cx='11' cy='10' r='5' fill='%23fff'/%3E%3Ccircle cx='12.250' cy='10' r='4' fill='%23e30a17'/%3E%3Cpath fill='%23fff' d='M15 10l4.520-1.470-2.790 3.850V7.620l2.790 3.850z'/%3E%3C/svg%3E") center/cover}
+.yon u{text-decoration:none;font:800 1rem/1 var(--disp)}.yon u::before{content:"→"}
+[data-d=tr] .yon{flex-direction:row-reverse}[data-d=mix] .yon u::before{content:"⇄"}
+[data-d=de] .yon .ftr,[data-d=tr] .yon .fde{width:30px;height:20px}
+.tile .yon{justify-self:center;gap:4px}.tile .yon i{width:18px;height:12px}
+.tile[data-d=de] .yon .ftr,.tile[data-d=tr] .yon .fde{width:24px;height:16px}
+.block{position:relative}
+.block .yon{position:absolute;left:0;right:0;bottom:0;margin:auto;width:fit-content;background:var(--ink);color:#fff;border-radius:11px;padding:7px 11px}
+/* Seçili kart kendi renginde kalır, çerçeve ve yükseklikle ayrılır */
+.cards .card[aria-pressed=true],.lvs .card[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:3px;transform:translateY(-4px);box-shadow:0 10px 0 var(--d)}
+#pLvs .card[aria-pressed=true]::after,.lvs .card[aria-pressed=true]::after{content:"✓";position:absolute;top:-12px;right:-8px;width:28px;height:28px;border-radius:50%;display:grid;place-content:center;background:var(--ink);color:#fff;font:800 .95rem/1 var(--disp);box-shadow:0 0 0 3px #fff}
+.cok{font-weight:650;font-size:.95rem;text-align:center;margin:-6px 0 -4px}
+.cokr{display:flex;align-items:center;justify-content:center;gap:6px 12px;min-height:44px;margin-bottom:8px}.cokr .cok{margin:0}.cokr .mini{flex:none}
+.ara{position:sticky;bottom:12px;z-index:3;margin-top:6px}.ara .btn{box-shadow:0 5px 0 #0006,0 0 0 4px #fff}.ara .btn:disabled{opacity:1;background:#5b5163;color:#fff}
+.card:hover{transform:translateY(-3px);box-shadow:0 9px 0 var(--d)}
+.card b{font:850 1.7rem/1 var(--disp);letter-spacing:-.03em}
+.how{position:relative;display:grid;grid-template-columns:repeat(3,1fr)}
+.how>div{padding:clamp(28px,4vw,56px) 4vw;color:#fff;background:#b32a0f;display:grid;gap:10px;align-content:start}
+.how>div:nth-child(2){background:var(--blau-d)}
+.how>div:nth-child(3){background:#fff;color:var(--ink)}
+.how h2{font-size:clamp(1.5rem,3vw,2.6rem)}
+.how p{max-width:34ch;font-size:1.06rem}

@@ -1,0 +1,25 @@
+✔ DOM simülasyonu • kartlar, solo, pas, süre sonu ve rövanş (6.544267ms)
+✔ DOM simülasyonu • iki oyuncu, doğru yazılı cevap ve zaman dağılımı (2.869373ms)
+✔ Misafir ayar mesajı • geçersiz süre reddedilir (0.766153ms)
+✔ Son anda gelen cevap süresi dolan oyuncuyu kurtarmaz (1.47435ms)
+✔ Simüle edilen host, misafir ve sohbet mesajları (1.620879ms)
+✔ HTTP sunucusu HTML, modül, CSS ve JSON dosyalarını sunar (126.729737ms)
+✔ Kayıtlar ve kategoriler eksiksiz (3.994872ms)
+✔ Karma havuz Almanca başlıkları tekilleştirir (1.347521ms)
+✔ Artikel, yazılı cevap ve çeviri yönü (3.200937ms)
+✔ Pas komutu ve tekrarlı sesli pas (0.559154ms)
+✔ Dört soru kategorisinin cevapları işlenir (0.705733ms)
+✔ 3 saniyelik geri sayım oyuncunun saatini tüketmez (1.892514ms)
+✔ Doğru cevap sırayı değiştirir, saatler ayrı kalır (1.407681ms)
+✔ Eski veya yanlış oyuncuya ait mesaj puan kazandırmaz (0.456151ms)
+✔ Pas üç saniye sürer ve sıra aynı oyuncuda kalır (1.267441ms)
+✔ Süre bitince cevap kabul edilmez (0.64331ms)
+✔ Solo modunda puan artar ve sıra oyuncuda kalır (1.441151ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 280.675829
