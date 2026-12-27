@@ -1,4 +1,4 @@
-import { getElement, screenState, showScreen, getPlayerSeats, createElement } from "../renderer.js";
+import { getElement, screenState, showScreen, getPlayerSeats, createElement, renderMatchScoreboard } from "../renderer.js";
 import { renderResultsScreen } from "./results.js";
 import { splitCategories, getCategoryLabel } from "../../../model/vocab/categories.js";
 import { applyCategoryColors } from "../components/cards.js";
@@ -14,6 +14,7 @@ function showRecognitionFeedback(remainingTimeMs, isLive) {
 function renderGameScreen() {
     if (!session.gameState)
         return;
+    renderMatchScoreboard(session.gameState.wins, session.gameState.winningPlayerIndex, session.gameState.playerNames.length);
     if (session.gameState.phase === "ended") {
         if (screenState.renderedPhase !== "ended") {
             screenState.renderedPhase = "ended";

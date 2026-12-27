@@ -3,6 +3,9 @@ body[data-screen=gameScreen]{background:var(--ink)}
 body[data-active-player-index="0"]{background:#b32a0f}
 body[data-active-player-index="1"]{background:var(--blue-dark)}
 .game-layout{flex:1;display:grid;grid-template-columns:240px minmax(0,1fr) 240px;gap:0 32px;padding:0 28px;min-height:0;color:#fff}
+.match-scoreboard{align-self:center;margin:0 auto 12px;display:flex;align-items:center;gap:9px;padding:5px 13px;border:1px solid #ffffff80;border-radius:10px;background:#ffffff20;color:#fff;font-size:1.05rem;font-weight:750;font-variant-numeric:tabular-nums}
+.match-scoreboard[hidden]{display:none}
+.match-scoreboard .winner-score{color:var(--yellow)}
 .seat{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
 .seat:first-child{order:0}.game-play{order:1}.seat.two-columns{order:2;display:flex;gap:0}
 .avatar{aspect-ratio:4/3;border:5px solid #fff;border-radius:16px;background:var(--ink);overflow:hidden;display:grid;place-items:center;font:850 4rem var(--display-font)}

@@ -93,7 +93,6 @@ function bindInputEvents() {
         event.preventDefault();
         chatController.sendMessage();
     };
-    getElement("inviteButton").onclick = copyInvite;
     voiceChat.updateControls();
     setInterval(() => {
         if (matchmaking.isSearching) {

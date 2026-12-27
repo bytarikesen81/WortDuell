@@ -15,6 +15,8 @@ let engine;
 function beginGame(playerNames, mode, gameConfig) {
     engine = createEngine(playerNames, mode, gameConfig);
     session.gameState = engine.state;
+    session.gameState.wins = [...(session.roomState?.wins || playerNames.map(() => 0))];
+    session.gameState.winningPlayerIndex = null;
     startClock(tickGame);
     publishGameState();
 }
@@ -26,6 +28,7 @@ function updateTime() {
         if (session.roomState && index !== null) {
             session.roomState.wins[index]++;
             session.gameState.wins = [...session.roomState.wins];
+            session.gameState.winningPlayerIndex = index;
         }
     }
 }

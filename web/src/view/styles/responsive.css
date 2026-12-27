@@ -26,6 +26,7 @@
   .chat,.chat-preview{top:66px}.chat{width:min(340px,calc(100vw - 24px))}.chat-preview{max-width:min(340px,calc(100vw - 24px))}.chat-messages{height:min(170px,28dvh)}
   header{padding:8px 12px;gap:6px}.logo{font-size:1.1rem}.compact-button{padding:9px 11px;font-size:.9rem}
   .game-layout,.game-layout.solo{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:8px 12px;padding:0 14px}
+  .match-scoreboard{font-size:.9rem}
   .game-layout.solo .seat{grid-column:1/-1}
   .game-play{grid-column:1/-1;order:-1;padding-bottom:4px;gap:8px}
   .avatar{display:none}

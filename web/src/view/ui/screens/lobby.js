@@ -2,8 +2,8 @@ import { splitCategories, getPoolDescription, isQuestionSelection, isLevelSelect
 import { screenState, showScreen, getElement, getPlayerSeats, createElement } from "../renderer.js";
 import { setCategoryGroup } from "./home.js";
 import { animateDirectionChange, applyCategoryColors, CATEGORY_DESCRIPTIONS } from "../components/cards.js";
-let session, copyInvite;
-function bindRoomScreen(actions) { ({ session, copyInvite } = actions); }
+let session;
+function bindRoomScreen(actions) { ({ session } = actions); }
 const getSelectionHint = selection => splitCategories(selection).length > 1 ? splitCategories(selection).length + " kategori karışık, " + getPoolDescription(selection) + ". Çıkarmak için tekrar bas." : "Birden fazla seçebilirsin, sorular karışık gelir.";
 function renderRoomScreen() {
     const gameConfig = session.roomState.gameConfig, isOwner = session.localPlayerIndex !== 1, isFull = session.roomState.playerNames.every(Boolean), isSolo = session.roomState.playerNames.length < 2, isQuestionMode = !!gameConfig.category && isQuestionSelection(gameConfig.category);
@@ -15,8 +15,6 @@ function renderRoomScreen() {
     }
     showScreen("gameScreen", "room");
     getElement("gameScreen").className = "game-layout room-setup" + (isSolo ? " solo" : "");
-    getElement("inviteButton").textContent = innerWidth < 861 ? session.roomState.code : session.roomState.code + " Daveti kopyala";
-    getElement("inviteButton").setAttribute("aria-label", session.roomState.code + " daveti kopyala");
     getPlayerSeats().forEach((seat, playerIndex) => {
         seat.hidden = playerIndex >= session.roomState.playerNames.length;
         if (seat.hidden)

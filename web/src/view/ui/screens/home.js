@@ -40,10 +40,6 @@ function renderHomeScreen() {
         button.dataset.direction = direction;
         button.setAttribute("aria-label", category + ", " + DIRECTION_LABELS[direction]);
         button.append(createElement("b", category), createDirectionIndicator());
-        button.onclick = () => {
-            session.requestedConfig = { category: category, direction: direction };
-            hostRoom();
-        };
         getElement("categoryBoard").append(button);
     });
     [...TOPIC_CATEGORIES, null].forEach((category, index) => {
@@ -51,10 +47,6 @@ function renderHomeScreen() {
         button.type = "button";
         button.style.setProperty("--animation-index", index);
         button.append(createElement("b", category || "Rastgele"), createElement("small", category ? getPoolDescription(category) : "Bana sen seç"));
-        button.onclick = () => {
-            session.requestedConfig = { category: category || TOPIC_CATEGORIES[Math.random() * TOPIC_CATEGORIES.length | 0], direction: "de" };
-            hostRoom();
-        };
         getElement("categoryBoard").append(button);
     });
 }

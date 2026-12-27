@@ -116,12 +116,14 @@ test("Simulated DOM: cards, solo game, pass, expiration, and rematch", async () 
     await flushAsyncWork();
     advanceTestClock(3000);
     assert.equal(session.gameState.phase, "playing");
+    assert.equal(get("matchScoreboard").hidden, true);
     get("passButton").onclick();
     assert.ok(session.gameState.answerReveal);
     advanceTestClock(3000);
     assert.equal(session.gameState.questionId, 2);
     advanceTestClock(42000);
     assert.equal(document.body.dataset.screen, "resultsScreen");
+    assert.equal(get("matchScoreboard").hidden, true);
     get("rematchButton").onclick();
     await flushAsyncWork();
     advanceTestClock(3000);
@@ -132,11 +134,13 @@ test("Simulated DOM: cards, solo game, pass, expiration, and rematch", async () 
 test("Simulated DOM: two players, typed answer, and time allocation", async () => {
     get("localGameButton").onclick();
     get("localPlayersForm").onsubmit(event);
+    assert.equal(get("matchScoreboard").hidden, true);
     selectBeginnerCategory();
     get("startButton").onclick();
     await flushAsyncWork();
     advanceTestClock(3000);
     const value = session.gameState, index = value.activePlayerIndex;
+    assert.equal(get("matchScoreboard").hidden, false);
     get("answerInput").value = VOCABULARY_RECORDS.find(record => record.germanAnswers[0] === value.question.text).turkishAnswers[0];
     time += 90;
     get("answerForm").onsubmit(event);
@@ -146,6 +150,24 @@ test("Simulated DOM: two players, typed answer, and time allocation", async () =
     assert.equal(value.remainingTimeMs[1 - index], 44990);
     advanceTestClock(45000);
     assert.equal(value.wins[index], 1);
+    assert.equal(document.body.dataset.screen, "resultsScreen");
+    assert.equal(get("matchScoreboard").hidden, false);
+    get("rematchButton").onclick();
+    await flushAsyncWork();
+    assert.equal(get("matchScoreboard").hidden, false);
+    advanceTestClock(3000);
+    advanceTestClock(45000);
+    get("categorySelectionButton").onclick();
+    assert.equal(document.body.dataset.screen, "room");
+    assert.equal(get("matchScoreboard").hidden, true);
+    get("startButton").onclick();
+    await flushAsyncWork();
+    assert.equal(get("matchScoreboard").hidden, false);
+    get("quitButton").onclick();
+    assert.equal(document.body.dataset.screen, "homeScreen");
+    assert.equal(get("matchScoreboard").hidden, true);
+    get("findOpponentButton").onclick();
+    assert.equal(get("matchScoreboard").hidden, true);
     get("quitButton").onclick();
 });
 test("Guest configuration rejects an invalid duration", () => {

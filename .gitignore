@@ -33,3 +33,6 @@ dist/
 build/
 coverage/
 '@ | Add-Content -Path .gitignore -Encoding UTF
+
+#Templates
+templates/

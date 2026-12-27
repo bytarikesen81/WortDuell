@@ -1,10 +1,11 @@
-import { showScreen, getElement, createElement } from "../renderer.js";
+import { showScreen, getElement, createElement, renderMatchScoreboard } from "../renderer.js";
 import { getWinnerIndex } from "../../../model/game/scoring.js";
 import { isQuestionSelection, splitCategories } from "../../../model/vocab/categories.js";
 let session;
 function bindResultsScreen(actions) { ({ session } = actions); }
 function renderResultsScreen() {
     showScreen("resultsScreen");
+    renderMatchScoreboard(session.gameState.wins, session.gameState.winningPlayerIndex, session.gameState.playerNames.length);
     if (session.gameState.playerNames.length > 1) {
         const winnerIndex = getWinnerIndex(session.gameState);
         document.body.dataset.winningPlayerIndex = winnerIndex;
@@ -24,7 +25,7 @@ function renderResultsScreen() {
             return;
         seat.querySelector(".avatar span").textContent = session.gameState.playerNames[playerIndex][0].toLocaleUpperCase("tr");
         seat.querySelector(".player-details b").textContent = session.gameState.playerNames[playerIndex];
-        seat.querySelector(".player-details small").textContent = session.gameState.wins ? session.gameState.wins[playerIndex] + " galibiyet" : "";
+        seat.querySelector(".player-details small").textContent = "";
         seat.classList.toggle("active", session.gameState.playerNames.length > 1 && playerIndex !== session.gameState.activePlayerIndex);
     });
     const isRandomMatch = !!session.roomState && session.roomState.mode === "random";
