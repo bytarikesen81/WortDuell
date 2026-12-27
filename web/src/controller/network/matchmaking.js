@@ -24,13 +24,6 @@ const matchmaking = {
     skippedResults: new Map(),
     // If presence is not ready, defer the callback until a broker connection is available.
     ensureReady(onReady) {
-        if (voiceChat.preferences.canHearOpponent === null || voiceChat.preferences.shouldTransmitAudio === null) {
-            getElement("hearPreference").classList.toggle("warn", voiceChat.preferences.canHearOpponent === null);
-            getElement("talkPreference").classList.toggle("warn", voiceChat.preferences.shouldTransmitAudio === null);
-            showNotification("Önce yukarıdan ses seçimlerini yap.");
-            getElement("voicePreferences").scrollIntoView({ block: "center" });
-            return false;
-        }
         if (presence.isConnected)
             return true;
         const pending = this.pendingReadiness = {}, startedAt = Date.now();

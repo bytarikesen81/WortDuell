@@ -4,7 +4,7 @@ import { applyCategoryColors, CATEGORY_DESCRIPTIONS, animateDirectionChange } fr
 import { getSelectionHint } from "./lobby.js";
 let matchmaking, presence;
 function bindMatchmakingScreen(actions) { ({ matchmaking, presence } = actions); }
-const DIRECTION_LABELS = { germanAnswers: "DE → TR", turkishAnswers: "TR → DE", mix: "Karışık" };
+const DIRECTION_LABELS = { de: "DE → TR", tr: "TR → DE", mix: "Karışık" };
 const getSelectionDescription = (category, direction) => category === "*" ? "Fark etmez" : isQuestionSelection(category) ? getCategoryLabel(category) : getCategoryLabel(category) + ", " + DIRECTION_LABELS[direction];
 function openMatchmakingScreen() {
     showScreen("matchmakingScreen");
@@ -40,12 +40,19 @@ function renderMatchmakingScreen() {
             getElement("waitingPlayers").append(createElement("p", "Şu an bekleyen yok. Bir kategori seç, ilk sen bekle; açtığın herkese burada görünür."));
     }
     animateDirectionChange(getElement("matchmakingCategories"), screenState.selectedDirection);
-    document.querySelectorAll("#matchmakingDirections button").forEach(button => button.setAttribute("aria-pressed", button.dataset.direction === screenState.selectedDirection));
-    document.querySelectorAll("#matchmakingCategories button").forEach(button => button.setAttribute("aria-pressed", splitCategories(screenState.selectedCategories).includes(button.dataset.category)));
-    const isCurrentSearch = matchmaking.isSearching && matchmaking.category === screenState.selectedCategories && (isQuestionSelection(matchmaking.category) || matchmaking.direction === screenState.selectedDirection);
-    getElement("clearMatchmakingCategoriesButton").hidden = !screenState.selectedCategories;
+    document.querySelectorAll("#matchmakingDirections button").forEach(button => {
+        button.setAttribute("aria-pressed", button.dataset.direction === screenState.selectedDirection);
+        button.disabled = matchmaking.isSearching;
+    });
+    document.querySelectorAll("#matchmakingCategories button").forEach(button => {
+        button.setAttribute("aria-pressed", splitCategories(screenState.selectedCategories).includes(button.dataset.category));
+        button.disabled = matchmaking.isSearching;
+    });
+    getElement("clearMatchmakingCategoriesButton").hidden = !screenState.selectedCategories || matchmaking.isSearching;
+    getElement("anyOpponentButton").disabled = matchmaking.isSearching;
+    document.querySelectorAll("#matchmakingScreen .category-tabs button").forEach(button => button.disabled = matchmaking.isSearching);
     getElement("matchmakingSelectionHint").textContent = getSelectionHint(screenState.selectedCategories);
-    getElement("searchButton").disabled = !screenState.selectedCategories || isCurrentSearch;
-    getElement("searchButton").textContent = isCurrentSearch ? "Aranıyor" : screenState.selectedCategories ? getCategoryLabel(screenState.selectedCategories) + " ile rakip ara" : "Kategori seç, sonra ara";
+    getElement("searchButton").disabled = !matchmaking.isSearching && !screenState.selectedCategories;
+    getElement("searchButton").textContent = matchmaking.isSearching ? "Vazgeç" : screenState.selectedCategories ? getCategoryLabel(screenState.selectedCategories) + " ile rakip ara" : "Kategori seç, sonra ara";
 }
 export { DIRECTION_LABELS, getSelectionDescription, openMatchmakingScreen, renderMatchmakingHeading, renderMatchmakingScreen, bindMatchmakingScreen };

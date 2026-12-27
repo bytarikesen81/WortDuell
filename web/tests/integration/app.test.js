@@ -64,6 +64,49 @@ const { session } = await import('../../src/controller/session/runtime.js');
 const { handleGuestMessage } = await import('../../src/controller/session/match-controller.js');
 const event = { preventDefault: doNothing };
 const flushAsyncWork = () => new Promise(resolve => setImmediate(resolve));
+test("Search button cancels category and wildcard searches without leaving the screen", async context => {
+    const { matchmaking } = await import('../../src/controller/network/matchmaking.js');
+    const { connection } = await import('../../src/controller/network/peer.js');
+    const { presence } = await import('../../src/controller/network/presence.js');
+    const { speechRecognition } = await import('../../src/controller/audio/recognition.js');
+    const { screenState } = await import('../../src/view/ui/renderer.js');
+    const { renderMatchmakingScreen } = await import('../../src/view/ui/screens/selection.js');
+    context.mock.method(matchmaking, 'ensureReady', () => true);
+    context.mock.method(speechRecognition, 'prepareRecognition', async () => {});
+    let finishLoading;
+    context.mock.method(connection, 'load', () => new Promise(resolve => { finishLoading = resolve; }));
+    for (const isWildcard of [false, true]) {
+        get('findOpponentButton').onclick();
+        screenState.selectedCategories = 'A1';
+        renderMatchmakingScreen();
+        get(isWildcard ? 'anyOpponentButton' : 'searchButton').onclick();
+        assert.equal(matchmaking.isSearching, true);
+        assert.equal(get('searchButton').textContent, 'Vazgeç');
+        assert.equal(get('searchButton').disabled, false);
+        assert.equal(get('clearMatchmakingCategoriesButton').hidden, true);
+        assert.equal(get('anyOpponentButton').disabled, true);
+        assert.equal([...document.querySelectorAll('#matchmakingScreen .category-tabs button')].every(button => button.disabled), true);
+        assert.equal([...document.querySelectorAll('#matchmakingCategories button')].every(button => button.disabled), true);
+        assert.equal([...document.querySelectorAll('#matchmakingDirections button')].every(button => button.disabled), true);
+        // Changing the selection must not remove access to cancellation.
+        get('clearMatchmakingCategoriesButton').onclick();
+        assert.equal(get('searchButton').disabled, false);
+        presence.searchCriteria = { category: isWildcard ? '*' : 'A1' };
+        get('searchButton').onclick();
+        assert.equal(matchmaking.isSearching, false);
+        assert.equal(presence.searchCriteria, null);
+        assert.equal(connection.peer, null);
+        assert.equal(document.body.dataset.screen, 'matchmakingScreen');
+        assert.equal(get('searchButton').textContent, 'Kategori seç, sonra ara');
+        assert.equal(get('searchButton').disabled, true);
+        // A cancelled asynchronous startup must not recreate the search.
+        finishLoading();
+        await flushAsyncWork();
+        assert.equal(matchmaking.isSearching, false);
+        assert.equal(connection.peer, null);
+        get('quitButton').onclick();
+    }
+});
 function selectBeginnerCategory() { get("roomCategories").children.find(item => item.dataset.category === 'A1').onclick(); }
 test("Simulated DOM: cards, solo game, pass, expiration, and rematch", async () => {
     assert.equal(get("roomCategories").children.length, 15);

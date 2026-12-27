@@ -28,6 +28,8 @@
   <a class="compact-button" id="feedbackLink" href="https://www.instagram.com/mehmet.emr_esen/" target="_blank" rel="noopener noreferrer" aria-label="İstek, öneri, şikayet: Instagram’dan yaz" title="Instagram’dan yaz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span class="desktop-label">İstek, öneri, şikayet</span><span class="mobile-label">Öneri yaz</span></a>
   <button class="compact-button" id="hearButton" hidden></button>
   <button class="compact-button" id="talkButton" hidden></button>
+  <button class="compact-button" type="button" id="hearPreference" hidden></button>
+  <button class="compact-button" type="button" id="talkPreference" hidden></button>
   <button class="compact-button" id="chatButton" aria-expanded="false" aria-controls="chatPanel" hidden></button>
   <button class="compact-button" id="quitButton" hidden>Çık</button>
 </header>
@@ -64,12 +66,7 @@
 <main id="matchmakingScreen" class="pick" hidden>
   <h1 id="matchmakingTitle"></h1>
   <p id="matchmakingDescription"></p>
-  <section class="voices" id="voicePreferences" aria-label="Ses seçimleri">
-    <fieldset id="hearPreference"><legend>Rakibini duymak ister misin?</legend><div><button type="button" data-value="1">Evet, duyayım</button><button type="button" data-value="0">Hayır</button></div></fieldset>
-    <fieldset id="talkPreference"><legend>Sesin rakibine gitsin mi?</legend><div><button type="button" data-value="1">Evet, gitsin</button><button type="button" data-value="0">Hayır</button></div></fieldset>
-    <small>Oyun cevaplarını her durumda duyar. Maçta da değiştirebilirsin.</small>
-  </section>
-  <div class="centered-row"><button class="button" id="anyOpponentButton"></button><button class="button white" id="cancelMatchmakingButton">Vazgeç</button></div>
+  <div class="centered-row"><button class="button" id="anyOpponentButton"></button></div>
   <h2>Şu an rakip bekleyenler</h2>
   <div class="waiting-list" id="waitingPlayers" aria-live="polite"></div>
   <div class="segmented-control" id="matchmakingDirections" role="group" aria-label="Çeviri yönü">

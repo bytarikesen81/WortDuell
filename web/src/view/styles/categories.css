@@ -8,6 +8,7 @@
 [data-category-group=topics] .board{grid-template-columns:repeat(3,1fr)}
 .block.topic-card span{font-size:1.05rem;line-height:1.2;text-align:center;padding:0 8px}
 .category-tabs button{min-height:44px;align-content:center}
+.category-tabs button:disabled{opacity:.45;cursor:default;filter:grayscale(1);pointer-events:none}
 .board-container{text-align:center}
 .board-container .category-tabs{background:#ffffff26;margin-bottom:22px}
 .board-container .category-tabs button:not([aria-pressed=true]){color:#fff}

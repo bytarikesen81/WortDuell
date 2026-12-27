@@ -7,7 +7,7 @@ import { getElement, createElement, screenState } from "../../view/ui/renderer.j
 import { joinDialog } from "../../view/ui/components/dialogs.js";
 import { voiceChat } from "../audio/voice.js";
 import { showNotification } from "../../view/ui/components/notifications.js";
-import { renderIconButton, getIconMarkup } from "../../view/ui/components/buttons.js";
+import { renderIconButton } from "../../view/ui/components/buttons.js";
 import { copyInvite, updateRoomConfig, openRoom, hostRoom, joinRoom } from "../session/room-controller.js";
 import { matchmaking } from "../network/matchmaking.js";
 import { renderMatchmakingHeading, openMatchmakingScreen, renderMatchmakingScreen } from "../../view/ui/screens/selection.js";
@@ -102,7 +102,7 @@ function bindInputEvents() {
                 renderMatchmakingHeading();
         }
     }, 1000);
-    voiceChat.preferences = { canHearOpponent: null, shouldTransmitAudio: null };
+    voiceChat.preferences = { canHearOpponent: true, shouldTransmitAudio: true };
     try {
         const preferences = deserializeVoicePreferences(JSON.parse(localStorage.getItem("wd-ses")));
         if (preferences)
@@ -111,19 +111,23 @@ function bindInputEvents() {
                     voiceChat.preferences[key] = preferences[key];
     }
     catch (event) { }
-    [["hearPreference", "canHearOpponent", "speaker"], ["talkPreference", "shouldTransmitAudio", "microphone"]].forEach(([fieldsetId, key, icon]) => {
-        getElement(fieldsetId).querySelector("legend").insertAdjacentHTML("afterbegin", getIconMarkup(icon));
-        const buttons = getElement(fieldsetId).querySelectorAll("button"), updatePreferenceButtons = () => buttons.forEach(button => button.setAttribute("aria-pressed", voiceChat.preferences[key] === (button.dataset.value === "1")));
-        buttons.forEach(button => button.onclick = () => {
-            voiceChat.preferences[key] = button.dataset.value === "1";
-            getElement(fieldsetId).classList.remove("warn");
-            updatePreferenceButtons();
+    [
+        ["hearPreference", "canHearOpponent", "speaker", "mutedSpeaker", "Rakibin sesini kapat", "Rakibin sesini aç"],
+        ["talkPreference", "shouldTransmitAudio", "microphone", "mutedMicrophone", "Sesim gitmesin", "Sesim gitsin"]
+    ].forEach(([buttonId, key, enabledIcon, disabledIcon, enabledLabel, disabledLabel]) => {
+        const updatePreferenceButton = () => {
+            const isEnabled = voiceChat.preferences[key];
+            renderIconButton(buttonId, isEnabled ? enabledIcon : disabledIcon, isEnabled ? enabledLabel : disabledLabel, !isEnabled, true);
+        };
+        getElement(buttonId).onclick = () => {
+            voiceChat.preferences[key] = !voiceChat.preferences[key];
+            updatePreferenceButton();
             try {
                 localStorage.setItem("wd-ses", JSON.stringify(serializeVoicePreferences(voiceChat.preferences)));
             }
             catch (event) { }
-        });
-        updatePreferenceButtons();
+        };
+        updatePreferenceButton();
     });
     getElement("findOpponentButton").onclick = openMatchmakingScreen;
     getElement("anyOpponentButton").onclick = function fieldsetId() {
@@ -131,16 +135,6 @@ function bindInputEvents() {
             return;
         const waitingPlayer = presence.getWaitingPlayers().sort((firstPlayer, button) => firstPlayer.startedAt - button.startedAt)[0];
         waitingPlayer ? joinDialog.join(waitingPlayer) : matchmaking.start("*", "de");
-    };
-    getElement("cancelMatchmakingButton").onclick = () => {
-        if (matchmaking.isSearching) {
-            matchmaking.stop();
-            speechRecognition.stop();
-            connection.close();
-            renderMatchmakingScreen();
-        }
-        else
-            goHome();
     };
     document.querySelectorAll("#matchmakingDirections button").forEach(button => button.onclick = () => {
         if (screenState.selectedDirection !== button.dataset.direction)
@@ -153,6 +147,13 @@ function bindInputEvents() {
         renderMatchmakingScreen();
     };
     getElement("searchButton").onclick = () => {
+        if (matchmaking.isSearching) {
+            matchmaking.stop();
+            speechRecognition.stop();
+            connection.close();
+            renderMatchmakingScreen();
+            return;
+        }
         if (screenState.selectedCategories)
             matchmaking.selectOpponent(screenState.selectedCategories, screenState.selectedDirection);
     };

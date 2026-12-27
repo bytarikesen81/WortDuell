@@ -19,7 +19,7 @@
   .cards.four-categories,[data-category-group=topics] #matchmakingCategories,[data-category-group=topics] .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cards.four-categories .card:last-child,#matchmakingCategories .topic-category:last-child,.category-grid .topic-category:last-child{grid-column:1/-1}
   .wide{display:none}.online{font-size:.84rem;gap:5px}.logo{margin-right:2px}
-  .pick{padding:4px 14px 50px}.voices{grid-template-columns:1fr}.waiting-list .card{width:calc(50% - 6px)}
+  .pick{padding:4px 14px 50px}.waiting-list .card{width:calc(50% - 6px)}
   [data-screen=gameScreen] .online,[data-screen=room] .online,[data-screen=resultsScreen] .online,[data-screen=gameScreen] .logo,[data-screen=room] .logo{display:none}
   [data-screen=gameScreen] header>.compact-button:not([hidden]),[data-screen=room] header>.compact-button:not([hidden]){flex:1 0 auto}
   .how{grid-template-columns:1fr}
