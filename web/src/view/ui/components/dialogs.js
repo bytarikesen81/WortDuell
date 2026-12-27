@@ -1,47 +1,50 @@
-import { $ } from "../renderer.js";
-import { topicName } from "../screens/selection.js";
-import { toast } from "./notifications.js";
-
-let find, live;
-function bindDialogs(actions) { ({ find, live } = actions); }
-
-// Rakip gidince: kendisi kapatana kadar ekranda kalır
-function gitti(who,p){
-  $("goneT").textContent=who+" ayrıldı";
-  $("goneP").textContent=p;
-  if(!$("gone").open)$("gone").showModal()
+import { getElement } from "../renderer.js";
+import { getSelectionDescription } from "../screens/selection.js";
+import { showNotification } from "./notifications.js";
+let matchmaking, presence;
+function bindDialogs(actions) { ({ matchmaking, presence } = actions); }
+// Keep the opponent-disconnected dialog open until the user dismisses it.
+function showOpponentDisconnectedDialog(opponentName, description) {
+    getElement("disconnectedTitle").textContent = opponentName + " ayrıldı";
+    getElement("disconnectedDescription").textContent = description;
+    if (!getElement("disconnectedDialog").open)
+        getElement("disconnectedDialog").showModal();
 }
-/* ---------- Katılmadan önce sorma ----------
-Bekleyen birine basan kişiye sorulur; bekleyenin ayrıca onaylaması gerekmez. */
-const ask={
-  o:null,
-  // o: bekleyen kişi (canlı listeden)
-  // kendi: aranan kategoriler onunkiyle aynı değilse { k, d }; istemezse kendi araması başlar
-  join(o,kendi){
-    if(!find.ready(()=>this.join(o,kendi)))return;
-    this.o=o;
-    this.kendi=kendi||null;
-    $("bNo").textContent=kendi?"Başkasını ara":"Vazgeç";
-    $("reqT").firstChild.textContent=o.n;
-    $("reqT").lastChild.textContent=`${o.k==="*"?"Seviyesi fark etmiyor":topicName(o.k,o.d)}. Oyuna katılmak istiyor musun?`;
-    if(!$("req").open)$("req").showModal();
-  },
-  yes(){
-    const o=this.o;
-    if(!o)return;
-    if(!live.waiting().some(x=>x.i===o.i))toast(o.n+" artık beklemiyor, sana başka rakip aranıyor.");
-    find.start(o.k,o.d);
-  },
-  no(){
-    const o=this.o,m=this.kendi;
-    if(!o||!m)return;
-    find.skip.set(o.i,Date.now()+6e5);
-    find.start(m.k,m.d)
-  },
-  close(){
-    this.o=null;
-    if($("req").open)$("req").close()
-  }
+/* Confirm joining a waiting player. The waiting player does not need to approve separately. */
+const joinDialog = {
+    options: null,
+    // The opponent comes from the current presence list.
+    // Use the preferred selection to resume searching after declining a different selection.
+    join(opponent, preferredSelection) {
+        if (!matchmaking.ensureReady(() => this.join(opponent, preferredSelection)))
+            return;
+        this.options = opponent;
+        this.preferredSelection = preferredSelection || null;
+        getElement("cancelJoinButton").textContent = preferredSelection ? "Başkasını ara" : "Vazgeç";
+        getElement("joinDialogTitle").firstChild.textContent = opponent.name;
+        getElement("joinDialogTitle").lastChild.textContent = `${opponent.category === "*" ? "Seviyesi fark etmiyor" : getSelectionDescription(opponent.category, opponent.direction)}. Oyuna katılmak istiyor musun?`;
+        if (!getElement("joinDialog").open)
+            getElement("joinDialog").showModal();
+    },
+    yes() {
+        const opponent = this.options;
+        if (!opponent)
+            return;
+        if (!presence.getWaitingPlayers().some(entry => entry.id === opponent.id))
+            showNotification(opponent.name + " artık beklemiyor, sana başka rakip aranıyor.");
+        matchmaking.start(opponent.category, opponent.direction);
+    },
+    no() {
+        const opponent = this.options, preferredSelection = this.preferredSelection;
+        if (!opponent || !preferredSelection)
+            return;
+        matchmaking.skippedResults.set(opponent.id, Date.now() + 6e5);
+        matchmaking.start(preferredSelection.category, preferredSelection.direction);
+    },
+    close() {
+        this.options = null;
+        if (getElement("joinDialog").open)
+            getElement("joinDialog").close();
+    }
 };
-
-export { gitti, ask, bindDialogs };
+export { showOpponentDisconnectedDialog, joinDialog, bindDialogs };

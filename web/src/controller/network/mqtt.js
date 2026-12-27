@@ -1,28 +1,35 @@
-import { kitap } from "./loader.js";
-import { TOPIC } from "./presence.js";
-import { hat, HAT } from "./relay.js";
-
-async function connectBrokers(){
-  while(!window.mqtt)try{await kitap("mqtt@5.10.1/dist/mqtt.min.js")}catch(e){await new Promise(r=>setTimeout(r,3000))}
-  ["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"].forEach((u,n)=>{
-    const c=mqtt.connect(u,{
-      clientId:"wd"+n+this.id,
-      clean:true,
-      connectTimeout:9000,
-      reconnectPeriod:2500,
-      will:{topic:TOPIC,payload:JSON.stringify({i:this.id,x:1}),qos:0}
+import { loadExternalScript } from "./loader.js";
+import { PRESENCE_TOPIC } from "./presence.js";
+import { messageRelay, RELAY_TOPIC_PREFIX } from "./relay.js";
+import { serializePresence } from './protocol.js';
+async function connectBrokers() {
+    while (!window.mqtt)
+        try {
+            await loadExternalScript("mqtt@5.10.1/dist/mqtt.min.js");
+        }
+        catch (event) {
+            await new Promise(result => setTimeout(result, 3000));
+        }
+    ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"].forEach((brokerUrl, brokerIndex) => {
+        const client = mqtt.connect(brokerUrl, {
+            clientId: "wd" + brokerIndex + this.id,
+            clean: true,
+            connectTimeout: 9000,
+            reconnectPeriod: 2500,
+            will: { topic: PRESENCE_TOPIC, payload: JSON.stringify(serializePresence({ id: this.id, isLeaving: 1 })), qos: 0 }
+        });
+        client.on("connect", () => {
+            client.subscribe(PRESENCE_TOPIC, () => {
+                this.publishPresence({ isHello: 1 });
+                this.updateControls();
+            });
+            for (const address of messageRelay.addresses)
+                client.subscribe(RELAY_TOPIC_PREFIX + address, { qos: 1 });
+        });
+        client.on("message", (topic, payload) => topic === PRESENCE_TOPIC ? this.handlePresenceMessage(payload) : messageRelay.handleRelayMessage(topic, payload, client));
+        client.on("error", () => { });
+        client.on("close", () => this.updateControls());
+        this.clients.push(client);
     });
-    c.on("connect",()=>{
-      c.subscribe(TOPIC,()=>{
-        this.pub({h:1});
-        this.ui()
-      });
-      for(const a of hat.adr)c.subscribe(HAT+a,{qos:1})
-    });
-    c.on("message",(t,b)=>t===TOPIC?this.got(b):hat.got(t,b,c));
-    c.on("error",()=>{});
-    c.on("close",()=>this.ui());
-    this.cl.push(c);
-  });
 }
 export { connectBrokers };

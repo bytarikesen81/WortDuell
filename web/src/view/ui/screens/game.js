@@ -1,114 +1,126 @@
-import { $, screenState, show, seats, el } from "../renderer.js";
-import { renderEnd } from "./results.js";
-import { parca, ad } from "../../../model/vocab/categories.js";
-import { boya } from "../components/cards.js";
-
-let session, ear, bip, PHONE, voice, langOf, mine, chat;
-function bindGame(actions) {
-  ({ session, ear, bip, PHONE, voice, langOf, mine, chat } = actions);
+import { getElement, screenState, showScreen, getPlayerSeats, createElement } from "../renderer.js";
+import { renderResultsScreen } from "./results.js";
+import { splitCategories, getCategoryLabel } from "../../../model/vocab/categories.js";
+import { applyCategoryColors } from "../components/cards.js";
+let session, speechRecognition, audioEffects, IS_MOBILE_DEVICE, voiceChat, getRecognitionLanguage, canSubmitAnswer, chatController;
+function bindGameScreen(actions) {
+    ({ session, speechRecognition, audioEffects, IS_MOBILE_DEVICE, voiceChat, getRecognitionLanguage, canSubmitAnswer, chatController } = actions);
 }
-
-const sure=t=>(Math.ceil(t/100)/10).toFixed(1).replace(".",",");
-function heard(t,live){
-  $("heard").textContent=t;
-  $("heard").className="heard"+(live?" live":"")
+const formatRemainingTime = remainingTimeMs => (Math.ceil(remainingTimeMs / 100) / 10).toFixed(1).replace(".", ",");
+function showRecognitionFeedback(remainingTimeMs, isLive) {
+    getElement("recognitionFeedback").textContent = remainingTimeMs;
+    getElement("recognitionFeedback").className = "heard" + (isLive ? " live" : "");
 }
-function render(){
-  if(!session.S)return;
-  if(session.S.phase==="end"){
-    if(screenState.shownPhase!=="end"){
-      screenState.shownPhase="end";
-      ear.stop();
-      bip.bitti();
-      renderEnd();
-      if(PHONE)voice.sync()
+function renderGameScreen() {
+    if (!session.gameState)
+        return;
+    if (session.gameState.phase === "ended") {
+        if (screenState.renderedPhase !== "ended") {
+            screenState.renderedPhase = "ended";
+            speechRecognition.stop();
+            audioEffects.playEndTone();
+            renderResultsScreen();
+            if (IS_MOBILE_DEVICE)
+                voiceChat.synchronize();
+        }
+        return;
     }
-    return
-  }
-  show("game");
-  if(session.S.phase==="count"&&screenState.shownPhase!=="count"&&PHONE)voice.sync();
-  if(session.S.phase==="count"&&!ear.lang)ear.use(langOf(session.S.dir==="mix"?"de":session.S.dir));
-  $("game").className="game"+(session.S.names.length<2?" solo":"");
-  document.body.dataset.turn=session.S.turn;
-  seats().forEach((L,i)=>{
-    L.hidden=i>=session.S.names.length;
-    if(L.hidden)return;
-    const t=Math.max(0,session.S.time[i]),low=t<10000;
-    L.querySelector(".cam span").textContent=session.S.names[i][0].toLocaleUpperCase("tr");
-    L.querySelector(".who b").textContent=session.S.names[i];
-    L.querySelector(".who small").textContent=session.S.score[i]+" doğru";
-    const c=L.querySelector(".clock");
-    c.firstChild.textContent=sure(t);
-    c.style.setProperty("--r",t/1000/session.S.sec);
-    L.classList.toggle("on",session.S.turn===i);
-    L.classList.toggle("low",low);
-  });
-  // Karışık seçimde etiket, o anki sorunun kategorisini gösterir
-  const card=$("ort"),kt=session.S.phase!=="count"&&session.S.q&&parca(session.S.lv).length>1?session.S.q.l:session.S.lv;
-  if(card.dataset.k!==ad(kt)){
-    card.dataset.k=ad(kt);
-    boya(card,kt)
-  }
-  if(session.S.phase==="count"){
-    const n=Math.max(1,Math.ceil(session.S.cnt/1000));
-    if(screenState.shownPhase!=="count"||screenState.shownN!==n)bip.say();
-    screenState.shownN=n;
-    screenState.shownPhase="count";
-    screenState.shownQ=-1;
-    card.className="frage cnt";
-    $("word").className="w0";
-    $("word").textContent=n;
-    $("ask").textContent=session.S.names.length>1?session.S.names[session.S.turn]+" başlıyor":"Hazır ol";
-    $("last").textContent="";
-    heard("");
-    $("ans").inert=true;
-    return;
-  }
-  screenState.shownPhase="play";
-  const key=session.S.qid+(session.S.cover?.5:0);
-  if(screenState.shownQ===key)return;
-  screenState.shownQ=key;
-  if(session.S.cover)bip.pas();else if(session.S.qid>1&&session.S.last&&session.S.last.ok)bip.dogru();
-  if(session.S.cover){
-    ear.mute();
-    card.className="frage cov";
-    $("ask").textContent="Cevap"+(session.S.cover.sub?"\n"+session.S.cover.sub:"");
-    $("word").textContent=session.S.cover.text;
-    $("word").lang=session.S.q.dir==="de"?"tr":"de";
-    $("word").className="w0"+(session.S.cover.text.length>13?" long":"");
-    $("last").textContent="";
-    heard("Yeni kelime geliyor");
-    $("txt").value="";
-    $("ans").inert=true;
-    $("ans").style.opacity=.4;
-    return;
-  }
-  const de=session.S.q.dir==="de";
-  $("word").textContent=session.S.q.text.replace("___","\u00a0___\u00a0");
-  $("word").lang=de||session.S.q.k?"de":"tr";
-  $("word").className="w0"+(session.S.q.text.length>13?" long":"");
-  $("ask").textContent=session.S.q.k?({"Zıt anlam":"Zıt anlamlısı ne?","Eş anlam":"Eş anlamlısı ne?"}[session.S.q.k]||session.S.q.tr+"\nBoşluğa ne gelir?"):de?"Türkçesi ne?":"Almancası ne?"+(session.S.art&&session.S.q.noun?" Artikeliyle söyle.":"");
-  card.className="frage";
-  const l=$("last");
-  l.textContent="";
-  if(session.S.last&&session.S.last.ok)l.append("Doğru",el("b",session.S.last.de),session.S.last.tr);
-  $("txt").value="";
-  $("ans").classList.remove("no");
-  $("keys").hidden=de;
-  const m=mine();
-  $("ans").inert=!m;
-  $("ans").style.opacity=m?1:.4;
-  if(m){
-    heard(ear.hint(),ear.on);
-    chat.sira();
-    if(matchMedia("(pointer:fine)").matches&&!chat.yaziyor())$("txt").focus({preventScroll:true});
-    if(PHONE&&voice.tek)voice.sync();
-    ear.listen(langOf(session.S.q.dir),session.S.qid);
-  }else{
-    heard(session.S.names[session.S.turn]+" cevaplıyor");
-    ear.mute();
-    if(PHONE)voice.sira()
-  }
+    showScreen("gameScreen");
+    if (session.gameState.phase === "countdown" && screenState.renderedPhase !== "countdown" && IS_MOBILE_DEVICE)
+        voiceChat.synchronize();
+    if (session.gameState.phase === "countdown" && !speechRecognition.language)
+        speechRecognition.setLanguage(getRecognitionLanguage(session.gameState.direction === "mix" ? "de" : session.gameState.direction));
+    getElement("gameScreen").className = "game-layout" + (session.gameState.playerNames.length < 2 ? " solo" : "");
+    document.body.dataset.activePlayerIndex = session.gameState.activePlayerIndex;
+    getPlayerSeats().forEach((seat, playerIndex) => {
+        seat.hidden = playerIndex >= session.gameState.playerNames.length;
+        if (seat.hidden)
+            return;
+        const remainingTimeMs = Math.max(0, session.gameState.remainingTimeMs[playerIndex]), isLowTime = remainingTimeMs < 10000;
+        seat.querySelector(".avatar span").textContent = session.gameState.playerNames[playerIndex][0].toLocaleUpperCase("tr");
+        seat.querySelector(".player-details b").textContent = session.gameState.playerNames[playerIndex];
+        seat.querySelector(".player-details small").textContent = session.gameState.scores[playerIndex] + " doğru";
+        const clock = seat.querySelector(".clock");
+        clock.firstChild.textContent = formatRemainingTime(remainingTimeMs);
+        clock.style.setProperty("--remaining-time-ratio", remainingTimeMs / 1000 / session.gameState.durationSeconds);
+        seat.classList.toggle("active", session.gameState.activePlayerIndex === playerIndex);
+        seat.classList.toggle("low-time", isLowTime);
+    });
+    // For mixed selections, label the current question category.
+    const questionCard = getElement("questionCard"), displayCategory = session.gameState.phase !== "countdown" && session.gameState.question && splitCategories(session.gameState.category).length > 1 ? session.gameState.question.sourceCategory : session.gameState.category;
+    if (questionCard.dataset.category !== getCategoryLabel(displayCategory)) {
+        questionCard.dataset.category = getCategoryLabel(displayCategory);
+        applyCategoryColors(questionCard, displayCategory);
+    }
+    if (session.gameState.phase === "countdown") {
+        const countdown = Math.max(1, Math.ceil(session.gameState.countdownMs / 1000));
+        if (screenState.renderedPhase !== "countdown" || screenState.renderedCountdown !== countdown)
+            audioEffects.playCountdownTone();
+        screenState.renderedCountdown = countdown;
+        screenState.renderedPhase = "countdown";
+        screenState.renderedQuestionId = -1;
+        questionCard.className = "question-card countdown";
+        getElement("questionText").className = "question-text";
+        getElement("questionText").textContent = countdown;
+        getElement("questionInstruction").textContent = session.gameState.playerNames.length > 1 ? session.gameState.playerNames[session.gameState.activePlayerIndex] + " başlıyor" : "Hazır ol";
+        getElement("lastAnswer").textContent = "";
+        showRecognitionFeedback("");
+        getElement("answerForm").inert = true;
+        return;
+    }
+    screenState.renderedPhase = "playing";
+    const renderKey = session.gameState.questionId + (session.gameState.answerReveal ? .5 : 0);
+    if (screenState.renderedQuestionId === renderKey)
+        return;
+    screenState.renderedQuestionId = renderKey;
+    if (session.gameState.answerReveal)
+        audioEffects.playPassTone();
+    else if (session.gameState.questionId > 1 && session.gameState.lastAnswer && session.gameState.lastAnswer.isCorrect)
+        audioEffects.playCorrectTone();
+    if (session.gameState.answerReveal) {
+        speechRecognition.pauseRecognition();
+        questionCard.className = "question-card answer-reveal";
+        getElement("questionInstruction").textContent = "Cevap" + (session.gameState.answerReveal.description ? "\n" + session.gameState.answerReveal.description : "");
+        getElement("questionText").textContent = session.gameState.answerReveal.text;
+        getElement("questionText").language = session.gameState.question.direction === "de" ? "tr" : "de";
+        getElement("questionText").className = "question-text" + (session.gameState.answerReveal.text.length > 13 ? " long-text" : "");
+        getElement("lastAnswer").textContent = "";
+        showRecognitionFeedback("Yeni kelime geliyor");
+        getElement("answerInput").value = "";
+        getElement("answerForm").inert = true;
+        getElement("answerForm").style.opacity = .4;
+        return;
+    }
+    const isGermanPrompt = session.gameState.question.direction === "de";
+    getElement("questionText").textContent = session.gameState.question.text.replace("___", "\u00a0___\u00a0");
+    getElement("questionText").language = isGermanPrompt || session.gameState.question.category ? "de" : "tr";
+    getElement("questionText").className = "question-text" + (session.gameState.question.text.length > 13 ? " long-text" : "");
+    getElement("questionInstruction").textContent = session.gameState.question.category ? ({ "Zıt anlam": "Zıt anlamlısı ne?", "Eş anlam": "Eş anlamlısı ne?" }[session.gameState.question.category] || session.gameState.question.turkishAnswers + "\nBoşluğa ne gelir?") : isGermanPrompt ? "Türkçesi ne?" : "Almancası ne?" + (session.gameState.requireArticle && session.gameState.question.isNoun ? " Artikeliyle söyle." : "");
+    questionCard.className = "question-card";
+    const lastAnswer = getElement("lastAnswer");
+    lastAnswer.textContent = "";
+    if (session.gameState.lastAnswer && session.gameState.lastAnswer.isCorrect)
+        lastAnswer.append("Doğru", createElement("b", session.gameState.lastAnswer.germanAnswers), session.gameState.lastAnswer.turkishAnswers);
+    getElement("answerInput").value = "";
+    getElement("answerForm").classList.remove("invalid-answer");
+    getElement("specialCharacters").hidden = isGermanPrompt;
+    const canAnswer = canSubmitAnswer();
+    getElement("answerForm").inert = !canAnswer;
+    getElement("answerForm").style.opacity = canAnswer ? 1 : .4;
+    if (canAnswer) {
+        showRecognitionFeedback(speechRecognition.getInputHint(), speechRecognition.isEnabled);
+        chatController.handleTurnChange();
+        if (matchMedia("(pointer:fine)").matches && !chatController.isComposing())
+            getElement("answerInput").focus({ preventScroll: true });
+        if (IS_MOBILE_DEVICE && voiceChat.usesExclusiveMicrophone)
+            voiceChat.synchronize();
+        speechRecognition.listenForQuestion(getRecognitionLanguage(session.gameState.question.direction), session.gameState.questionId);
+    }
+    else {
+        showRecognitionFeedback(session.gameState.playerNames[session.gameState.activePlayerIndex] + " cevaplıyor");
+        speechRecognition.pauseRecognition();
+        if (IS_MOBILE_DEVICE)
+            voiceChat.handleTurnChange();
+    }
 }
-
-export { heard, render, bindGame };
+export { showRecognitionFeedback, renderGameScreen, bindGameScreen };

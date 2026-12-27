@@ -1,27 +1,22 @@
-# WortDuell • Modül rehberi
+# WortDuell - Module Guide
 
-| Konum | Görev |
+| Location | Responsibility |
 |---|---|
-| index.html | Ekranlar, formlar ve kullanıcı arayüzü işaretlemesi |
-| src/controller/main.js ve start.js | Modülleri yükler, görünümlere gerekli işlevleri verir, girişleri bağlar |
-| src/model/game | Maç başına motor, deste, süre, durum ve puan kuralları |
-| src/model/vocab | Altı JSON veri kaynağını belleğe alır, soruları ve birleşik havuzları kurar |
-| src/model/validation | Türkçe ve Almanca normalizasyon, fonetik benzerlik, artikel ve pas |
-| src/model/session | Oda ve oyuncu modeli |
-| src/controller/game | Saat, cevap yönlendirme ve maç yaşam döngüsü |
-| src/controller/session | Sekme durumu, oda yönetimi, host ve guest mesajları, sohbet |
-| src/controller/network | PeerJS, MQTT, yedek kanal, çevrimiçi oyuncular ve eşleştirme |
-| src/controller/audio | Ses tanıma, mikrofon, sesli sohbet, efektler ve paketleme |
-| src/controller/input | Formlar, tıklamalar ve klavye işlemleri |
-| src/view/ui | Ekranlar, kartlar, butonlar, diyaloglar ve sohbet görünümü |
-| src/view/styles | Orijinal CSS sırasını koruyan 11 stil dosyası |
+| `index.html` | Screens, forms, and accessible UI markup |
+| `src/controller` | Composition, input, game, session, network, and audio controllers |
+| `src/model/game` | Game engine, deck, time, state, and scoring rules |
+| `src/model/vocab` | Loads the six JSON sources and builds question/category pools |
+| `src/model/validation` | German/Turkish normalization, phonetic similarity, articles, and pass commands |
+| `src/model/session` | Room and player models |
+| `src/view/ui` | Screens, cards, buttons, dialogs, and chat views |
+| `src/view/styles` | Eleven CSS files preserving the original visual order |
 
-## Akış
+## Flow
 
-Yanıtlar answer-controller üzerinden yönlendirilir. Misafir yanıtı hosta yollar. Yerel maçta veya hostta game-controller zamanı günceller ve engine içinde hamleyi uygular. Oyun durumu ekrana ve bağlı misafire iletilir. Deste ile doğru cevap motorun içinde kalır.
+Answers are routed through `answer-controller.js`. A guest sends the answer to the host. In a local or host game, `game-controller.js` updates the clock and applies the move through the engine. The state is rendered and sent to the connected guest. The selected deck and correct answer remain inside the engine.
 
-Model, Controller ve View katmanlarından bağımsızdır. İlk ayrıştırmada özgün ekran davranışlarını korumak için bazı görünüm işlevleri ses ve oturum nesnelerine enjekte edilen referansları kullanır. Bazı Controller modülleri hâlâ doğrudan DOM günceller ve birbirini çağırır. İleride bu bağımlılıklar olaylarla ayrılabilir.
+The Model, Controller, and View layers remain separate. A few view functions still receive injected references so the original screen behavior is preserved during the initial split. Some controllers still update the DOM directly; these dependencies can be separated through events in a later change.
 
-## Veri düzenleme
+## Data boundary
 
-Almanca karşılıklar de, Türkçe karşılıklar tr dizisinde tutulur. İlk değer soru yönüne göre gösterilen ana metindir. lv kategori anahtarıdır. Soru kayıtlarında q soru kökü, not ek açıklamadır. alternatives dizininde dil ve kategoriye göre ek cevaplar yer alır. Kayıt sayısı bilinçli değişirse içerik testindeki referansları da güncelleyin.
+Runtime records use descriptive English fields such as `germanAnswers`, `turkishAnswers`, and `category`. The loader maps the unchanged legacy JSON keys (`de`, `tr`, and `lv`) at the data boundary. Question records similarly map `q`, `not`, and `ek` to their English runtime names. The on-disk vocabulary and alternative dictionaries are intentionally unchanged.

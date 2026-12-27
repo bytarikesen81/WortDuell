@@ -1,88 +1,92 @@
 import { createEngine } from "../../model/game/engine.js";
 import { session } from "../session/runtime.js";
 import { startClock, elapsed, stopClock } from "./timer-controller.js";
-import { winner } from "../../model/game/scoring.js";
-import { net } from "../network/peer.js";
-import { render } from "../../view/ui/screens/game.js";
-import { find } from "../network/matchmaking.js";
-import { ear, PHONE } from "../audio/recognition.js";
-import { screenState, show, $ } from "../../view/ui/renderer.js";
-import { isQ } from "../../model/vocab/categories.js";
+import { getWinnerIndex } from "../../model/game/scoring.js";
+import { connection } from "../network/peer.js";
+import { renderGameScreen } from "../../view/ui/screens/game.js";
+import { matchmaking } from "../network/matchmaking.js";
+import { speechRecognition, IS_MOBILE_DEVICE } from "../audio/recognition.js";
+import { screenState, showScreen, getElement } from "../../view/ui/renderer.js";
+import { isQuestionSelection } from "../../model/vocab/categories.js";
 import { lobby } from "../../view/ui/screens/lobby.js";
-import { MIC } from "../session/room-controller.js";
-import { voice } from "../audio/voice.js";
-
+import { MICROPHONE_PERMISSION_MESSAGE } from "../session/room-controller.js";
+import { voiceChat } from "../audio/voice.js";
 let engine;
-function begin(names,mode,cfg) {
-  engine = createEngine(names,mode,cfg);
-  session.S = engine.state;
-  startClock(step);
-  push();
+function beginGame(playerNames, mode, gameConfig) {
+    engine = createEngine(playerNames, mode, gameConfig);
+    session.gameState = engine.state;
+    startClock(tickGame);
+    publishGameState();
 }
 function updateTime() {
-  engine.advance(elapsed());
-  if (session.S.phase === 'end') {
-    stopClock();
-    const index = winner(session.S);
-    if (session.Rm && index !== null) {
-      session.Rm.wins[index]++;
-      session.S.wins = [...session.Rm.wins];
+    engine.advance(elapsed());
+    if (session.gameState.phase === "ended") {
+        stopClock();
+        const index = getWinnerIndex(session.gameState);
+        if (session.roomState && index !== null) {
+            session.roomState.wins[index]++;
+            session.gameState.wins = [...session.roomState.wins];
+        }
     }
-  }
 }
-function step() {
-  if (!session.S || session.S !== engine?.state || session.S.phase === 'end') return;
-  updateTime();
-  push();
+function tickGame() {
+    if (!session.gameState || session.gameState !== engine?.state || session.gameState.phase === "ended")
+        return;
+    updateTime();
+    publishGameState();
 }
-function act(method,who,qid,...args) {
-  if (!session.S || session.S !== engine?.state || session.S.phase !== 'play' || session.S.cover || session.S.turn !== who || session.S.qid !== qid) return;
-  // Charge the outgoing player up to the exact input time.
-  updateTime();
-  if (session.S.phase === 'play') engine[method](who,qid,...args);
-  push();
+function applyAction(method, playerIndex, questionId, ...args) {
+    if (!session.gameState || session.gameState !== engine?.state || session.gameState.phase !== "playing" || session.gameState.answerReveal || session.gameState.activePlayerIndex !== playerIndex || session.gameState.questionId !== questionId)
+        return;
+    // Charge the outgoing player up to the exact input time.
+    updateTime();
+    if (session.gameState.phase === "playing")
+        engine[method](playerIndex, questionId, ...args);
+    publishGameState();
 }
-function submit(...args) { act('submit',...args); }
-function pass(...args) { act('pass',...args); }
-function push(){
-  if(net.role==="host")net.send({t:"state",s:session.S});
-  render();
+function submitAnswer(...args) { applyAction("submitAnswer", ...args); }
+function passQuestion(...args) { applyAction("passQuestion", ...args); }
+function publishGameState() {
+    if (connection.role === "host")
+        connection.send({ type: "state", gameState: session.gameState });
+    renderGameScreen();
 }
-function goHome(m){
-  session.run++;
-  stopClock();
-  find.stop();
-  ear.stop();
-  net.close();
-  session.S=null;
-  session.Rm=null;
-  screenState.shownLv=null;
-  session.want={lv:null,dir:"de"};
-  screenState.shownPhase="";
-  screenState.shownQ=-1;
-  show("home");
-  $("msg").textContent=m||"";
-  if(m)$("msg").scrollIntoView({block:"center"});
+function goHome(message) {
+    session.startGeneration++;
+    stopClock();
+    matchmaking.stop();
+    speechRecognition.stop();
+    connection.close();
+    session.gameState = null;
+    session.roomState = null;
+    screenState.renderedCategory = null;
+    session.requestedConfig = { category: null, direction: "de" };
+    screenState.renderedPhase = "";
+    screenState.renderedQuestionId = -1;
+    showScreen("homeScreen");
+    getElement("statusMessage").textContent = message || "";
+    if (message)
+        getElement("statusMessage").scrollIntoView({ block: "center" });
 }
-async function play(){
-  const id=++session.run;
-  const cfg={...session.Rm.cfg};
-  if(isQ(cfg.lv)){
-    cfg.dir="tr";
-    cfg.art=false
-  }
-  ear.ac();
-  if(ear.on&&!ear.rec)lobby("Mikrofon açılıyor","",MIC,false);
-  if(PHONE){
-    voice.match=true;
-    voice.sync()
-  }
-  await ear.warm(cfg.dir);
-  voice.match=false;
-  if(id===session.run&&session.Rm){
-    screenState.shownPhase="";
-    begin([...session.Rm.names],session.Rm.mode,cfg)
-  }
+async function startMatch() {
+    const generation = ++session.startGeneration;
+    const gameConfig = { ...session.roomState.gameConfig };
+    if (isQuestionSelection(gameConfig.category)) {
+        gameConfig.direction = "tr";
+        gameConfig.requireArticle = false;
+    }
+    speechRecognition.enableForMatch();
+    if (speechRecognition.isEnabled && !speechRecognition.recognizer)
+        lobby("Mikrofon açılıyor", "", MICROPHONE_PERMISSION_MESSAGE, false);
+    if (IS_MOBILE_DEVICE) {
+        voiceChat.isStartingMatch = true;
+        voiceChat.synchronize();
+    }
+    await speechRecognition.prepareRecognition(gameConfig.direction);
+    voiceChat.isStartingMatch = false;
+    if (generation === session.startGeneration && session.roomState) {
+        screenState.renderedPhase = "";
+        beginGame([...session.roomState.playerNames], session.roomState.mode, gameConfig);
+    }
 }
-
-export { begin, submit, pass, goHome, play };
+export { beginGame, submitAnswer, passQuestion, goHome, startMatch };

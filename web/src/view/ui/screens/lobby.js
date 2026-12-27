@@ -1,66 +1,69 @@
-import { parca, count, isQ, isLv, ad } from "../../../model/vocab/categories.js";
-import { screenState, show, $, seats, el } from "../renderer.js";
-import { setGrp } from "./home.js";
-import { cevir, boya, INFO } from "../components/cards.js";
-
+import { splitCategories, getPoolDescription, isQuestionSelection, isLevelSelection, getCategoryLabel } from "../../../model/vocab/categories.js";
+import { screenState, showScreen, getElement, getPlayerSeats, createElement } from "../renderer.js";
+import { setCategoryGroup } from "./home.js";
+import { animateDirectionChange, applyCategoryColors, CATEGORY_DESCRIPTIONS } from "../components/cards.js";
 let session, copyInvite;
-function bindLobby(actions) { ({ session, copyInvite } = actions); }
-
-const cokYazi=l=>parca(l).length>1?parca(l).length+" kategori karışık, "+count(l)+". Çıkarmak için tekrar bas.":"Birden fazla seçebilirsin, sorular karışık gelir.";
-function renderRoom(){
-  const c=session.Rm.cfg,own=session.me!==1,full=session.Rm.names.every(Boolean),solo=session.Rm.names.length<2,qq=!!c.lv&&isQ(c.lv);
-  if(c.lv!==screenState.shownLv){
-    screenState.shownLv=c.lv;
-    const g=document.body.dataset.g==="s";
-    if(c.lv&&!parca(c.lv).some(x=>isLv(x)===g))setGrp(g?"k":"s")
-  }
-  show("game","room");
-  $("game").className="game room"+(solo?" solo":"");
-  $("bInv").textContent=innerWidth<861?session.Rm.code:session.Rm.code+" Daveti kopyala";
-  $("bInv").setAttribute("aria-label",session.Rm.code+" daveti kopyala");
-  seats().forEach((L,i)=>{
-    L.hidden=i>=session.Rm.names.length;
-    if(L.hidden)return;
-    L.classList.remove("on","low");
-    const n=session.Rm.names[i],s=L.querySelector(".cam span");
-    s.textContent="";
-    if(n)s.textContent=n[0].toLocaleUpperCase("tr");
-    else{
-      const d=el("div",null,"invite"),b=el("button","Arkadaşını çağır","btn y");
-      b.onclick=copyInvite;
-      d.append(el("b",session.Rm.code),b);
-      s.append(d)
+function bindRoomScreen(actions) { ({ session, copyInvite } = actions); }
+const getSelectionHint = selection => splitCategories(selection).length > 1 ? splitCategories(selection).length + " kategori karışık, " + getPoolDescription(selection) + ". Çıkarmak için tekrar bas." : "Birden fazla seçebilirsin, sorular karışık gelir.";
+function renderRoomScreen() {
+    const gameConfig = session.roomState.gameConfig, isOwner = session.localPlayerIndex !== 1, isFull = session.roomState.playerNames.every(Boolean), isSolo = session.roomState.playerNames.length < 2, isQuestionMode = !!gameConfig.category && isQuestionSelection(gameConfig.category);
+    if (gameConfig.category !== screenState.renderedCategory) {
+        screenState.renderedCategory = gameConfig.category;
+        const isLevelGroup = document.body.dataset.categoryGroup === "levels";
+        if (gameConfig.category && !splitCategories(gameConfig.category).some(category => isLevelSelection(category) === isLevelGroup))
+            setCategoryGroup(isLevelGroup ? "k" : "s");
     }
-    L.querySelector(".who b").textContent=n||(session.Rm.left?session.Rm.left+" ayrıldı":"Boş yer");
-    L.querySelector(".who small").textContent=solo?"":session.Rm.wins[i]+" galibiyet";
-  });
-  document.querySelectorAll("#dirs button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.d===c.dir)});
-  document.querySelectorAll("#lvs button").forEach(b=>{b.setAttribute("aria-pressed",parca(c.lv).includes(b.dataset.k))});
-  const cok=parca(c.lv).length;
-  $("cokT").textContent=cokYazi(c.lv);
-  cevir($("lvs"),c.dir);
-  const k=$("block");
-  boya(k,c.lv);
-  k.querySelector(".yon").hidden=qq||!c.lv;
-  if(c.lv)cevir(k,qq?"tr":c.dir,qq);else delete k.dataset.d;
-  k.querySelector("span").textContent=ad(c.lv);
-  k.classList.toggle("t",cok>1||(!!c.lv&&!isLv(c.lv)));
-  $("rT").textContent=c.lv?(c.lv==="Genel"||cok>1||!isLv(c.lv)?ad(c.lv):c.lv+" "+INFO[c.lv]):"Bir kategori seç";
-  const by=c.lv&&session.Rm.by&&full?`Son seçimi ${session.Rm.by} yaptı. `:"";
-  $("rP").textContent=!full?(session.Rm.left?session.Rm.left+" odadan ayrıldı. ":"")+"Daveti gönder; arkadaşın gelince başlarsınız.":!c.lv?(session.Rm.mode==="online"||session.Rm.mode==="random"?"Kategoriyi ikiniz de seçebilirsiniz.":"Aşağıdan kategoriye bas, sonra başlat."):own?by+"Hazırsanız başlat.":by+`Oyunu ${session.Rm.names[0]} başlatacak.`;
-  $("sSec").value=c.sec;
-  $("art").checked=c.art;
-  $("artBox").hidden=qq||c.dir==="de";
-  $("dirs").hidden=qq;
-  $("bSil").hidden=!c.lv;
-  $("bStart").hidden=!own;
-  $("bStart").disabled=!c.lv||!full;
+    showScreen("gameScreen", "room");
+    getElement("gameScreen").className = "game-layout room-setup" + (isSolo ? " solo" : "");
+    getElement("inviteButton").textContent = innerWidth < 861 ? session.roomState.code : session.roomState.code + " Daveti kopyala";
+    getElement("inviteButton").setAttribute("aria-label", session.roomState.code + " daveti kopyala");
+    getPlayerSeats().forEach((seat, playerIndex) => {
+        seat.hidden = playerIndex >= session.roomState.playerNames.length;
+        if (seat.hidden)
+            return;
+        seat.classList.remove("active", "low-time");
+        const playerName = session.roomState.playerNames[playerIndex], initial = seat.querySelector(".avatar span");
+        initial.textContent = "";
+        if (playerName)
+            initial.textContent = playerName[0].toLocaleUpperCase("tr");
+        else {
+            const invite = createElement("div", null, "invite"), inviteButton = createElement("button", "Arkadaşını çağır", "button highlighted");
+            inviteButton.onclick = copyInvite;
+            invite.append(createElement("b", session.roomState.code), inviteButton);
+            initial.append(invite);
+        }
+        seat.querySelector(".player-details b").textContent = playerName || (session.roomState.departedPlayerName ? session.roomState.departedPlayerName + " ayrıldı" : "Boş yer");
+        seat.querySelector(".player-details small").textContent = isSolo ? "" : session.roomState.wins[playerIndex] + " galibiyet";
+    });
+    document.querySelectorAll("#roomDirections button").forEach(inviteButton => { inviteButton.setAttribute("aria-pressed", inviteButton.dataset.direction === gameConfig.direction); });
+    document.querySelectorAll("#roomCategories button").forEach(inviteButton => { inviteButton.setAttribute("aria-pressed", splitCategories(gameConfig.category).includes(inviteButton.dataset.category)); });
+    const categoryCount = splitCategories(gameConfig.category).length;
+    getElement("roomSelectionHint").textContent = getSelectionHint(gameConfig.category);
+    animateDirectionChange(getElement("roomCategories"), gameConfig.direction);
+    const preview = getElement("categoryPreview");
+    applyCategoryColors(preview, gameConfig.category);
+    preview.querySelector(".direction-indicator").hidden = isQuestionMode || !gameConfig.category;
+    if (gameConfig.category)
+        animateDirectionChange(preview, isQuestionMode ? "tr" : gameConfig.direction, isQuestionMode);
+    else
+        delete preview.dataset.direction;
+    preview.querySelector("span").textContent = getCategoryLabel(gameConfig.category);
+    preview.classList.toggle("topic-card", categoryCount > 1 || (!!gameConfig.category && !isLevelSelection(gameConfig.category)));
+    getElement("roomTitle").textContent = gameConfig.category ? (gameConfig.category === "Genel" || categoryCount > 1 || !isLevelSelection(gameConfig.category) ? getCategoryLabel(gameConfig.category) : gameConfig.category + " " + CATEGORY_DESCRIPTIONS[gameConfig.category]) : "Bir kategori seç";
+    const selectionNotice = gameConfig.category && session.roomState.selectedBy && isFull ? `Son seçimi ${session.roomState.selectedBy} yaptı. ` : "";
+    getElement("roomDescription").textContent = !isFull ? (session.roomState.departedPlayerName ? session.roomState.departedPlayerName + " odadan ayrıldı. " : "") + "Daveti gönder; arkadaşın gelince başlarsınız." : !gameConfig.category ? (session.roomState.mode === "online" || session.roomState.mode === "random" ? "Kategoriyi ikiniz de seçebilirsiniz." : "Aşağıdan kategoriye bas, sonra başlat.") : isOwner ? selectionNotice + "Hazırsanız başlat." : selectionNotice + `Oyunu ${session.roomState.playerNames[0]} başlatacak.`;
+    getElement("durationSelect").value = gameConfig.durationSeconds;
+    getElement("requireArticle").checked = gameConfig.requireArticle;
+    getElement("articleRequirementOption").hidden = isQuestionMode || gameConfig.direction === "de";
+    getElement("roomDirections").hidden = isQuestionMode;
+    getElement("clearCategoriesButton").hidden = !gameConfig.category;
+    getElement("startButton").hidden = !isOwner;
+    getElement("startButton").disabled = !gameConfig.category || !isFull;
 }
-function lobby(t,code,p){
-  show("lobby");
-  $("lobT").textContent=t;
-  $("lobCode").textContent=code;
-  $("lobP").textContent=p
+function lobby(title, code, description) {
+    showScreen("connectionScreen");
+    getElement("connectionTitle").textContent = title;
+    getElement("connectionCode").textContent = code;
+    getElement("connectionDescription").textContent = description;
 }
-
-export { cokYazi, renderRoom, lobby, bindLobby };
+export { getSelectionHint, renderRoomScreen, lobby, bindRoomScreen };

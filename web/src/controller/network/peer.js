@@ -1,176 +1,210 @@
-import { kitap } from "./loader.js";
-import { ask, gitti } from "../../view/ui/components/dialogs.js";
-import { hat } from "./relay.js";
-import { denet, voice } from "../audio/voice.js";
-import { sesHat } from "../audio/relay.js";
-import { $, screenState } from "../../view/ui/renderer.js";
+import { loadExternalScript } from "./loader.js";
+import { joinDialog, showOpponentDisconnectedDialog } from "../../view/ui/components/dialogs.js";
+import { messageRelay } from "./relay.js";
+import { microphoneMonitor, voiceChat } from "../audio/voice.js";
+import { audioRelay } from "../audio/relay.js";
+import { getElement, screenState } from "../../view/ui/renderer.js";
 import { goHome } from "../game/game-controller.js";
-import { chat } from "../session/chat-controller.js";
-import { toast } from "../../view/ui/components/notifications.js";
+import { chatController } from "../session/chat-controller.js";
+import { showNotification } from "../../view/ui/components/notifications.js";
 import { session } from "../session/runtime.js";
-import { renderEnd } from "../../view/ui/screens/results.js";
+import { renderResultsScreen } from "../../view/ui/screens/results.js";
 import { stopClock } from "../game/timer-controller.js";
-import { ear } from "../audio/recognition.js";
-import { openPick } from "../../view/ui/screens/selection.js";
+import { speechRecognition } from "../audio/recognition.js";
+import { openMatchmakingScreen } from "../../view/ui/screens/selection.js";
 import { showRoom } from "../session/room-controller.js";
-
-const full=c=>{
-  if(c.open)c.send({t:"full"});
-  setTimeout(()=>c.close(),500)
+import { adaptConnection } from './protocol.js';
+const rejectFullRoom = channel => {
+    if (channel.open)
+        channel.send({ type: "full" });
+    setTimeout(() => channel.close(), 500);
 };
-const net={
-  role:null,
-  peer:null,
-  conn:null,
-  name:"",
-  code:"",
-  mic:null,
-  calls:[],
-  send(m){
-    const c=this.conn;
-    if(!c||!c.open)return;
-    // Yedek hatta saat saniyede 4 kez gider, soru ya da sıra değişince hemen
-    if(c.yavas&&m.t==="state"){
-      const s=m.s,k=[s.phase,s.qid,s.turn,!!s.cover,s.score].join(),n=Date.now();
-      if(k===c.sonK&&n-c.sonT<250)return;
-      c.sonK=k;
-      c.sonT=n
-    }
-    c.send(m);
-  },
-  async load(){
-    if(window.Peer)return;
-    await kitap("peerjs@1.5.4/dist/peerjs.min.js");
-  },
-  close(){
-    const p=this.peer;
-    this.role=this.peer=this.conn=null;
-    this.hang();
-    ask.close();
-    hat.sus();
-    if(p)p.destroy();
-  },
-  // Bütün ses bağlantılarını kapatır, mikrofonu bırakır
-  hang(){
-    this.calls.forEach(c=>c.close());
-    this.calls=[];
-    if(this.mic)this.mic.getTracks().forEach(t=>t.stop());
-    this.mic=null;
-    denet.kapat();
-    sesHat.kapat();
-    $("rival").srcObject=null;
-  },
-  err(e){
-    goHome({"peer-unavailable":"Bu kodla açık bir oda yok. Kodu kontrol et.","unavailable-id":"Oda kodu dolu çıktı, tekrar dene."}[e&&e.type]||"Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.");
-  },
-  // Rakibin interneti koparsa ya da telefonu kapanırsa "close" gelmeyebilir: 12 saniye ses çıkmazsa ayrıldı say
-  nabiz(c){
-    let miss=-1,last=Date.now();
-    c.on("data",d=>{if(d&&d.t==="ping")miss=0;else if(miss>0)miss=0});
-    const t=setInterval(()=>{
-      if(this.conn!==c)return clearInterval(t);
-      const n=Date.now();
-      if(n-last>5000&&miss>0)miss=0;
-      last=n; // bu cihaz uyumuşsa rakibi suçlama
-      if(c.open)c.send({t:"ping"});
-      if(miss>=0&&++miss>6){
-        clearInterval(t);
-        c.close();
-        if(this.conn===c)c.emit("close")
-      }
-    },2000);
-  },
-  wire(c){
-    this.conn=c;
-    ask.close();
-    this.nabiz(c);
-    chat.sifir();
-    setTimeout(()=>{if(this.conn===c)this.send({t:"sohbet"})},1000);
-    if(c.yavas){
-      c.on("data",m=>{if(m&&m.t==="ses"&&this.conn===c)sesHat.al(m)});
-      if(sesHat.var())sesHat.kur();else setTimeout(()=>{
-        if(this.conn===c&&(voice.hear||voice.talk))toast("Bu tarayıcıda rakiple sesli konuşma çalışmıyor. Chrome ya da Edge ile dene.")
-      },1500);
-    }
-    c.on("close",()=>{
-      if(this.conn!==c)return;
-      const who=(session.Rm&&session.Rm.names[1-session.me])||(session.S&&session.S.names[1-session.me])||"Rakibin";
-      if(session.Rm&&session.Rm.mode==="random"){
-        if(session.S&&session.S.phase==="end"){
-          session.run++;
-          this.close();
-          session.Rm.gone=who;
-          renderEnd();
-          gitti(who,"Rövanş için yeni bir rakip bulabilirsin.");
-          return
+const connection = {
+    role: null,
+    peer: null,
+    channel: null,
+    name: "",
+    code: "",
+    microphoneStream: null,
+    mediaCalls: [],
+    send(message) {
+        const channel = this.channel;
+        if (!channel || !channel.open)
+            return;
+        // Throttle fallback timer snapshots to four per second; send question and turn changes immediately.
+        if (channel.isRelayed && message.type === "state") {
+            const gameState = message.gameState, stateSignature = [gameState.phase, gameState.questionId, gameState.activePlayerIndex, !!gameState.answerReveal, gameState.scores].join(), currentTime = Date.now();
+            if (stateSignature === channel.lastStateSignature && currentTime - channel.lastStateSentAt < 250)
+                return;
+            channel.lastStateSignature = stateSignature;
+            channel.lastStateSentAt = currentTime;
         }
-        session.run++;
-        stopClock();
-        ear.stop();
-        this.close();
-        session.S=null;
-        session.Rm=null;
-        screenState.shownPhase="";
-        screenState.shownQ=-1;
-        openPick();
-        gitti(who,"Maç yarıda kaldı. Yeni bir rakip arayabilirsin.");
-        return;
-      }
-      if(this.role!=="host"||!session.Rm){
-        const vardi=!!session.Rm,m=vardi?who+" ayrıldı, oda kapandı.":"Oda kapandı.";
-        goHome(m);
-        if(vardi)gitti(who,"Oda kapandı. Yeni bir oda kurabilirsin.");else toast(m);
-        return
-      }
-      this.conn=null;
-      this.hang();
-      session.run++;
-      session.Rm.names[1]=null;
-      session.Rm.by=null;
-      session.Rm.left=who;
-      session.Rm.wins=[0,0];
-      showRoom();
-      gitti(who,"Oda açık duruyor, aynı kodla tekrar girebilir.");
-    })
-  },
-  onCall(k){
-    if(k.metadata&&k.metadata.k==="cam")return k.close(); // kamera yok; eski sürümden gelebilir
-    k.answer();
-    this.calls.push(k);
-    k.on("stream",s=>{
-      const a=$("rival");
-      a.srcObject=s;
-      a.muted=!voice.hear;
-      a.play().catch(()=>{});
-    });
-  }
+        channel.send(message);
+    },
+    async load() {
+        if (window.Peer)
+            return;
+        await loadExternalScript("peerjs@1.5.4/dist/peerjs.min.js");
+    },
+    close() {
+        const peer = this.peer;
+        this.role = this.peer = this.channel = null;
+        this.closeAudioConnections();
+        joinDialog.close();
+        messageRelay.reset();
+        if (peer)
+            peer.destroy();
+    },
+    // Close all media calls and release microphone tracks.
+    closeAudioConnections() {
+        this.mediaCalls.forEach(channel => channel.close());
+        this.mediaCalls = [];
+        if (this.microphoneStream)
+            this.microphoneStream.getTracks().forEach(track => track.stop());
+        this.microphoneStream = null;
+        microphoneMonitor.stopMonitoring();
+        audioRelay.closeAudioRelay();
+        getElement("opponentAudio").srcObject = null;
+    },
+    handleConnectionError(error) {
+        goHome({ "peer-unavailable": "Bu kodla açık bir oda yok. Kodu kontrol et.", "unavailable-id": "Oda kodu dolu çıktı, tekrar dene." }[error && error.type] || "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.");
+    },
+    // Transport close events may not arrive after a network interruption; use a heartbeat timeout.
+    monitorHeartbeat(channel) {
+        let miss = -1, last = Date.now();
+        channel.on("data", message => { if (message && message.type === "ping")
+            miss = 0;
+        else if (miss > 0)
+            miss = 0; });
+        const intervalId = setInterval(() => {
+            if (this.channel !== channel)
+                return clearInterval(intervalId);
+            const currentTime = Date.now();
+            if (currentTime - last > 5000 && miss > 0)
+                miss = 0;
+            last = currentTime; // Do not blame the opponent when the local device has just resumed from sleep.
+            if (channel.open)
+                channel.send({ type: "ping" });
+            if (miss >= 0 && ++miss > 6) {
+                clearInterval(intervalId);
+                channel.close();
+                if (this.channel === channel)
+                    channel.emit("close");
+            }
+        }, 2000);
+    },
+    attachConnection(channel) {
+        adaptConnection(channel);
+        this.channel = channel;
+        joinDialog.close();
+        this.monitorHeartbeat(channel);
+        chatController.resetChat();
+        setTimeout(() => { if (this.channel === channel)
+            this.send({ type: "chatCapability" }); }, 1000);
+        if (channel.isRelayed) {
+            channel.on("data", message => { if (message && message.type === "audio" && this.channel === channel)
+                audioRelay.receiveAudioPacket(message); });
+            if (audioRelay.isSupported())
+                audioRelay.initializePlayback();
+            else
+                setTimeout(() => {
+                    if (this.channel === channel && (voiceChat.canHearOpponent || voiceChat.shouldTransmitAudio))
+                        showNotification("Bu tarayıcıda rakiple sesli konuşma çalışmıyor. Chrome ya da Edge ile dene.");
+                }, 1500);
+        }
+        channel.on("close", () => {
+            if (this.channel !== channel)
+                return;
+            const opponentName = (session.roomState && session.roomState.playerNames[1 - session.localPlayerIndex]) || (session.gameState && session.gameState.playerNames[1 - session.localPlayerIndex]) || "Rakibin";
+            if (session.roomState && session.roomState.mode === "random") {
+                if (session.gameState && session.gameState.phase === "ended") {
+                    session.startGeneration++;
+                    this.close();
+                    session.roomState.disconnectedPlayerName = opponentName;
+                    renderResultsScreen();
+                    showOpponentDisconnectedDialog(opponentName, "Rövanş için yeni bir rakip bulabilirsin.");
+                    return;
+                }
+                session.startGeneration++;
+                stopClock();
+                speechRecognition.stop();
+                this.close();
+                session.gameState = null;
+                session.roomState = null;
+                screenState.renderedPhase = "";
+                screenState.renderedQuestionId = -1;
+                openMatchmakingScreen();
+                showOpponentDisconnectedDialog(opponentName, "Maç yarıda kaldı. Yeni bir rakip arayabilirsin.");
+                return;
+            }
+            if (this.role !== "host" || !session.roomState) {
+                const hadRoom = !!session.roomState, message = hadRoom ? opponentName + " ayrıldı, oda kapandı." : "Oda kapandı.";
+                goHome(message);
+                if (hadRoom)
+                    showOpponentDisconnectedDialog(opponentName, "Oda kapandı. Yeni bir oda kurabilirsin.");
+                else
+                    showNotification(message);
+                return;
+            }
+            this.channel = null;
+            this.closeAudioConnections();
+            session.startGeneration++;
+            session.roomState.playerNames[1] = null;
+            session.roomState.selectedBy = null;
+            session.roomState.departedPlayerName = opponentName;
+            session.roomState.wins = [0, 0];
+            showRoom();
+            showOpponentDisconnectedDialog(opponentName, "Oda açık duruyor, aynı kodla tekrar girebilir.");
+        });
+    },
+    handleMediaCall(call) {
+        if (call.metadata && call.metadata.k === "cam")
+            return call.close(); // Reject camera calls from older versions; this application has no camera feature.
+        call.answer();
+        this.mediaCalls.push(call);
+        call.on("stream", stream => {
+            const audioElement = getElement("opponentAudio");
+            audioElement.srcObject = stream;
+            audioElement.muted = !voiceChat.canHearOpponent;
+            audioElement.play().catch(() => { });
+        });
+    }
 };
-// Önce doğrudan bağlanmayı dener; 3 saniyede olmazsa yedek hattı da açar, hangisi önce açılırsa onu verir
-function bagla(a,cb){
-  let bitti=false,h=null;
-  const x=net.peer.connect(a,{reliable:true});
-  const ok=c=>{
-    if(bitti)return c.close();
-    bitti=true;
-    clearTimeout(t);
-    if(c!==x&&x)x.close();else if(h&&c!==h)h.close();
-    cb(c)
-  };
-  const yedek=()=>{
-    if(bitti||h)return;
-    h=hat.ac(a,net.peer.id||"");
-    h.on("open",()=>ok(h))
-  },t=setTimeout(yedek,3000);
-  if(x)x.on("open",()=>ok(x));
-  return {yedek,close(){
-    if(bitti)return;
-    bitti=true;
-    clearTimeout(t);
-    if(x)x.close();
-    if(h)h.close()
-  }};
+// Try the direct connection first, then race the fallback after three seconds.
+function establishConnection(peerId, onConnected) {
+    let hasConnected = false, relayChannel = null;
+    const directChannel = adaptConnection(connection.peer.connect(peerId, { reliable: true }));
+    const acceptChannel = channel => {
+        if (hasConnected)
+            return channel.close();
+        hasConnected = true;
+        clearTimeout(intervalId);
+        if (channel !== directChannel && directChannel)
+            directChannel.close();
+        else if (relayChannel && channel !== relayChannel)
+            relayChannel.close();
+        onConnected(channel);
+    };
+    const tryRelay = () => {
+        if (hasConnected || relayChannel)
+            return;
+        relayChannel = adaptConnection(messageRelay.openConnection(peerId, connection.peer.id || ""));
+        relayChannel.on("open", () => acceptChannel(relayChannel));
+    }, intervalId = setTimeout(tryRelay, 3000);
+    if (directChannel)
+        directChannel.on("open", () => acceptChannel(directChannel));
+    return { tryRelay, close() {
+            if (hasConnected)
+                return;
+            hasConnected = true;
+            clearTimeout(intervalId);
+            if (directChannel)
+                directChannel.close();
+            if (relayChannel)
+                relayChannel.close();
+        } };
 }
-// Bekleyenin sunucuyla bağı koparsa (sekme arkada kalınca olabiliyor) kendiliğinden yeniden bağlan
-const diri=p=>p.on("disconnected",()=>setTimeout(()=>{if(net.peer===p&&p.disconnected&&!p.destroyed)p.reconnect()},1500));
-
-export { full, net, bagla, diri };
+// Reconnect a waiting peer after signaling disconnects, including background-tab interruptions.
+const enablePeerReconnect = peer => peer.on("disconnected", () => setTimeout(() => { if (connection.peer === peer && peer.disconnected && !peer.destroyed)
+    peer.reconnect(); }, 1500));
+export { rejectFullRoom, connection, establishConnection, enablePeerReconnect };

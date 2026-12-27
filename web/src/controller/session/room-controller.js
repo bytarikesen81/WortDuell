@@ -1,130 +1,170 @@
 import { session } from "./runtime.js";
 import { createRoom } from "../../model/session/room.js";
 import { stopClock } from "../game/timer-controller.js";
-import { screenState, $ } from "../../view/ui/renderer.js";
-import { ear, PHONE } from "../audio/recognition.js";
-import { renderRoom, lobby } from "../../view/ui/screens/lobby.js";
-import { net, diri, full, bagla } from "../network/peer.js";
-import { voice } from "../audio/voice.js";
-import { degis } from "../../model/vocab/categories.js";
-import { fromGuest, fromHost } from "./match-controller.js";
-import { nick } from "../../model/session/player.js";
-import { toast } from "../../view/ui/components/notifications.js";
-import { hat } from "../network/relay.js";
-import { live } from "../network/presence.js";
+import { screenState, getElement } from "../../view/ui/renderer.js";
+import { speechRecognition, IS_MOBILE_DEVICE } from "../audio/recognition.js";
+import { renderRoomScreen, lobby } from "../../view/ui/screens/lobby.js";
+import { connection, enablePeerReconnect, rejectFullRoom, establishConnection } from "../network/peer.js";
+import { voiceChat } from "../audio/voice.js";
+import { toggleCategory } from "../../model/vocab/categories.js";
+import { handleGuestMessage, handleHostMessage } from "./match-controller.js";
+import { sanitizePlayerName } from "../../model/session/player.js";
+import { showNotification } from "../../view/ui/components/notifications.js";
+import { messageRelay } from "../network/relay.js";
+import { presence } from "../network/presence.js";
 import { goHome } from "../game/game-controller.js";
-
-function openRoom(names,mode,code){
-  session.Rm=createRoom(names,mode,code,session.want);
-  session.want={lv:null,dir:"de"};
-  showRoom();
+import { adaptConnection } from '../network/protocol.js';
+function openRoom(playerNames, mode, code) {
+    session.roomState = createRoom(playerNames, mode, code, session.requestedConfig);
+    session.requestedConfig = { category: null, direction: "de" };
+    showRoom();
 }
-function showRoom(){
-  stopClock();
-  session.S=null;
-  screenState.shownPhase="";
-  screenState.shownQ=-1;
-  if(location.protocol!=="file:")ear.stop();else ear.mute();
-  renderRoom();
-  if(net.role==="host")net.send({t:"room",r:session.Rm});
-  if(PHONE)voice.sync();
+function showRoom() {
+    stopClock();
+    session.gameState = null;
+    screenState.renderedPhase = "";
+    screenState.renderedQuestionId = -1;
+    if (location.protocol !== "file:")
+        speechRecognition.stop();
+    else
+        speechRecognition.pauseRecognition();
+    renderRoomScreen();
+    if (connection.role === "host")
+        connection.send({ type: "room", roomState: session.roomState });
+    if (IS_MOBILE_DEVICE)
+        voiceChat.synchronize();
 }
-// Seviyeyi, yönü, süreyi odadaki iki kişi de değiştirebilir; ayarı oda sahibi tutar
-function setCfg(o,who=0){
-  if(!session.Rm)return;
-  if(session.me===1)return net.send({t:"cfg",o});
-  if(o.tog)o={lv:degis(session.Rm.cfg.lv,o.tog)};
-  // Yön değişince eski yönde seçilenler kalkar
-  if(o.dir&&o.dir!==session.Rm.cfg.dir&&!("lv" in o))o={...o,lv:null};
-  Object.assign(session.Rm.cfg,o);
-  if(net.role==="host"&&"lv" in o)session.Rm.by=o.lv?session.Rm.names[who]:null;
-  renderRoom();
-  if(net.role==="host")net.send({t:"room",r:session.Rm});
+// Both players can change categories, direction, and duration; the host owns the settings.
+function updateRoomConfig(options, playerIndex = 0) {
+    if (!session.roomState)
+        return;
+    if (session.localPlayerIndex === 1)
+        return connection.send({ type: "config", options });
+    if (options.toggleCategory)
+        options = { category: toggleCategory(session.roomState.gameConfig.category, options.toggleCategory) };
+    // Clear category selections when the translation direction changes.
+    if (options.direction && options.direction !== session.roomState.gameConfig.direction && !("category" in options))
+        options = { ...options, category: null };
+    Object.assign(session.roomState.gameConfig, options);
+    if (connection.role === "host" && "category" in options)
+        session.roomState.selectedBy = options.category ? session.roomState.playerNames[playerIndex] : null;
+    renderRoomScreen();
+    if (connection.role === "host")
+        connection.send({ type: "room", roomState: session.roomState });
 }
-const ID=c=>"wortduell-tr-de-"+c;
-const newCode=()=>Array.from({length:5},()=>"ABCDEFGHJKLMNPRSTUVYZ"[Math.random()*21|0]).join("");
-const MIC="Tarayıcı mikrofon izni isterse “İzin ver”e bas. Oyun ondan sonra başlar.";
-async function host(){
-  net.close();
-  voice.hear=voice.talk=true;
-  net.name=$("n3").value.trim()||"Oyuncu 1";
-  net.code=newCode();
-  net.role="host";
-  session.me=0;
-  const code=net.code;
-  lobby("Oda kuruluyor","",ear.on?MIC:"",false);
-  try{await Promise.all([net.load(),ear.warm("de")])}catch(e){return net.err()}
-  if(net.role!=="host"||net.code!==code)return;
-  const p=net.peer=new Peer(ID(code));
-  p.on("open",()=>{if(!session.Rm)openRoom([net.name,null],"online",code)});
-  p.on("error",e=>{if(net.peer===p&&!net.conn&&!session.Rm)net.err(e)});
-  diri(p);
-  p.on("call",k=>net.conn&&k.peer===net.conn.peer?net.onCall(k):k.close());
-  const gelen=c=>{
-    c.on("data",d=>{
-      if(!d||typeof d!=="object")return;
-      if(net.conn===c)return fromGuest(d);
-      if(d.t!=="hi")return;
-      if(net.conn||!session.Rm)return full(c);
-      net.wire(c);
-      session.Rm.names[1]=nick(d.name,"Oyuncu 2");
-      session.Rm.left=null;
-      showRoom();
-      voice.sync();
-      toast(session.Rm.names[1]+" odaya girdi.");
-    });
-  };
-  p.on("connection",gelen);
-  hat.bekle(ID(code),gelen);
+const getRoomPeerId = channel => "wortduell-tr-de-" + channel;
+const createRoomCode = () => Array.from({ length: 5 }, () => "ABCDEFGHJKLMNPRSTUVYZ"[Math.random() * 21 | 0]).join("");
+const MICROPHONE_PERMISSION_MESSAGE = "Tarayıcı mikrofon izni isterse “İzin ver”e bas. Oyun ondan sonra başlar.";
+async function hostRoom() {
+    connection.close();
+    voiceChat.canHearOpponent = voiceChat.shouldTransmitAudio = true;
+    connection.name = getElement("onlinePlayerName").value.trim() || "Oyuncu 1";
+    connection.code = createRoomCode();
+    connection.role = "host";
+    session.localPlayerIndex = 0;
+    const code = connection.code;
+    lobby("Oda kuruluyor", "", speechRecognition.isEnabled ? MICROPHONE_PERMISSION_MESSAGE : "", false);
+    try {
+        await Promise.all([connection.load(), speechRecognition.prepareRecognition("de")]);
+    }
+    catch (error) {
+        return connection.handleConnectionError();
+    }
+    if (connection.role !== "host" || connection.code !== code)
+        return;
+    const peer = connection.peer = new Peer(getRoomPeerId(code));
+    peer.on("open", () => { if (!session.roomState)
+        openRoom([connection.name, null], "online", code); });
+    peer.on("error", error => { if (connection.peer === peer && !connection.channel && !session.roomState)
+        connection.handleConnectionError(error); });
+    enablePeerReconnect(peer);
+    peer.on("call", call => connection.channel && call.peer === connection.channel.peer ? connection.handleMediaCall(call) : call.close());
+    const handleIncomingConnection = channel => {
+        adaptConnection(channel);
+        channel.on("data", message => {
+            if (!message || typeof message !== "object")
+                return;
+            if (connection.channel === channel)
+                return handleGuestMessage(message);
+            if (message.type !== "hello")
+                return;
+            if (connection.channel || !session.roomState)
+                return rejectFullRoom(channel);
+            connection.attachConnection(channel);
+            session.roomState.playerNames[1] = sanitizePlayerName(message.name, "Oyuncu 2");
+            session.roomState.departedPlayerName = null;
+            showRoom();
+            voiceChat.synchronize();
+            showNotification(session.roomState.playerNames[1] + " odaya girdi.");
+        });
+    };
+    peer.on("connection", handleIncomingConnection);
+    messageRelay.listenForConnections(getRoomPeerId(code), handleIncomingConnection);
 }
-async function join(code){
-  net.close();
-  voice.hear=voice.talk=true;
-  net.name=$("n3").value.trim()||"Oyuncu 2";
-  net.role="guest";
-  session.me=1;
-  net.code=code;
-  lobby("Odaya giriliyor",code,ear.on?MIC:"Bağlanıyor…",false);
-  try{await Promise.all([net.load(),ear.warm("de")])}catch(e){return net.err()}
-  if(net.role!=="guest"||net.code!==code)return;
-  const p=net.peer=new Peer();
-  let b=null;
-  const yok=e=>{if(net.peer===p&&!net.conn)net.err(e)},late=setTimeout(yok,20000);
-  // Oda bulunamadıysa kuranın sunucuyla bağı kopmuş olabilir: vazgeçmeden yedek hattan da sor
-  p.on("error",e=>{
-    if(net.peer!==p||net.conn)return;
-    if(b&&e.type==="peer-unavailable"&&live.ok){
-      b.yedek();
-      setTimeout(()=>yok(e),5000)
-    }else yok(e)
-  });
-  p.on("call",k=>net.conn&&k.peer===net.conn.peer?net.onCall(k):k.close());
-  p.on("open",()=>{
-    if(b||net.peer!==p)return;
-    b=bagla(ID(code),c=>{
-      if(net.peer!==p)return c.close();
-      clearTimeout(late);
-      net.wire(c);
-      c.on("data",d=>{
-        if(!d)return;
-        if(d.t==="full"){
-          net.conn=null;
-          goHome("Bu oda dolu.")
+async function joinRoom(code) {
+    connection.close();
+    voiceChat.canHearOpponent = voiceChat.shouldTransmitAudio = true;
+    connection.name = getElement("onlinePlayerName").value.trim() || "Oyuncu 2";
+    connection.role = "guest";
+    session.localPlayerIndex = 1;
+    connection.code = code;
+    lobby("Odaya giriliyor", code, speechRecognition.isEnabled ? MICROPHONE_PERMISSION_MESSAGE : "Bağlanıyor…", false);
+    try {
+        await Promise.all([connection.load(), speechRecognition.prepareRecognition("de")]);
+    }
+    catch (error) {
+        return connection.handleConnectionError();
+    }
+    if (connection.role !== "guest" || connection.code !== code)
+        return;
+    const peer = connection.peer = new Peer();
+    let connectionAttempt = null;
+    const handleUnavailable = error => { if (connection.peer === peer && !connection.channel)
+        connection.handleConnectionError(error); }, timeoutId = setTimeout(handleUnavailable, 20000);
+    // If signaling cannot find the host, also try the fallback before giving up.
+    peer.on("error", error => {
+        if (connection.peer !== peer || connection.channel)
+            return;
+        if (connectionAttempt && error.type === "peer-unavailable" && presence.isConnected) {
+            connectionAttempt.tryRelay();
+            setTimeout(() => handleUnavailable(error), 5000);
         }
-        else fromHost(d);
-      });
-      c.send({t:"hi",name:net.name});
+        else
+            handleUnavailable(error);
     });
-  });
-  diri(p);
+    peer.on("call", call => connection.channel && call.peer === connection.channel.peer ? connection.handleMediaCall(call) : call.close());
+    peer.on("open", () => {
+        if (connectionAttempt || connection.peer !== peer)
+            return;
+        connectionAttempt = establishConnection(getRoomPeerId(code), channel => {
+            if (connection.peer !== peer)
+                return channel.close();
+            clearTimeout(timeoutId);
+            connection.attachConnection(channel);
+            channel.on("data", message => {
+                if (!message)
+                    return;
+                if (message.type === "full") {
+                    connection.channel = null;
+                    goHome("Bu oda dolu.");
+                }
+                else
+                    handleHostMessage(message);
+            });
+            channel.send({ type: "hello", name: connection.name });
+        });
+    });
+    enablePeerReconnect(peer);
 }
-async function copyInvite(){
-  const web=location.protocol.startsWith("http")&&!["localhost","127.0.0.1"].includes(location.hostname);
-  const txt=web?location.origin+location.pathname+"?oda="+net.code:"Wortduell oda kodu: "+net.code;
-  try{
-    await navigator.clipboard.writeText(txt);
-    toast("Davet kopyalandı, arkadaşına gönder.")
-  }catch(e){toast(txt)}
+async function copyInvite() {
+    const isPublicUrl = location.protocol.startsWith("http") && !["localhost", "127.0.0.1"].includes(location.hostname);
+    const inviteText = isPublicUrl ? location.origin + location.pathname + "?oda=" + connection.code : "Wortduell oda kodu: " + connection.code;
+    try {
+        await navigator.clipboard.writeText(inviteText);
+        showNotification("Davet kopyalandı, arkadaşına gönder.");
+    }
+    catch (error) {
+        showNotification(inviteText);
+    }
 }
-
-export { openRoom, showRoom, setCfg, MIC, host, join, copyInvite };
+export { openRoom, showRoom, updateRoomConfig, MICROPHONE_PERMISSION_MESSAGE, hostRoom, joinRoom, copyInvite };

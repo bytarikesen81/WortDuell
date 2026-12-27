@@ -1,8 +1,9 @@
-function scoreAnswer(state) {
-  state.score[state.turn]++;
-  if (state.names.length > 1) state.turn = 1 - state.turn;
+function scoreAnswer(gameState) {
+    gameState.scores[gameState.activePlayerIndex]++;
+    if (gameState.playerNames.length > 1)
+        gameState.activePlayerIndex = 1 - gameState.activePlayerIndex;
 }
-function winner(state) {
-return state.names.length > 1 ? 1 - state.turn : null;
+function getWinnerIndex(gameState) {
+    return gameState.playerNames.length > 1 ? 1 - gameState.activePlayerIndex : null;
 }
-export { scoreAnswer, winner };
+export { scoreAnswer, getWinnerIndex };

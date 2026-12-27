@@ -1,65 +1,71 @@
-import { initialState } from "./state.js";
+import { createInitialGameState } from "./state.js";
 import { advanceClock } from "./timer.js";
-import { pool, shown } from "../vocab/categories.js";
+import { getCategoryPool, getGermanDisplayText } from "../vocab/categories.js";
 import { isGap } from "../vocab/questions.js";
-import { right, pasDedi } from "../validation/validator.js";
+import { validateAnswer, isPassCommand } from "../validation/validator.js";
 import { scoreAnswer } from "./scoring.js";
-
-const shuffle=a=>{
-  for(let i=a.length-1;i>0;i--){
-    const j=Math.random()*(i+1)|0;
-    [a[i],a[j]]=[a[j],a[i]]
-  }
-  return a
-};
-function createEngine(names, mode, cfg) {
-  const S = initialState(names, mode, cfg);
-  let deck = [], cur;
-  function advance(ms) {
-    const action = advanceClock(S,ms);
-    if (action === 'next') next();
-    if (action === 'finish') finish(!!S.cover);
-  }
-  function next(){
-    if(!deck.length)deck=shuffle([...pool(cfg.lv)]);
-    cur=deck.pop();
-    if(cur.q){
-      S.q={dir:"tr",text:cur.q,k:cur.lv,l:cur.lv,tr:isGap(cur.lv)?cur.tr[0]:""};
-      S.qid++;
-      return
+const shuffleDeck = items => {
+    for (let index = items.length - 1; index > 0; index--) {
+        const randomIndex = Math.random() * (index + 1) | 0;
+        [items[index], items[randomIndex]] = [items[randomIndex], items[index]];
     }
-    const dir=cfg.dir==="mix"?(Math.random()<.5?"de":"tr"):cfg.dir;
-    S.q={dir,l:cur.lv,text:dir==="de"?cur.de[0]:cur.tr[0],noun:/^(der|die|das) /.test(cur.de[0])};
-    S.qid++;
-  }
-  function log(ok){
-    S.last={de:shown(cur),tr:cur.tr.join(", ")+(cur.not?` (${cur.not})`:""),ok,who:S.turn};
-  }
-  // Bilinemeyince gösterilen cevap (pas geçince kartta, maç bitince "Son cevap"ta)
-  const cevap=()=>S.q.dir==="de"?cur.tr.slice(0,2).join(", "):cur.q?cur.de.slice(0,3).join(" / "):cur.de.join(" / ");
-  // pas: "pas" sözü geçme sayılsın mı (yazınca hep, sesle yalnızca ayar açıksa)
-  // ses: cevap mikrofondan geldi
-  function submit(who,qid,texts,final,pas,ses){
-    if(!S||S.cover||S.phase!=="play"||who!==S.turn||qid!==S.qid)return;
-    if(texts.some(t=>right(t,cur,S.q.dir,cfg.art,ses))){
-      log(true);
-      scoreAnswer(S);
-      next();
-    }else if(pas!==false&&final&&pasDedi(texts))pass(who,qid);
-  }
-  // Pas: doğru cevap 3 saniye kartta kalır, o sırada süre akmaya devam eder. Sayaçtan ayrıca düşülmez.
-  function pass(who,qid){
-    if(!S||S.cover||S.phase!=="play"||who!==S.turn||qid!==S.qid)return;
-    log(false);
-    S.cover={ms:3000,text:cevap(),sub:cur.q?cur.not||cur.tr[0]:""};
-
-  }
-  function finish(logged){
-    S.time[S.turn]=0;
-    S.ans=cevap();
-    if(!logged)log(false);
-    S.phase="end";
-  }
-  return {state:S, advance, submit, pass};
+    return items;
+};
+function createEngine(playerNames, mode, gameConfig) {
+    const gameState = createInitialGameState(playerNames, mode, gameConfig);
+    let deck = [], currentRecord;
+    function advance(elapsedMs) {
+        const action = advanceClock(gameState, elapsedMs);
+        if (action === 'next')
+            advanceQuestion();
+        if (action === 'finish')
+            finishGame(!!gameState.answerReveal);
+    }
+    function advanceQuestion() {
+        if (!deck.length)
+            deck = shuffleDeck([...getCategoryPool(gameConfig.category)]);
+        currentRecord = deck.pop();
+        if (currentRecord.question) {
+            gameState.question = { direction: "tr", text: currentRecord.question, category: currentRecord.category, sourceCategory: currentRecord.category, turkishAnswers: isGap(currentRecord.category) ? currentRecord.turkishAnswers[0] : "" };
+            gameState.questionId++;
+            return;
+        }
+        const direction = gameConfig.direction === "mix" ? (Math.random() < .5 ? "de" : "tr") : gameConfig.direction;
+        gameState.question = { direction, sourceCategory: currentRecord.category, text: direction === "de" ? currentRecord.germanAnswers[0] : currentRecord.turkishAnswers[0], isNoun: /^(der|die|das) /.test(currentRecord.germanAnswers[0]) };
+        gameState.questionId++;
+    }
+    function recordAnswer(isCorrect) {
+        gameState.lastAnswer = { germanAnswers: getGermanDisplayText(currentRecord), turkishAnswers: currentRecord.turkishAnswers.join(", ") + (currentRecord.note ? ` (${currentRecord.note})` : ""), isCorrect, playerIndex: gameState.activePlayerIndex };
+    }
+    // Answer displayed during a pass reveal or in the final answer summary.
+    const getCorrectAnswer = () => gameState.question.direction === "de" ? currentRecord.turkishAnswers.slice(0, 2).join(", ") : currentRecord.question ? currentRecord.germanAnswers.slice(0, 3).join(" / ") : currentRecord.germanAnswers.join(" / ");
+    // Allow a pass command for typed input, or for speech only when enabled.
+    // Indicate whether the answer originated from speech recognition.
+    function submitAnswer(playerIndex, questionId, answerTexts, isFinal, allowPass, isSpeechInput) {
+        if (!gameState || gameState.answerReveal || gameState.phase !== "playing" || playerIndex !== gameState.activePlayerIndex || questionId !== gameState.questionId)
+            return;
+        if (answerTexts.some(text => validateAnswer(text, currentRecord, gameState.question.direction, gameConfig.requireArticle, isSpeechInput))) {
+            recordAnswer(true);
+            scoreAnswer(gameState);
+            advanceQuestion();
+        }
+        else if (allowPass !== false && isFinal && isPassCommand(answerTexts))
+            passQuestion(playerIndex, questionId);
+    }
+    // Reveal the answer for three seconds while the active clock continues; do not charge an additional penalty.
+    function passQuestion(playerIndex, questionId) {
+        if (!gameState || gameState.answerReveal || gameState.phase !== "playing" || playerIndex !== gameState.activePlayerIndex || questionId !== gameState.questionId)
+            return;
+        recordAnswer(false);
+        gameState.answerReveal = { remainingMs: 3000, text: getCorrectAnswer(), description: currentRecord.question ? currentRecord.note || currentRecord.turkishAnswers[0] : "" };
+    }
+    function finishGame(hasLoggedAnswer) {
+        gameState.remainingTimeMs[gameState.activePlayerIndex] = 0;
+        gameState.finalAnswer = getCorrectAnswer();
+        if (!hasLoggedAnswer)
+            recordAnswer(false);
+        gameState.phase = "ended";
+    }
+    return { state: gameState, advance, submitAnswer, passQuestion };
 }
 export { createEngine };

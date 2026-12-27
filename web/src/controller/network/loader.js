@@ -1,23 +1,23 @@
-import { el } from "../../view/ui/renderer.js";
-
-/* ---------- Online oda (PeerJS) ---------- */
-// Kitaplıklar iki ayrı adresten denenir: biri açılmaz ya da takılırsa öbürüne geçilir
-const kitap=async f=>{
-  for(const u of["https://unpkg.com/","https://cdn.jsdelivr.net/npm/"])
-  try{
-    return await new Promise((ok,no)=>{
-      const s=el("script"),son=g=>()=>{
-        clearTimeout(t);
-        if(g===no)s.remove();
-        g()
-      },t=setTimeout(son(no),7000);
-      s.src=u+f;
-      s.onload=son(ok);
-      s.onerror=son(no);
-      document.head.append(s)
-    })
-  }catch(e){}
-  throw new Error("yok");
+import { createElement } from "../../view/ui/renderer.js";
+/* Load online transport libraries. */
+// Try a second CDN if the first fails or times out.
+const loadExternalScript = async (scriptPath) => {
+    for (const cdnBase of ["https://unpkg.com/", "https://cdn.jsdelivr.net/npm/"])
+        try {
+            return await new Promise((resolve, reject) => {
+                const script = createElement("script"), complete = callback => () => {
+                    clearTimeout(timeoutId);
+                    if (callback === reject)
+                        script.remove();
+                    callback();
+                }, timeoutId = setTimeout(complete(reject), 7000);
+                script.src = cdnBase + scriptPath;
+                script.onload = complete(resolve);
+                script.onerror = complete(reject);
+                document.head.append(script);
+            });
+        }
+        catch (event) { }
+    throw new Error("External script is unavailable");
 };
-
-export { kitap };
+export { loadExternalScript };

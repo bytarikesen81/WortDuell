@@ -1,24 +1,19 @@
-# İlk test • MVC 0.2.0
+# Initial test - MVC 0.2.0
 
-Node.js 24.24.0 üzerinde 17 test geçti. Atlanan veya başarısız Node testi yok. Ham çıktı initial-test.txt içinde.
+The original baseline had 17 passing Node tests. The current refactor has 21 passing tests, including four explicit compatibility tests.
 
-| Denetim | Sonuç |
+| Check | Result |
 |---|---|
-| Tek dosyalı sürüm ile karşılaştırma | Kelimeler, sorular, alternatifler ve kategoriler aynı sırada ve aynı değerlerde |
-| Veri | 1.820 kelime, 1.704 farklı birincil ifade, 311 soru, 15 kategori |
-| Havuzlar | 15 tekli ve 2 karma seçimde birebir eşleşme |
-| Cevap karşılaştırması | 11.853 çağrıda eski ve yeni sürüm aynı sonucu verdi. Gerçek ses kaydı kullanılmadı. |
-| HTTP | Yerel sunucudan HTML, CSS, JS ve JSON indirme başarılı |
-| Oyun | Geri sayım, puan, sıra, pas, eski mesaj, yanlış oyuncu ve süre sonu geçti |
-| Simülasyon | Solo, aynı cihazda düello, rövanş, misafir ayarları, cevap ve sohbet mesajları geçti |
+| Legacy single-file comparison | Words, questions, alternatives, and categories retain order and values |
+| Data | 1,820 words, 1,704 distinct primary expressions, 311 questions, 15 categories |
+| Pools | Exact matches for 15 single-category and 2 mixed-category selections |
+| Answer comparison | Legacy and modular validation returned the same result for the full regression matrix |
+| HTTP | Local server successfully delivered HTML, CSS, JavaScript, and JSON |
+| Game flows | Countdown, score, turns, pass, stale messages, wrong-player messages, and expiration passed |
+| Simulation | Solo play, local duel, rematch, guest configuration, answers, and chat passed |
 
-Özgün sürümden bilinçli davranış değişikliği süre hesaplamasıdır. Önceden 100 ms güncellemenin 90. milisaniyesinde verilen doğru cevapta 100 ms yeni oyuncudan düşebiliyordu. Yeni sürümde ilk oyuncudan 90, diğerinden 10 ms düşer. Süresi bitmiş oyuncunun iki saat güncellemesi arasında gönderdiği geç cevap puan kazandırmaz.
+The intentional behavioral change is clock allocation at a turn boundary: elapsed time is now charged to the player who actually used it. A late answer from an expired player cannot score between timer updates.
 
-Kaynak karşılaştırması aktarım sırasında bir kez yapıldı. Paket içindeki npm test özgün HTML dosyasını gerektirmez.
+## Remaining verification
 
-## Açık kontroller
-
-- Gerçek tarayıcıdaki yerleşim ve tıklama akışı doğrulanmadı. Chromium yürütülebilir dosyası bulunamadı ve ayrı tarayıcı yerel sunucuya erişemedi. tests/e2e/smoke.py bu kontrol için hazırlandı.
-- İki fiziksel cihazda özel oda, otomatik eşleşme, WebRTC, MQTT ve bağlantı kopması denenmeli.
-- Mikrofon izni, Türkçe ve Almanca sesli yanıt, sesli sohbet ve AudioWorklet yedeği denenmeli.
-- Windows başlatıcısı ve GitHub Pages yayını bu ortamda çalıştırılmadı.
+Real online play, two physical devices, WebRTC, MQTT, microphone permissions, speech recognition, voice chat, and AudioWorklet fallback require an environment with those services and devices.

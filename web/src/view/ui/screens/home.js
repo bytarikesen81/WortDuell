@@ -1,63 +1,61 @@
-import { el, $, screenState } from "../renderer.js";
-import { KAT, isLv, isQ, degis, count } from "../../../model/vocab/categories.js";
-import { kart, yon, boya, KONU } from "../components/cards.js";
-import { drawPick, DIR } from "./selection.js";
-
-let setCfg, session, host;
-function bindHome(actions) { ({ setCfg, session, host } = actions); }
-
-// Seviyeler / Konular sekmesi: ana sayfada, odada ve rakip ararken aynı
-function setGrp(g){
-  document.body.dataset.g=g;
-  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===g))
+import { createElement, getElement, screenState } from "../renderer.js";
+import { CATEGORY_NAMES, isLevelSelection, isQuestionSelection, toggleCategory, getPoolDescription } from "../../../model/vocab/categories.js";
+import { createCategoryCard, createDirectionIndicator, applyCategoryColors, TOPIC_CATEGORIES } from "../components/cards.js";
+import { renderMatchmakingScreen, DIRECTION_LABELS } from "./selection.js";
+let updateRoomConfig, session, hostRoom;
+function bindHomeScreen(actions) { ({ updateRoomConfig, session, hostRoom } = actions); }
+// Share level/topic tabs between home, room, and matchmaking screens.
+function setCategoryGroup(group) {
+    document.body.dataset.categoryGroup = group;
+    document.querySelectorAll(".category-tabs button").forEach(button => button.setAttribute("aria-pressed", button.dataset.categoryGroup === group));
 }
-function drawHome(){
-  document.querySelectorAll(".tabs").forEach(p=>[["s","Seviyeler"],["k","Konular"]].forEach(([g,t])=>{
-    const b=el("button");
-    b.type="button";
-    b.dataset.g=g;
-    b.append(el("b",t));
-    b.onclick=()=>setGrp(g);
-    p.append(b)
-  }));
-  setGrp("s");
-  for(const k of KAT){
-    const b=kart(k,isLv(k)?"gs":"gk");
-    b.dataset.k=k;
-    if(!isQ(k))b.prepend(yon());
-    b.onclick=()=>setCfg({tog:k});
-    $("lvs").append(b);
-    const c=b.cloneNode(true);
-    c.onclick=()=>{
-      screenState.pickSet=degis(screenState.pickSet,k);
-      drawPick()
-    };
-    $("pLvs").append(c);
-  }
-  KAT.filter(isLv).flatMap(k=>[[k,"de"],[k,"tr"]]).forEach(([k,d],i)=>{
-    const b=boya(el("button",null,"tile gs"),k);
-    b.type="button";
-    b.style.setProperty("--i",i);
-    b.dataset.d=d;
-    b.setAttribute("aria-label",k+", "+DIR[d]);
-    b.append(el("b",k),yon());
-    b.onclick=()=>{
-      session.want={lv:k,dir:d};
-      host()
-    };
-    $("board").append(b);
-  });
-  [...KONU,null].forEach((k,i)=>{
-    const b=boya(el("button",null,"tile gk t"+(k?"":" w")),k);
-    b.type="button";
-    b.style.setProperty("--i",i);
-    b.append(el("b",k||"Rastgele"),el("small",k?count(k):"Bana sen seç"));
-    b.onclick=()=>{
-      session.want={lv:k||KONU[Math.random()*KONU.length|0],dir:"de"};
-      host()
-    };
-    $("board").append(b);
-  });
-
+function renderHomeScreen() {
+    document.querySelectorAll(".category-tabs").forEach(container => [["levels", "Seviyeler"], ["topics", "Konular"]].forEach(([group, label]) => {
+        const button = createElement("button");
+        button.type = "button";
+        button.dataset.categoryGroup = group;
+        button.append(createElement("b", label));
+        button.onclick = () => setCategoryGroup(group);
+        container.append(button);
+    }));
+    setCategoryGroup("levels");
+    for (const category of CATEGORY_NAMES) {
+        const button = createCategoryCard(category, isLevelSelection(category) ? "level-category" : "topic-category");
+        button.dataset.category = category;
+        if (!isQuestionSelection(category))
+            button.prepend(createDirectionIndicator());
+        button.onclick = () => updateRoomConfig({ toggleCategory: category });
+        getElement("roomCategories").append(button);
+        const card = button.cloneNode(true);
+        card.onclick = () => {
+            screenState.selectedCategories = toggleCategory(screenState.selectedCategories, category);
+            renderMatchmakingScreen();
+        };
+        getElement("matchmakingCategories").append(card);
+    }
+    CATEGORY_NAMES.filter(isLevelSelection).flatMap(category => [[category, "de"], [category, "tr"]]).forEach(([category, direction], index) => {
+        const button = applyCategoryColors(createElement("button", null, "tile level-category"), category);
+        button.type = "button";
+        button.style.setProperty("--animation-index", index);
+        button.dataset.direction = direction;
+        button.setAttribute("aria-label", category + ", " + DIRECTION_LABELS[direction]);
+        button.append(createElement("b", category), createDirectionIndicator());
+        button.onclick = () => {
+            session.requestedConfig = { category: category, direction: direction };
+            hostRoom();
+        };
+        getElement("categoryBoard").append(button);
+    });
+    [...TOPIC_CATEGORIES, null].forEach((category, index) => {
+        const button = applyCategoryColors(createElement("button", null, "tile topic-category topic-card" + (category ? "" : " wildcard")), category);
+        button.type = "button";
+        button.style.setProperty("--animation-index", index);
+        button.append(createElement("b", category || "Rastgele"), createElement("small", category ? getPoolDescription(category) : "Bana sen seç"));
+        button.onclick = () => {
+            session.requestedConfig = { category: category || TOPIC_CATEGORIES[Math.random() * TOPIC_CATEGORIES.length | 0], direction: "de" };
+            hostRoom();
+        };
+        getElement("categoryBoard").append(button);
+    });
 }
-export { setGrp, drawHome, bindHome };
+export { setCategoryGroup, renderHomeScreen, bindHomeScreen };

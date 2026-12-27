@@ -1,18 +1,19 @@
-registerProcessor("paket",class extends AudioWorkletProcessor{
-constructor(){
-  super();
-  this.b=new Float32Array(960);
-  this.n=0
-}
-process(i){
-  const s=i[0][0];
-  if(s)for(let k=0;k<s.length;k++){
-    this.b[this.n++]=s[k];
-    if(this.n===960){
-      this.port.postMessage(this.b.slice());
-      this.n=0
+registerProcessor("paket", class extends AudioWorkletProcessor {
+    constructor() {
+        super();
+        this.packetBuffer = new Float32Array(960);
+        this.sampleCount = 0;
     }
-  }
-  return true
-}
-})
+    process(index) {
+        const value = index[0][0];
+        if (value)
+            for (let key = 0; key < value.length; key++) {
+                this.packetBuffer[this.sampleCount++] = value[key];
+                if (this.sampleCount === 960) {
+                    this.port.postMessage(this.packetBuffer.slice());
+                    this.sampleCount = 0;
+                }
+            }
+        return true;
+    }
+});

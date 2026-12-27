@@ -1,202 +1,233 @@
-import { bip } from "../audio/effects.js";
-import { ear, NOMIC } from "../audio/recognition.js";
-import { mine, session } from "../session/runtime.js";
-import { heard } from "../../view/ui/screens/game.js";
-import { chat } from "../session/chat-controller.js";
-import { $, el, screenState } from "../../view/ui/renderer.js";
-import { ask } from "../../view/ui/components/dialogs.js";
-import { voice } from "../audio/voice.js";
-import { toast } from "../../view/ui/components/notifications.js";
-import { btn, svg } from "../../view/ui/components/buttons.js";
-import { copyInvite, setCfg, openRoom, host, join } from "../session/room-controller.js";
-import { find } from "../network/matchmaking.js";
-import { pickHead, openPick, drawPick } from "../../view/ui/screens/selection.js";
-import { live } from "../network/presence.js";
-import { net } from "../network/peer.js";
-import { goHome, play } from "../game/game-controller.js";
-import { drawHome } from "../../view/ui/screens/home.js";
-import { KAT, isLv } from "../../model/vocab/categories.js";
-import { deneme } from "../audio/microphone.js";
-import { afterGame } from "../session/match-controller.js";
-
-function bindEvents(){
-  for(const e of["pointerdown","keydown"])addEventListener(e,()=>bip.wake(),true);
-  // Ses geldiği halde uzun süre hiçbir şey yazılmadıysa oturum takılmıştır. Almancada yazı normalde 1 saniyede gelir;
-  // üst üste boş kalırsa (yavaş internet olabilir) daha uzun beklenir
-  setInterval(()=>{
-    const r=ear.rec;
-    if(r&&r.ses&&r.continuous&&!ear.test&&mine()&&Date.now()-Math.max(r.ses,ear.duydu)>(r.lang!=="de-DE"?7000:r.soz||ear.bos?4000:2000)){
-      ear.bos=!r.soz;
-      ear.yenile()
+import { audioEffects } from "../audio/effects.js";
+import { speechRecognition, SPEECH_UNAVAILABLE_MESSAGE } from "../audio/recognition.js";
+import { canSubmitAnswer, session } from "../session/runtime.js";
+import { showRecognitionFeedback } from "../../view/ui/screens/game.js";
+import { chatController } from "../session/chat-controller.js";
+import { getElement, createElement, screenState } from "../../view/ui/renderer.js";
+import { joinDialog } from "../../view/ui/components/dialogs.js";
+import { voiceChat } from "../audio/voice.js";
+import { showNotification } from "../../view/ui/components/notifications.js";
+import { renderIconButton, getIconMarkup } from "../../view/ui/components/buttons.js";
+import { copyInvite, updateRoomConfig, openRoom, hostRoom, joinRoom } from "../session/room-controller.js";
+import { matchmaking } from "../network/matchmaking.js";
+import { renderMatchmakingHeading, openMatchmakingScreen, renderMatchmakingScreen } from "../../view/ui/screens/selection.js";
+import { presence } from "../network/presence.js";
+import { connection } from "../network/peer.js";
+import { goHome, startMatch } from "../game/game-controller.js";
+import { renderHomeScreen } from "../../view/ui/screens/home.js";
+import { CATEGORY_NAMES, isLevelSelection } from "../../model/vocab/categories.js";
+import { microphoneTest } from "../audio/microphone.js";
+import { handlePostGameAction } from "../session/match-controller.js";
+import { deserializeVoicePreferences, serializeVoicePreferences } from '../network/protocol.js';
+function bindInputEvents() {
+    for (const event of ["pointerdown", "keydown"])
+        addEventListener(event, () => audioEffects.resumeContext(), true);
+    // Restart stalled recognition after detected speech produces no text; German results normally arrive within one second.
+    // Allow more time after repeated empty results because the connection may be slow.
+    setInterval(() => {
+        const recognizer = speechRecognition.recognizer;
+        if (recognizer && recognizer.lastSoundAt && recognizer.continuous && !speechRecognition.testCallback && canSubmitAnswer() && Date.now() - Math.max(recognizer.lastSoundAt, speechRecognition.lastResultAt) > (recognizer.lang !== "de-DE" ? 7000 : recognizer.hasResult || speechRecognition.hasEmptyResult ? 4000 : 2000)) {
+            speechRecognition.hasEmptyResult = !recognizer.hasResult;
+            speechRecognition.restartSession();
+        }
+    }, 250);
+    speechRecognition.isSupported = speechRecognition.isEnabled = !!speechRecognition.RecognitionConstructor;
+    if (!speechRecognition.isSupported)
+        speechRecognition.errorMessage = SPEECH_UNAVAILABLE_MESSAGE;
+    /* Each player enables spoken pass commands on their own device. */
+    // Start with spoken pass disabled; do not restore the previous preference.
+    try {
+        localStorage.removeItem("wd-pas");
     }
-  },250);
-  ear.can=ear.on=!!ear.R;
-  if(!ear.can)ear.err=NOMIC;
-  /* "Pas" deyince geçme: herkes kendi cihazında açar */
-  // Her açılışta kapalı başlar, seçim hatırlanmaz
-  try{localStorage.removeItem("wd-pas")}catch(e){}
-  document.querySelectorAll(".sayPas").forEach(c=>{
-    c.checked=session.sayPas;
-    c.closest("label").hidden=!ear.can;
-    c.onchange=()=>{
-      session.sayPas=c.checked;
-      document.querySelectorAll(".sayPas").forEach(x=>x.checked=session.sayPas);
-      if(mine()){
-        heard(ear.hint(),ear.on);
-        if(matchMedia("(pointer:fine)").matches&&!chat.yaziyor())$("txt").focus({preventScroll:true})
-      }
-    };
-  });
-  $("bYes").onclick=()=>ask.yes();
-  $("bNo").onclick=()=>ask.no();
-  try{voice.tek=sessionStorage.getItem("wd-tek")==="1"}catch(e){}
-  $("bHear").onclick=()=>{
-    voice.hear=!voice.hear;
-    voice.ui()
-  };
-  $("bTalk").onclick=()=>{
-    voice.talk=!voice.talk;
-    voice.sync();
-    if(voice.talk&&voice.held())toast("Sıra sendeyken mikrofon cevaplarını dinliyor. Sıra rakibe geçince sesin ona gider.")
-  };
-  btn("bChat","yaz","Sohbet",null,true);
-  $("bChat").append(el("i"));
-  chat.ui();
-  $("bChat").onclick=()=>$("chat").hidden?chat.ac():chat.kapat();
-  $("chatP").onclick=()=>chat.ac();
-  $("bChatX").onclick=()=>{
-    chat.kapat();
-    $("bChat").focus()
-  };
-  $("chat").onkeydown=e=>{if(e.key==="Escape"){
-    chat.kapat();
-    $("bChat").focus()
-  }};
-  $("bSus").onclick=()=>{
-    chat.sus=!chat.sus;
-    chat.ui();
-    toast(chat.sus?"Rakibinin mesajları artık gelmeyecek.":"Rakibinin mesajları yine gelecek.")
-  };
-  $("fChat").onsubmit=e=>{
-    e.preventDefault();
-    chat.yolla()
-  };
-  $("bInv").onclick=copyInvite;
-  voice.ui();
-  setInterval(()=>{if(find.on){
-    find.go();
-    if(!$("pick").hidden)pickHead()
-  }},1000);
-  voice.pick={hear:null,talk:null};
-  try{
-    const v=JSON.parse(localStorage.getItem("wd-ses"));
-    if(v)for(const k of["hear","talk"])if(typeof v[k]==="boolean")voice.pick[k]=v[k]
-  }catch(e){}
-  [["fHear","hear","ses"],["fTalk","talk","mik"]].forEach(([f,k,ic])=>{
-    $(f).querySelector("legend").insertAdjacentHTML("afterbegin",svg(ic));
-    const bs=$(f).querySelectorAll("button"),ui=()=>bs.forEach(b=>b.setAttribute("aria-pressed",voice.pick[k]===(b.dataset.v==="1")));
-    bs.forEach(b=>b.onclick=()=>{
-      voice.pick[k]=b.dataset.v==="1";
-      $(f).classList.remove("warn");
-      ui();
-      try{localStorage.setItem("wd-ses",JSON.stringify(voice.pick))}catch(e){}
+    catch (event) { }
+    document.querySelectorAll(".spoken-pass").forEach(code => {
+        code.checked = session.allowSpokenPass;
+        code.closest("label").hidden = !speechRecognition.isSupported;
+        code.onchange = () => {
+            session.allowSpokenPass = code.checked;
+            document.querySelectorAll(".spoken-pass").forEach(element => element.checked = session.allowSpokenPass);
+            if (canSubmitAnswer()) {
+                showRecognitionFeedback(speechRecognition.getInputHint(), speechRecognition.isEnabled);
+                if (matchMedia("(pointer:fine)").matches && !chatController.isComposing())
+                    getElement("answerInput").focus({ preventScroll: true });
+            }
+        };
     });
-    ui();
-  });
-  $("bFind").onclick=openPick;
-  $("bAny").onclick=function f(){
-    if(!find.ready(f))return;
-    const w=live.waiting().sort((a,b)=>a.t-b.t)[0];
-    w?ask.join(w):find.start("*","de")
-  };
-  $("bPickX").onclick=()=>{
-    if(find.on){
-      find.stop();
-      ear.stop();
-      net.close();
-      drawPick()
-    }else goHome()
-  };
-  document.querySelectorAll("#pDirs button").forEach(b=>b.onclick=()=>{
-    if(screenState.pickDir!==b.dataset.d)screenState.pickSet=null;
-    screenState.pickDir=b.dataset.d;
-    drawPick()
-  });
-  $("bSilP").onclick=()=>{
-    screenState.pickSet=null;
-    drawPick()
-  };
-  $("bGo").onclick=()=>{
-    if(screenState.pickSet)find.pick(screenState.pickSet,screenState.pickDir)
-  };
-  addEventListener("pagehide",()=>{
-    live.q=null;
-    live.pub({x:1});
-    if(net.peer)net.peer.destroy()
-  });
-  addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
-  drawHome();
-  document.querySelectorAll("#dirs button").forEach(b=>b.onclick=()=>setCfg({dir:b.dataset.d}));
-  $("sSec").onchange=()=>setCfg({sec:+$("sSec").value});
-  $("art").onchange=()=>setCfg({art:$("art").checked});
-  $("bRnd").onclick=()=>{
-    const o=KAT.filter(k=>k!==session.Rm.cfg.lv&&isLv(k)===(document.body.dataset.g==="s"));
-    setCfg({lv:o[Math.random()*o.length|0]})
-  };
-  $("bSil").onclick=()=>setCfg({lv:null});
-  $("bStart").onclick=()=>{if(session.Rm.cfg.lv&&session.Rm.names.every(Boolean))play()};
-  $("bLocal").onclick=()=>{
-    $("n1").value=$("n1").value||$("n3").value;
-    $("dlg").showModal()
-  };
-  live.ui();
-  live.start();
-  $("bDlg").onclick=()=>$("dlg").close();
-  $("fLocal").onsubmit=e=>{
-    e.preventDefault();
-    $("dlg").close();
-    session.me="both";
-    openRoom([$("n1").value.trim()||"Oyuncu 1",$("n2").value.trim()||"Oyuncu 2"],"local")
-  };
-  $("bSolo").onclick=()=>{
-    session.me="both";
-    openRoom([$("n3").value.trim()||"Sen"],"solo")
-  };
-  $("bHost").onclick=()=>host();
-  $("fOnline").onsubmit=e=>{
-    e.preventDefault();
-    const c=$("code").value.trim().toLocaleUpperCase("en");
-    if(!/^[A-Z]{5}$/.test(c)){
-      $("msg").textContent="Oda kodu 5 harften oluşur.";
-      return
+    getElement("confirmJoinButton").onclick = () => joinDialog.yes();
+    getElement("cancelJoinButton").onclick = () => joinDialog.no();
+    try {
+        voiceChat.usesExclusiveMicrophone = sessionStorage.getItem("wd-tek") === "1";
     }
-    $("msg").textContent="";
-    join(c);
-  };
-  btn("bTry","mik","Mikrofonunu dene");
-  $("bTry").lastChild.className="gen";
-  $("bTry").onclick=()=>deneme.open();
-  $("micDlg").onclose=()=>deneme.close();
-  $("bRoom").onclick=()=>afterGame("room",0);
-  $("bQuit").onclick=$("bLeave").onclick=$("bLogo").onclick=()=>goHome();
-  $("bAgain").onclick=()=>afterGame("again",0);
-  $("bNew").onclick=()=>{
-    net.close();
-    session.S=null;
-    session.Rm=null;
-    screenState.shownPhase="";
-    screenState.shownQ=-1;
-    openPick();
-    find.start(find.k,find.d);
-  };
-  const heroH=()=>document.body.style.setProperty("--hero",document.querySelector(".hero").offsetHeight+document.querySelector("header").offsetHeight+"px");
-  new ResizeObserver(heroH).observe(document.querySelector(".hero"));
-  if(location.protocol==="file:")$("msg").textContent="Mikrofon iznini tekrar tekrar sormaması için oyunu Baslat.bat ile aç.";
-  const oda=new URLSearchParams(location.search).get("oda");
-  if(oda){
-    $("code").value=oda.slice(0,5).toUpperCase();
-    $("invite").textContent="Arkadaşın seni düelloya çağırdı. Adını yaz ve Katıl’a bas.";
-    $("fOnline").scrollIntoView({block:"center"})
-  }
+    catch (event) { }
+    getElement("hearButton").onclick = () => {
+        voiceChat.canHearOpponent = !voiceChat.canHearOpponent;
+        voiceChat.updateControls();
+    };
+    getElement("talkButton").onclick = () => {
+        voiceChat.shouldTransmitAudio = !voiceChat.shouldTransmitAudio;
+        voiceChat.synchronize();
+        if (voiceChat.shouldTransmitAudio && voiceChat.shouldReserveMicrophone())
+            showNotification("Sıra sendeyken mikrofon cevaplarını dinliyor. Sıra rakibe geçince sesin ona gider.");
+    };
+    renderIconButton("chatButton", "chatPanel", "Sohbet", null, true);
+    getElement("chatButton").append(createElement("i"));
+    chatController.updateControls();
+    getElement("chatButton").onclick = () => getElement("chatPanel").hidden ? chatController.openChat() : chatController.closeChat();
+    getElement("chatPreview").onclick = () => chatController.openChat();
+    getElement("closeChatButton").onclick = () => {
+        chatController.closeChat();
+        getElement("chatButton").focus();
+    };
+    getElement("chatPanel").onkeydown = event => {
+        if (event.key === "Escape") {
+            chatController.closeChat();
+            getElement("chatButton").focus();
+        }
+    };
+    getElement("muteChatButton").onclick = () => {
+        chatController.isMuted = !chatController.isMuted;
+        chatController.updateControls();
+        showNotification(chatController.isMuted ? "Rakibinin mesajları artık gelmeyecek." : "Rakibinin mesajları yine gelecek.");
+    };
+    getElement("chatForm").onsubmit = event => {
+        event.preventDefault();
+        chatController.sendMessage();
+    };
+    getElement("inviteButton").onclick = copyInvite;
+    voiceChat.updateControls();
+    setInterval(() => {
+        if (matchmaking.isSearching) {
+            matchmaking.tryMatch();
+            if (!getElement("matchmakingScreen").hidden)
+                renderMatchmakingHeading();
+        }
+    }, 1000);
+    voiceChat.preferences = { canHearOpponent: null, shouldTransmitAudio: null };
+    try {
+        const preferences = deserializeVoicePreferences(JSON.parse(localStorage.getItem("wd-ses")));
+        if (preferences)
+            for (const key of ["canHearOpponent", "shouldTransmitAudio"])
+                if (typeof preferences[key] === "boolean")
+                    voiceChat.preferences[key] = preferences[key];
+    }
+    catch (event) { }
+    [["hearPreference", "canHearOpponent", "speaker"], ["talkPreference", "shouldTransmitAudio", "microphone"]].forEach(([fieldsetId, key, icon]) => {
+        getElement(fieldsetId).querySelector("legend").insertAdjacentHTML("afterbegin", getIconMarkup(icon));
+        const buttons = getElement(fieldsetId).querySelectorAll("button"), updatePreferenceButtons = () => buttons.forEach(button => button.setAttribute("aria-pressed", voiceChat.preferences[key] === (button.dataset.value === "1")));
+        buttons.forEach(button => button.onclick = () => {
+            voiceChat.preferences[key] = button.dataset.value === "1";
+            getElement(fieldsetId).classList.remove("warn");
+            updatePreferenceButtons();
+            try {
+                localStorage.setItem("wd-ses", JSON.stringify(serializeVoicePreferences(voiceChat.preferences)));
+            }
+            catch (event) { }
+        });
+        updatePreferenceButtons();
+    });
+    getElement("findOpponentButton").onclick = openMatchmakingScreen;
+    getElement("anyOpponentButton").onclick = function fieldsetId() {
+        if (!matchmaking.ensureReady(fieldsetId))
+            return;
+        const waitingPlayer = presence.getWaitingPlayers().sort((firstPlayer, button) => firstPlayer.startedAt - button.startedAt)[0];
+        waitingPlayer ? joinDialog.join(waitingPlayer) : matchmaking.start("*", "de");
+    };
+    getElement("cancelMatchmakingButton").onclick = () => {
+        if (matchmaking.isSearching) {
+            matchmaking.stop();
+            speechRecognition.stop();
+            connection.close();
+            renderMatchmakingScreen();
+        }
+        else
+            goHome();
+    };
+    document.querySelectorAll("#matchmakingDirections button").forEach(button => button.onclick = () => {
+        if (screenState.selectedDirection !== button.dataset.direction)
+            screenState.selectedCategories = null;
+        screenState.selectedDirection = button.dataset.direction;
+        renderMatchmakingScreen();
+    });
+    getElement("clearMatchmakingCategoriesButton").onclick = () => {
+        screenState.selectedCategories = null;
+        renderMatchmakingScreen();
+    };
+    getElement("searchButton").onclick = () => {
+        if (screenState.selectedCategories)
+            matchmaking.selectOpponent(screenState.selectedCategories, screenState.selectedDirection);
+    };
+    addEventListener("pagehide", () => {
+        presence.searchCriteria = null;
+        presence.publishPresence({ isLeaving: 1 });
+        if (connection.peer)
+            connection.peer.destroy();
+    });
+    addEventListener("pageshow", event => { if (event.persisted)
+        location.reload(); });
+    renderHomeScreen();
+    document.querySelectorAll("#roomDirections button").forEach(button => button.onclick = () => updateRoomConfig({ direction: button.dataset.direction }));
+    getElement("durationSelect").onchange = () => updateRoomConfig({ durationSeconds: +getElement("durationSelect").value });
+    getElement("requireArticle").onchange = () => updateRoomConfig({ requireArticle: getElement("requireArticle").checked });
+    getElement("randomCategoryButton").onclick = () => {
+        const categories = CATEGORY_NAMES.filter(key => key !== session.roomState.gameConfig.category && isLevelSelection(key) === (document.body.dataset.categoryGroup === "levels"));
+        updateRoomConfig({ category: categories[Math.random() * categories.length | 0] });
+    };
+    getElement("clearCategoriesButton").onclick = () => updateRoomConfig({ category: null });
+    getElement("startButton").onclick = () => { if (session.roomState.gameConfig.category && session.roomState.playerNames.every(Boolean))
+        startMatch(); };
+    getElement("localGameButton").onclick = () => {
+        getElement("firstPlayerName").value = getElement("firstPlayerName").value || getElement("onlinePlayerName").value;
+        getElement("localPlayersDialog").showModal();
+    };
+    presence.updateControls();
+    presence.start();
+    getElement("cancelLocalPlayersButton").onclick = () => getElement("localPlayersDialog").close();
+    getElement("localPlayersForm").onsubmit = event => {
+        event.preventDefault();
+        getElement("localPlayersDialog").close();
+        session.localPlayerIndex = "both";
+        openRoom([getElement("firstPlayerName").value.trim() || "Oyuncu 1", getElement("secondPlayerName").value.trim() || "Oyuncu 2"], "local");
+    };
+    getElement("soloGameButton").onclick = () => {
+        session.localPlayerIndex = "both";
+        openRoom([getElement("onlinePlayerName").value.trim() || "Sen"], "solo");
+    };
+    getElement("hostButton").onclick = () => hostRoom();
+    getElement("onlineForm").onsubmit = event => {
+        event.preventDefault();
+        const code = getElement("roomCode").value.trim().toLocaleUpperCase("en");
+        if (!/^[A-Z]{5}$/.test(code)) {
+            getElement("statusMessage").textContent = "Oda kodu 5 harften oluşur.";
+            return;
+        }
+        getElement("statusMessage").textContent = "";
+        joinRoom(code);
+    };
+    renderIconButton("microphoneTestButton", "microphone", "Mikrofonunu dene");
+    getElement("microphoneTestButton").lastChild.className = "desktop-label";
+    getElement("microphoneTestButton").onclick = () => microphoneTest.open();
+    getElement("microphoneDialog").onclose = () => microphoneTest.close();
+    getElement("categorySelectionButton").onclick = () => handlePostGameAction("room", 0);
+    getElement("quitButton").onclick = getElement("leaveButton").onclick = getElement("logoButton").onclick = () => goHome();
+    getElement("rematchButton").onclick = () => handlePostGameAction("rematch", 0);
+    getElement("newOpponentButton").onclick = () => {
+        connection.close();
+        session.gameState = null;
+        session.roomState = null;
+        screenState.renderedPhase = "";
+        screenState.renderedQuestionId = -1;
+        openMatchmakingScreen();
+        matchmaking.start(matchmaking.category, matchmaking.direction);
+    };
+    const updateHeroHeight = () => document.body.style.setProperty("--hero-height", document.querySelector(".hero").offsetHeight + document.querySelector("header").offsetHeight + "px");
+    new ResizeObserver(updateHeroHeight).observe(document.querySelector(".hero"));
+    if (location.protocol === "file:")
+        getElement("statusMessage").textContent = "Mikrofon iznini tekrar tekrar sormaması için oyunu Baslat.bat ile aç.";
+    const invitedRoomCode = new URLSearchParams(location.search).get("oda");
+    if (invitedRoomCode) {
+        getElement("roomCode").value = invitedRoomCode.slice(0, 5).toUpperCase();
+        getElement("inviteDescription").textContent = "Arkadaşın seni düelloya çağırdı. Adını yaz ve Katıl’a bas.";
+        getElement("onlineForm").scrollIntoView({ block: "center" });
+    }
 }
-export { bindEvents };
+export { bindInputEvents };

@@ -1,207 +1,242 @@
-import { voice, denet } from "./voice.js";
-import { mine, session } from "../session/runtime.js";
-import { norm } from "../../model/validation/normalizer.js";
-import { heard } from "../../view/ui/screens/game.js";
-import { answer } from "../game/answer-controller.js";
-import { pasDedi } from "../../model/validation/validator.js";
-import { toast } from "../../view/ui/components/notifications.js";
-
-/* ---------- Kulak ----------
-Ses tanıma oturumu yeni soruda yeniden başlatılmaz. Dil değişince, tarayıcı oturumu kapatınca ve söz bitince yenilenir:
-Chrome Almancada bir sözü bitmiş sayınca aynı oturum açık görünüp bir daha hiçbir şey yazmıyor (yenile).
-Türkçede bu olmuyor; orada yeni oturum ilk kelimeyi daha çok kaçırdığı için yalnızca takılırsa yenilenir.
-"skip": önceki soruda söylenmiş kelimeler yeni soruya sayılmasın diye atlanan kısım.
-Telefonda rakibe ses gitmiyorsa dinleme yalnızca sıra sendeyken açılır. */
-const PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-const NOMIC="Bu tarayıcıda sesli cevap çalışmıyor. Oyunu Chrome ya da Edge ile aç.";
-const ear={
-  R:window.SpeechRecognition||window.webkitSpeechRecognition,
-  on:false,
-  can:false,
-  rec:null,
-  lang:null,
-  qid:null,
-  seen:{b:0,w:[]},
-  skip:{b:0,w:[]},
-  err:"",
-  wait:null,
-  bad:0,
-  sound:false,
-  test:null,
-  later:0,
-  quiet:0,
-  duydu:0,
-  start(){
-    if(!this.on||!this.lang||this.rec)return;
-    const r=this.rec=new this.R(),t0=Date.now();
-    let got=false,why="";
-    r.lang=this.lang;
-    r.continuous=!PHONE||voice.hep();
-    r.interimResults=true;
-    r.maxAlternatives=5;
-    this.seen={b:0,w:[]};
-    this.skip={b:0,w:[]};
-    r.onstart=()=>{
-      this.ready();
-      if(this.test)this.test("on")
-    };
-    r.onsoundstart=r.onspeechstart=()=>{
-      this.sound=true;
-      r.ses=Date.now();
-      if(this.test)this.test("sound")
-    };
-    r.onresult=e=>{
-      got=this.sound=true;
-      this.bad=0;
-      this.duydu=Date.now();
-      if(this.rec===r&&r.lang===this.lang)this.result(e);
-      r.soz=true;
-      this.bos=false;
-      if(this.rec===r&&r.continuous&&!this.test&&r.lang==="de-DE"&&e.results[e.results.length-1].isFinal)this.yenile();
-    };
-    r.onerror=e=>{
-      why=e.error;
-      // Telefon mikrofonu ikisine birden vermediyse dinlemeyi kapatma, sırayla kullanmaya geç
-      if(voice.cift()&&!r.cut&&mine()&&(why==="audio-capture"||(why==="aborted"&&denet.eksi())))return voice.tekle();
-      if(why==="not-allowed")this.fail("Mikrofon izni kapalı. Adres çubuğunun solundaki simgeden mikrofona izin ver, sayfayı yenile.");
-      else if(why==="audio-capture")this.fail("Mikrofon bulunamadı. Takılı ve açık mı diye bak.");
-      else if(why==="service-not-allowed"||why==="language-not-supported")this.fail(NOMIC);
-      // Başka bir sekme dinlemeye başlayınca tarayıcı bunu keser: sıra bizde değilse ona bırak
-      else if(why==="aborted"&&!r.cut&&!mine()&&!this.test){
-        this.lang=null;
-        this.ready()
-      }
-    };
-    r.onend=()=>{
-      if(this.rec===r)this.rec=null;
-      // Tek kopmada vazgeçme; üst üste olursa söyle
-      if(!r.cut&&!got&&(why==="network"||(why!=="no-speech"&&why!=="aborted"&&Date.now()-t0<1000))&&++this.bad>=4)
-      return this.fail(why==="network"?"Ses tanıma servisine ulaşılamadı. İnterneti kontrol et ya da Chrome veya Edge ile aç.":NOMIC);
-      setTimeout(()=>this.start(),150+this.bad*300);
-    };
-    try{r.start()}catch(e){
-      this.rec=null;
-      this.fail("Mikrofon açılamadı. Sayfayı yenileyip tekrar dene.")
+import { voiceChat, microphoneMonitor } from "./voice.js";
+import { canSubmitAnswer, session } from "../session/runtime.js";
+import { normalizeText } from "../../model/validation/normalizer.js";
+import { showRecognitionFeedback } from "../../view/ui/screens/game.js";
+import { submitPlayerAnswer } from "../game/answer-controller.js";
+import { isPassCommand } from "../../model/validation/validator.js";
+import { showNotification } from "../../view/ui/components/notifications.js";
+/* Reuse the recognition session across questions. Restart after language changes, browser termination, or completed German utterances. Chrome may keep a German session open without producing further results. Turkish sessions are restarted only when stalled because restarting can lose the first word. skippedResults prevents previous utterances from answering a new question. On mobile devices without outgoing audio, listen only during the local turn. */
+const IS_MOBILE_DEVICE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const SPEECH_UNAVAILABLE_MESSAGE = "Bu tarayıcıda sesli cevap çalışmıyor. Oyunu Chrome ya da Edge ile aç.";
+const speechRecognition = {
+    RecognitionConstructor: window.SpeechRecognition || window.webkitSpeechRecognition,
+    isEnabled: false,
+    isSupported: false,
+    recognizer: null,
+    language: null,
+    questionId: null,
+    processedResults: { resultIndex: 0, words: [] },
+    skippedResults: { resultIndex: 0, words: [] },
+    errorMessage: "",
+    onReady: null,
+    failureCount: 0,
+    hasDetectedSound: false,
+    testCallback: null,
+    passTimerId: 0,
+    silenceTimerId: 0,
+    lastResultAt: 0,
+    start() {
+        if (!this.isEnabled || !this.language || this.recognizer)
+            return;
+        const recognizer = this.recognizer = new this.RecognitionConstructor(), startedAt = Date.now();
+        let hasResult = false, errorReason = "";
+        recognizer.lang = this.language;
+        recognizer.continuous = !IS_MOBILE_DEVICE || voiceChat.canListenContinuously();
+        recognizer.interimResults = true;
+        recognizer.maxAlternatives = 5;
+        this.processedResults = { resultIndex: 0, words: [] };
+        this.skippedResults = { resultIndex: 0, words: [] };
+        recognizer.onstart = () => {
+            this.ensureReady();
+            if (this.testCallback)
+                this.testCallback("on");
+        };
+        recognizer.onsoundstart = recognizer.onspeechstart = () => {
+            this.hasDetectedSound = true;
+            recognizer.lastSoundAt = Date.now();
+            if (this.testCallback)
+                this.testCallback("sound");
+        };
+        recognizer.onresult = event => {
+            hasResult = this.hasDetectedSound = true;
+            this.failureCount = 0;
+            this.lastResultAt = Date.now();
+            if (this.recognizer === recognizer && recognizer.lang === this.language)
+                this.result(event);
+            recognizer.hasResult = true;
+            this.hasEmptyResult = false;
+            if (this.recognizer === recognizer && recognizer.continuous && !this.testCallback && recognizer.lang === "de-DE" && event.results[event.results.length - 1].isFinal)
+                this.restartSession();
+        };
+        recognizer.onerror = event => {
+            errorReason = event.error;
+            // If the device cannot share the microphone, alternate capture and recognition instead of disabling recognition.
+            if (voiceChat.hasSharedMicrophone() && !recognizer.isAborted && canSubmitAnswer() && (errorReason === "audio-capture" || (errorReason === "aborted" && microphoneMonitor.hasRepeatedFailures())))
+                return voiceChat.useExclusiveMicrophone();
+            if (errorReason === "not-allowed")
+                this.handleFailure("Mikrofon izni kapalı. Adres çubuğunun solundaki simgeden mikrofona izin ver, sayfayı yenile.");
+            else if (errorReason === "audio-capture")
+                this.handleFailure("Mikrofon bulunamadı. Takılı ve açık mı diye bak.");
+            else if (errorReason === "service-not-allowed" || errorReason === "language-not-supported")
+                this.handleFailure(SPEECH_UNAVAILABLE_MESSAGE);
+            // Another tab may interrupt recognition; yield when it is not the local turn.
+            else if (errorReason === "aborted" && !recognizer.isAborted && !canSubmitAnswer() && !this.testCallback) {
+                this.language = null;
+                this.ensureReady();
+            }
+        };
+        recognizer.onend = () => {
+            if (this.recognizer === recognizer)
+                this.recognizer = null;
+            // Report repeated recognition failures rather than stopping after a single interruption.
+            if (!recognizer.isAborted && !hasResult && (errorReason === "network" || (errorReason !== "no-speech" && errorReason !== "aborted" && Date.now() - startedAt < 1000)) && ++this.failureCount >= 4)
+                return this.handleFailure(errorReason === "network" ? "Ses tanıma servisine ulaşılamadı. İnterneti kontrol et ya da Chrome veya Edge ile aç." : SPEECH_UNAVAILABLE_MESSAGE);
+            setTimeout(() => this.start(), 150 + this.failureCount * 300);
+        };
+        try {
+            recognizer.start();
+        }
+        catch (event) {
+            this.recognizer = null;
+            this.handleFailure("Mikrofon açılamadı. Sayfayı yenileyip tekrar dene.");
+        }
+    },
+    // Start the replacement before aborting the previous session to avoid losing speech.
+    restartSession() {
+        const recognizer = this.recognizer;
+        if (!recognizer || !this.isEnabled || !this.language)
+            return;
+        recognizer.isAborted = true;
+        this.recognizer = null;
+        this.start();
+        recognizer.abort();
+    },
+    abortCurrentSession() {
+        if (this.recognizer) {
+            this.recognizer.isAborted = true;
+            this.recognizer.abort();
+        }
+    },
+    result(event) {
+        // The browser can split and later merge unfinished speech; process interim parts as one utterance.
+        const resultCount = event.results.length, startIndex = Math.min(this.processedResults.resultIndex, event.resultIndex), resultParts = [];
+        let nextResultIndex = startIndex, isFinal = true;
+        for (let index = startIndex; index < resultCount; index++) {
+            const result = event.results[index];
+            if (!result.isFinal)
+                isFinal = false;
+            else if (nextResultIndex === index)
+                nextResultIndex++;
+            resultParts.push([...result].map(value => value.transcript.trim().split(/\s+/).filter(Boolean)));
+        }
+        const getPrimaryWords = parts => parts.flatMap(alternative => alternative[0] || []), normalizeWords = words => words.map(value => normalizeText(value, "de")), primaryWords = getPrimaryWords(resultParts);
+        if (!primaryWords.length)
+            return;
+        // The browser may revise previous words; skip only the unchanged prefix.
+        const normalizedWords = normalizeWords(primaryWords), previousWords = this.skippedResults.resultIndex === startIndex ? this.skippedResults.words : [];
+        let skippedWordCount = 0;
+        while (skippedWordCount < previousWords.length && previousWords[skippedWordCount] === normalizedWords[skippedWordCount])
+            skippedWordCount++;
+        this.processedResults = { resultIndex: nextResultIndex, words: normalizeWords(getPrimaryWords(resultParts.slice(nextResultIndex - startIndex))) };
+        if (this.testCallback)
+            return this.testCallback("text", primaryWords.join(" "));
+        if (this.questionId === null)
+            return;
+        const alternatives = [primaryWords];
+        resultParts.forEach((alternative, resultIndex) => alternative.slice(1).forEach(value => alternatives.push([...getPrimaryWords(resultParts.slice(0, resultIndex)), ...value, ...getPrimaryWords(resultParts.slice(resultIndex + 1))])));
+        // When the primary alternative has no new words, accept alternatives only if their retained prefix matches.
+        const hasNewWords = alternative => normalizedWords.length > skippedWordCount || normalizeWords(alternative).slice(0, skippedWordCount).join(" ") === previousWords.slice(0, skippedWordCount).join(" ");
+        const answerTexts = alternatives.filter(hasNewWords).map(words => words.slice(skippedWordCount).join(" ")).filter(Boolean);
+        if (!answerTexts.length)
+            return;
+        const questionId = this.questionId;
+        clearTimeout(this.silenceTimerId);
+        showRecognitionFeedback("“" + answerTexts[0] + "”", true);
+        clearTimeout(this.passTimerId);
+        submitPlayerAnswer(questionId, answerTexts, isFinal, session.allowSpokenPass, true);
+        // Do not wait for sentence completion after a spoken pass command.
+        if (session.allowSpokenPass && !isFinal && isPassCommand(answerTexts))
+            this.passTimerId = setTimeout(() => { if (this.questionId === questionId)
+                submitPlayerAnswer(questionId, answerTexts, true, true, true); }, 700);
+    },
+    ensureReady() { if (this.onReady)
+        this.onReady(); },
+    handleFailure(message) {
+        this.isEnabled = false;
+        this.errorMessage = message;
+        this.failureCount = 0;
+        this.ensureReady();
+        if (this.testCallback)
+            return this.testCallback("fail", message);
+        showNotification(message);
+        if (canSubmitAnswer())
+            showRecognitionFeedback("Sesli cevap kapalı, cevabını yaz.");
+    },
+    getInputHint() {
+        return this.isEnabled ? "Dinliyorum, söyle" + (session.allowSpokenPass ? ". Geçmek için “weiter” ya da “pas” de" : "") : this.errorMessage ? "Sesli cevap kapalı, cevabını yaz." : "Mikrofon kapalı, cevabını yaz.";
+    },
+    setLanguage(language) {
+        this.language = language;
+        if (!this.recognizer)
+            this.start();
+        else if (this.recognizer.lang !== language)
+            this.abortCurrentSession();
+    },
+    listenForQuestion(language, questionId) {
+        this.questionId = questionId;
+        this.skippedResults = { ...this.processedResults };
+        this.setLanguage(language);
+        // The browser may omit single-syllable words entirely.
+        clearTimeout(this.silenceTimerId);
+        if (this.isEnabled)
+            this.silenceTimerId = setTimeout(() => {
+                if (this.isEnabled && this.questionId === questionId && canSubmitAnswer())
+                    showRecognitionFeedback(this.hasDetectedSound ? "Duyamadıysam bir daha söyle ya da yaz." : "Sesin gelmiyor, mikrofonunu kontrol et ya da yaz.", this.hasDetectedSound);
+            }, this.hasDetectedSound ? 4000 : 6000);
+    },
+    pauseRecognition() {
+        this.questionId = null;
+        clearTimeout(this.passTimerId);
+        clearTimeout(this.silenceTimerId);
+        if (IS_MOBILE_DEVICE && !voiceChat.canListenContinuously()) {
+            this.language = null;
+            this.abortCurrentSession();
+        }
+        else if (this.recognizer && this.recognizer.hasResult && this.language === "de-DE")
+            this.restartSession();
+    },
+    stop() {
+        this.questionId = null;
+        this.language = null;
+        clearTimeout(this.passTimerId);
+        this.abortCurrentSession();
+    },
+    // Request microphone permission before starting the game clock. Continue with typed answers if capture stalls.
+    // Recognition can start later; use the longer timeout only for the initial permission prompt.
+    prepareRecognition(direction) {
+        this.ensureReady();
+        if (!this.isEnabled || (this.recognizer && this.language))
+            return Promise.resolve();
+        return new Promise(resolve => {
+            let timeoutId = 0;
+            const complete = () => {
+                clearTimeout(timeoutId);
+                if (this.onReady === complete)
+                    this.onReady = null;
+                resolve();
+            }, setTimeoutDuration = elapsedMs => {
+                clearTimeout(timeoutId);
+                timeoutId = setTimeout(complete, elapsedMs);
+            };
+            this.onReady = complete;
+            setTimeoutDuration(this.hasRequestedPermission ? 2500 : 8000);
+            this.hasRequestedPermission = true;
+            try {
+                navigator.permissions.query({ name: "microphone" }).then(permission => { if (this.onReady === complete && permission.state !== "prompt")
+                    setTimeoutDuration(2500); }, () => { });
+            }
+            catch (event) { }
+            this.setLanguage(getRecognitionLanguage(direction === "mix" ? "de" : direction));
+        });
+    },
+    // Retry recognition in the next match if it failed during the previous match.
+    enableForMatch() {
+        if (this.isSupported && !this.isEnabled) {
+            this.isEnabled = true;
+            this.errorMessage = "";
+            this.failureCount = 0;
+        }
     }
-  },
-  // Yenisi eskisi kapanmadan açılır ki arada söylenen kaçmasın
-  yenile(){
-    const r=this.rec;
-    if(!r||!this.on||!this.lang)return;
-    r.cut=true;
-    this.rec=null;
-    this.start();
-    r.abort()
-  },
-  cut(){if(this.rec){
-    this.rec.cut=true;
-    this.rec.abort()
-  }},
-  result(e){
-    // Tarayıcı bitmemiş sözü parçalara bölüp sonra birleştirebiliyor: bitmemiş bütün parçalara tek söz gibi bak
-    const n=e.results.length,b=Math.min(this.seen.b,e.resultIndex),part=[];
-    let nb=b,fin=true;
-    for(let i=b;i<n;i++){
-      const x=e.results[i];
-      if(!x.isFinal)fin=false;else if(nb===i)nb++;
-      part.push([...x].map(v=>v.transcript.trim().split(/\s+/).filter(Boolean)))
-    }
-    const tops=p=>p.flatMap(a=>a[0]||[]),duz=w=>w.map(s=>norm(s,"de")),top=tops(part);
-    if(!top.length)return;
-    // Tarayıcı eski sözleri sonradan değiştirebiliyor; yalnızca aynı kalan baş kısmı atla
-    const w=duz(top),old=this.skip.b===b?this.skip.w:[];
-    let drop=0;
-    while(drop<old.length&&old[drop]===w[drop])drop++;
-    this.seen={b:nb,w:duz(tops(part.slice(nb-b)))};
-    if(this.test)return this.test("text",top.join(" "));
-    if(this.qid===null)return;
-    const all=[top];
-    part.forEach((a,j)=>a.slice(1).forEach(v=>all.push([...tops(part.slice(0,j)),...v,...tops(part.slice(j+1))])));
-    // İlk tahminde yeni söz yoksa ötekilere de bak, ama yalnızca eski sözün aynısıyla başlayıp devam edenlere
-    const devam=a=>w.length>drop||duz(a).slice(0,drop).join(" ")===old.slice(0,drop).join(" ");
-    const t=all.filter(devam).map(w=>w.slice(drop).join(" ")).filter(Boolean);
-    if(!t.length)return;
-    const q=this.qid;
-    clearTimeout(this.quiet);
-    heard("“"+t[0]+"”",true);
-    clearTimeout(this.later);
-    answer(q,t,fin,session.sayPas,true);
-    // "pas" dedikten sonra tarayıcının cümleyi bitirmesini bekleme
-    if(session.sayPas&&!fin&&pasDedi(t))this.later=setTimeout(()=>{if(this.qid===q)answer(q,t,true,true,true)},700);
-  },
-  ready(){if(this.wait)this.wait()},
-  fail(m){
-    this.on=false;
-    this.err=m;
-    this.bad=0;
-    this.ready();
-    if(this.test)return this.test("fail",m);
-    toast(m);
-    if(mine())heard("Sesli cevap kapalı, cevabını yaz.");
-  },
-  hint(){
-    return this.on?"Dinliyorum, söyle"+(session.sayPas?". Geçmek için “weiter” ya da “pas” de":""):this.err?"Sesli cevap kapalı, cevabını yaz.":"Mikrofon kapalı, cevabını yaz."
-  },
-  use(lang){
-    this.lang=lang;
-    if(!this.rec)this.start();else if(this.rec.lang!==lang)this.cut()
-  },
-  listen(lang,qid){
-    this.qid=qid;
-    this.skip={...this.seen};
-    this.use(lang);
-    // Tek heceli kelimeyi tarayıcı bazen hiç yazmıyor
-    clearTimeout(this.quiet);
-    if(this.on)this.quiet=setTimeout(()=>{
-      if(this.on&&this.qid===qid&&mine())heard(this.sound?"Duyamadıysam bir daha söyle ya da yaz.":"Sesin gelmiyor, mikrofonunu kontrol et ya da yaz.",this.sound)
-    },this.sound?4000:6000);
-  },
-  mute(){
-    this.qid=null;
-    clearTimeout(this.later);
-    clearTimeout(this.quiet);
-    if(PHONE&&!voice.hep()){
-      this.lang=null;
-      this.cut()
-    }else if(this.rec&&this.rec.soz&&this.lang==="de-DE")this.yenile()
-  },
-  stop(){
-    this.qid=null;
-    this.lang=null;
-    clearTimeout(this.later);
-    this.cut()
-  },
-  // Oyun saati başlamadan izni bir kez al. Mikrofon takılırsa oyun onu beklemez, yazarak oynanır;
-  // sonradan açılırsa dinleme kendiliğinden başlar. Uzun bekleme yalnızca izin ilk kez sorulurken.
-  warm(dir){
-    this.ready();
-    if(!this.on||(this.rec&&this.lang))return Promise.resolve();
-    return new Promise(ok=>{
-      let t=0;
-      const son=()=>{
-        clearTimeout(t);
-        if(this.wait===son)this.wait=null;
-        ok()
-      },en=ms=>{
-        clearTimeout(t);
-        t=setTimeout(son,ms)
-      };
-      this.wait=son;
-      en(this.asked?2500:8000);
-      this.asked=true;
-      try{
-        navigator.permissions.query({name:"microphone"}).then(p=>{if(this.wait===son&&p.state!=="prompt")en(2500)},()=>{})
-      }catch(e){}
-      this.use(langOf(dir==="mix"?"de":dir));
-    });
-  },
-  // Bir maçta mikrofon hata verip kapandıysa sonraki maçta yeniden dene
-  ac(){if(this.can&&!this.on){
-    this.on=true;
-    this.err="";
-    this.bad=0
-  }}
 };
-const langOf=dir=>dir==="de"?"tr-TR":"de-DE";
-
-export { PHONE, NOMIC, ear, langOf };
+const getRecognitionLanguage = direction => direction === "de" ? "tr-TR" : "de-DE";
+export { IS_MOBILE_DEVICE, SPEECH_UNAVAILABLE_MESSAGE, speechRecognition, getRecognitionLanguage };

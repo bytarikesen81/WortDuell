@@ -1,29 +1,33 @@
-let net, chat, session;
-function bindRenderer(actions) { ({ net, chat, session } = actions); }
-
-const $=id=>document.getElementById(id);
-const el=(t,txt,cls)=>{
-  const e=document.createElement(t);
-  if(txt!=null)e.textContent=txt;
-  if(cls)e.className=cls;
-  return e
+let connection, chatController, session;
+function bindRenderer(actions) { ({ connection, chatController, session } = actions); }
+const getElement = elementId => document.getElementById(elementId);
+const createElement = (tagName, text, className) => {
+    const element = document.createElement(tagName);
+    if (text != null)
+        element.textContent = text;
+    if (className)
+        element.className = className;
+    return element;
 };
-/* ---------- Ekran ---------- */
-const SCREENS=["home","pick","lobby","game","end"];
-const seats=()=>document.querySelectorAll("#game .seat");
-function show(id,s=id){
-  const on=!!net.conn;
-  $("bHear").hidden=$("bTalk").hidden=!on||(id!=="game"&&id!=="end");
-  chat.goster(on&&(id==="game"||id==="end"));
-  if(!$(id).hidden&&document.body.dataset.s===s)return;
-  SCREENS.forEach(x=>$(x).hidden=x!==id);
-  document.body.dataset.s=s;
-  $("bYaz").hidden=$("bTry").hidden=id!=="home";
-  $("bQuit").hidden=id==="home"||id==="lobby"||id==="pick";
-  $("bInv").hidden=s!=="room"||!session.Rm||!session.Rm.code;
-  if(s!=="game")delete document.body.dataset.turn;
-  if(id!=="end")delete document.body.dataset.win;
-  scrollTo(0,0);
+/* Screen rendering and visibility. */
+const SCREENS = ["homeScreen", "matchmakingScreen", "connectionScreen", "gameScreen", "resultsScreen"];
+const getPlayerSeats = () => document.querySelectorAll("#gameScreen .seat");
+function showScreen(elementId, screen = elementId) {
+    const isConnected = !!connection.channel;
+    getElement("hearButton").hidden = getElement("talkButton").hidden = !isConnected || (elementId !== "gameScreen" && elementId !== "resultsScreen");
+    chatController.setVisible(isConnected && (elementId === "gameScreen" || elementId === "resultsScreen"));
+    if (!getElement(elementId).hidden && document.body.dataset.screen === screen)
+        return;
+    SCREENS.forEach(screenId => getElement(screenId).hidden = screenId !== elementId);
+    document.body.dataset.screen = screen;
+    getElement("feedbackLink").hidden = getElement("microphoneTestButton").hidden = elementId !== "homeScreen";
+    getElement("quitButton").hidden = elementId === "homeScreen" || elementId === "connectionScreen" || elementId === "matchmakingScreen";
+    getElement("inviteButton").hidden = screen !== "room" || !session.roomState || !session.roomState.code;
+    if (screen !== "gameScreen")
+        delete document.body.dataset.activePlayerIndex;
+    if (elementId !== "resultsScreen")
+        delete document.body.dataset.winningPlayerIndex;
+    scrollTo(0, 0);
 }
-const screenState={shownQ:-1,shownPhase:"",shownN:0,shownLv:null,pickDir:"de",pickSet:null};
-export { $, el, seats, show, screenState, bindRenderer };
+const screenState = { renderedQuestionId: -1, renderedPhase: "", renderedCountdown: 0, renderedCategory: null, selectedDirection: "de", selectedCategories: null };
+export { getElement, createElement, getPlayerSeats, showScreen, screenState, bindRenderer };

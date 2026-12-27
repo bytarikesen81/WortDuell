@@ -1,40 +1,63 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createEngine } from '../../../src/model/game/engine.js';
-import { WORDS } from '../../../src/model/vocab/vocabulary.js';
-import { winner } from '../../../src/model/game/scoring.js';
-const make = (names=['A','B'])=>createEngine(names,names.length===1?'solo':'local',{lv:'A1',dir:'de',sec:30,art:false});
-const correct = s=>WORDS.find(w=>w.de[0]===s.q.text).tr[0];
-test('3 saniyelik geri sayım oyuncunun saatini tüketmez',()=>{
-  const e=make(); e.advance(2999); assert.equal(e.state.q,null);
-  e.advance(1); assert.equal(e.state.qid,1); assert.deepEqual(e.state.time,[30000,30000]);
+import { VOCABULARY_RECORDS } from '../../../src/model/vocab/vocabulary.js';
+import { getWinnerIndex } from '../../../src/model/game/scoring.js';
+const createTestEngine = (playerNames = ['A', 'B']) => createEngine(playerNames, playerNames.length === 1 ? 'solo' : 'local', { category: 'A1', direction: 'de', durationSeconds: 30, requireArticle: false });
+const getCorrectTestAnswer = value => VOCABULARY_RECORDS.find(record => record.germanAnswers[0] === value.question.text).turkishAnswers[0];
+test("The three-second countdown does not consume player time", () => {
+    const engine = createTestEngine();
+    engine.advance(2999);
+    assert.equal(engine.state.question, null);
+    engine.advance(1);
+    assert.equal(engine.state.questionId, 1);
+    assert.deepEqual(engine.state.remainingTimeMs, [30000, 30000]);
 });
-test('Doğru cevap sırayı değiştirir, saatler ayrı kalır',()=>{
-  const e=make(),s=e.state,i=s.turn;
-  e.advance(3000); e.advance(90);
-  e.submit(i,1,[correct(s)],true,true,false); e.advance(10);
-  assert.equal(s.score[i],1); assert.equal(s.turn,1-i);
-  assert.equal(s.time[i],29910); assert.equal(s.time[1-i],29990);
+test("Correct answers switch turns and preserve independent clocks", () => {
+    const engine = createTestEngine(), value = engine.state, index = value.activePlayerIndex;
+    engine.advance(3000);
+    engine.advance(90);
+    engine.submitAnswer(index, 1, [getCorrectTestAnswer(value)], true, true, false);
+    engine.advance(10);
+    assert.equal(value.scores[index], 1);
+    assert.equal(value.activePlayerIndex, 1 - index);
+    assert.equal(value.remainingTimeMs[index], 29910);
+    assert.equal(value.remainingTimeMs[1 - index], 29990);
 });
-test('Eski veya yanlış oyuncuya ait mesaj puan kazandırmaz',()=>{
-  const e=make(),s=e.state; e.advance(3000);
-  for (const [i,id] of [[s.turn,0],[1-s.turn,1]]) e.submit(i,id,[correct(s)],true,true);
-  assert.equal(s.qid,1); assert.deepEqual(s.score,[0,0]);
+test("Stale and out-of-turn messages cannot score", () => {
+    const engine = createTestEngine(), value = engine.state;
+    engine.advance(3000);
+    for (const [index, id] of [[value.activePlayerIndex, 0], [1 - value.activePlayerIndex, 1]])
+        engine.submitAnswer(index, id, [getCorrectTestAnswer(value)], true, true);
+    assert.equal(value.questionId, 1);
+    assert.deepEqual(value.scores, [0, 0]);
 });
-test('Pas üç saniye sürer ve sıra aynı oyuncuda kalır',()=>{
-  const e=make(),s=e.state,i=s.turn;
-  e.advance(3000);e.submit(i,1,['pas'],true,true);
-  e.advance(2999);assert.equal(s.cover.ms,1);
-  e.advance(1);assert.equal(s.cover,null);assert.equal(s.qid,2);
-  assert.equal(s.time[i],27000);assert.equal(s.turn,i);
+test("Pass reveals last three seconds and preserve the active player", () => {
+    const engine = createTestEngine(), value = engine.state, index = value.activePlayerIndex;
+    engine.advance(3000);
+    engine.submitAnswer(index, 1, ['pas'], true, true);
+    engine.advance(2999);
+    assert.equal(value.answerReveal.remainingMs, 1);
+    engine.advance(1);
+    assert.equal(value.answerReveal, null);
+    assert.equal(value.questionId, 2);
+    assert.equal(value.remainingTimeMs[index], 27000);
+    assert.equal(value.activePlayerIndex, index);
 });
-test('Süre bitince cevap kabul edilmez',()=>{
-  const e=make(),s=e.state,i=s.turn;
-  e.advance(3000);e.advance(30000);e.submit(i,1,[correct(s)],true,true);
-  assert.equal(s.phase,'end'); assert.equal(winner(s),1-i);assert.equal(s.score[i],0);
+test("Answers are rejected after time expires", () => {
+    const engine = createTestEngine(), value = engine.state, index = value.activePlayerIndex;
+    engine.advance(3000);
+    engine.advance(30000);
+    engine.submitAnswer(index, 1, [getCorrectTestAnswer(value)], true, true);
+    assert.equal(value.phase, "ended");
+    assert.equal(getWinnerIndex(value), 1 - index);
+    assert.equal(value.scores[index], 0);
 });
-test('Solo modunda puan artar ve sıra oyuncuda kalır',()=>{
-  const e=make(['A']),s=e.state;e.advance(3000);
-  e.submit(0,1,[correct(s)],true,true);
-  assert.equal(s.score[0],1);assert.equal(s.turn,0);assert.equal(winner(s),null);
+test("Solo answers increase the score without switching players", () => {
+    const engine = createTestEngine(['A']), value = engine.state;
+    engine.advance(3000);
+    engine.submitAnswer(0, 1, [getCorrectTestAnswer(value)], true, true);
+    assert.equal(value.scores[0], 1);
+    assert.equal(value.activePlayerIndex, 0);
+    assert.equal(getWinnerIndex(value), null);
 });

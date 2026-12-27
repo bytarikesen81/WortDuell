@@ -1,51 +1,51 @@
-import { isQ, ad, KAT, isLv, parca } from "../../../model/vocab/categories.js";
-import { show, $, el, screenState } from "../renderer.js";
-import { boya, INFO, cevir } from "../components/cards.js";
-import { cokYazi } from "./lobby.js";
-
-let find, live;
-function bindSelection(actions) { ({ find, live } = actions); }
-
-const DIR={de:"DE → TR",tr:"TR → DE",mix:"Karışık"};
-const topicName=(k,d)=>k==="*"?"Fark etmez":isQ(k)?ad(k):ad(k)+", "+DIR[d];
-function openPick(){
-  show("pick");
-  drawPick()
+import { isQuestionSelection, getCategoryLabel, CATEGORY_NAMES, isLevelSelection, splitCategories } from "../../../model/vocab/categories.js";
+import { showScreen, getElement, createElement, screenState } from "../renderer.js";
+import { applyCategoryColors, CATEGORY_DESCRIPTIONS, animateDirectionChange } from "../components/cards.js";
+import { getSelectionHint } from "./lobby.js";
+let matchmaking, presence;
+function bindMatchmakingScreen(actions) { ({ matchmaking, presence } = actions); }
+const DIRECTION_LABELS = { germanAnswers: "DE → TR", turkishAnswers: "TR → DE", mix: "Karışık" };
+const getSelectionDescription = (category, direction) => category === "*" ? "Fark etmez" : isQuestionSelection(category) ? getCategoryLabel(category) : getCategoryLabel(category) + ", " + DIRECTION_LABELS[direction];
+function openMatchmakingScreen() {
+    showScreen("matchmakingScreen");
+    renderMatchmakingScreen();
 }
-function pickHead(){
-  $("pT").textContent=find.busy?find.busy.n+" ile bağlanılıyor":find.on?"Rakip aranıyor":"Hangi kategoride yarışacaksın?";
-  $("pP").textContent=find.on?`Kategori: ${topicName(find.k,find.d)}. ${Math.floor((Date.now()-find.since)/1000)} saniyedir bekliyorsun.`:"Bir ya da birden fazla kategori seç, sonra rakip ara. Bekleyen varsa katılmak isteyip istemediğin sorulur.";
+function renderMatchmakingHeading() {
+    getElement("matchmakingTitle").textContent = matchmaking.pendingConnection ? matchmaking.pendingConnection.name + " ile bağlanılıyor" : matchmaking.isSearching ? "Rakip aranıyor" : "Hangi kategoride yarışacaksın?";
+    getElement("matchmakingDescription").textContent = matchmaking.isSearching ? `Kategori: ${getSelectionDescription(matchmaking.category, matchmaking.direction)}. ${Math.floor((Date.now() - matchmaking.searchStartedAt) / 1000)} saniyedir bekliyorsun.` : "Bir ya da birden fazla kategori seç, sonra rakip ara. Bekleyen varsa katılmak isteyip istemediğin sorulur.";
 }
-function drawPick(){
-  pickHead();
-  const g=new Map();
-  for(const o of live.waiting().sort((a,b)=>a.t-b.t)){
-    const key=o.k+"|"+o.d;
-    g.set(key,[...(g.get(key)||[]),o.n])
-  }
-  const mk=find.on?find.k+"|"+find.d:null;
-  if(mk&&!g.has(mk))g.set(mk,[]);
-  const sig=JSON.stringify([...g])+mk;
-  if($("queue").dataset.sig!==sig){
-    $("queue").dataset.sig=sig;
-    $("queue").textContent="";
-    for(const [key,ns] of g){
-      const n=ns.length;
-      const [k,d]=key.split("|"),me=key===mk,b=boya(el("button",null,"card"+(me?" me":"")+(k==="*"?" w":KAT.includes(k)&&isLv(k)?"":" t")),k);
-      b.append(el("b",k==="*"?"Alle":ad(k)),el("span",k==="*"?"Fark etmez":isQ(k)?INFO[k]||"Karışık sorular":DIR[d]),el("small",me?(n===1?`Sen ve ${ns[0]}`:n?`Sen ve ${n} kişi`:"Sen arıyorsun"):n===1?ns[0]+" bekliyor":`${ns[0]} ve ${n-1} kişi bekliyor`));
-      if(!me)b.onclick=()=>find.pick(k,d);
-      $("queue").append(b);
+function renderMatchmakingScreen() {
+    renderMatchmakingHeading();
+    const groups = new Map();
+    for (const opponent of presence.getWaitingPlayers().sort((items, button) => items.type - button.type)) {
+        const selectionKey = opponent.category + "|" + opponent.direction;
+        groups.set(selectionKey, [...(groups.get(selectionKey) || []), opponent.name]);
     }
-    if(!g.size)$("queue").append(el("p","Şu an bekleyen yok. Bir kategori seç, ilk sen bekle; açtığın herkese burada görünür."));
-  }
-  cevir($("pLvs"),screenState.pickDir);
-  document.querySelectorAll("#pDirs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===screenState.pickDir));
-  document.querySelectorAll("#pLvs button").forEach(b=>b.setAttribute("aria-pressed",parca(screenState.pickSet).includes(b.dataset.k)));
-  const ayni=find.on&&find.k===screenState.pickSet&&(isQ(find.k)||find.d===screenState.pickDir);
-  $("bSilP").hidden=!screenState.pickSet;
-  $("cokP").textContent=cokYazi(screenState.pickSet);
-  $("bGo").disabled=!screenState.pickSet||ayni;
-  $("bGo").textContent=ayni?"Aranıyor":screenState.pickSet?ad(screenState.pickSet)+" ile rakip ara":"Kategori seç, sonra ara";
+    const ownSelectionKey = matchmaking.isSearching ? matchmaking.category + "|" + matchmaking.direction : null;
+    if (ownSelectionKey && !groups.has(ownSelectionKey))
+        groups.set(ownSelectionKey, []);
+    const signature = JSON.stringify([...groups]) + ownSelectionKey;
+    if (getElement("waitingPlayers").dataset.signature !== signature) {
+        getElement("waitingPlayers").dataset.signature = signature;
+        getElement("waitingPlayers").textContent = "";
+        for (const [selectionKey, playerNames] of groups) {
+            const playerCount = playerNames.length;
+            const [category, direction] = selectionKey.split("|"), isOwnSearch = selectionKey === ownSelectionKey, button = applyCategoryColors(createElement("button", null, "card" + (isOwnSearch ? " own-search" : "") + (category === "*" ? " wildcard" : CATEGORY_NAMES.includes(category) && isLevelSelection(category) ? "" : " topic-card")), category);
+            button.append(createElement("b", category === "*" ? "Alle" : getCategoryLabel(category)), createElement("span", category === "*" ? "Fark etmez" : isQuestionSelection(category) ? CATEGORY_DESCRIPTIONS[category] || "Karışık sorular" : DIRECTION_LABELS[direction]), createElement("small", isOwnSearch ? (playerCount === 1 ? `Sen ve ${playerNames[0]}` : playerCount ? `Sen ve ${playerCount} kişi` : "Sen arıyorsun") : playerCount === 1 ? playerNames[0] + " bekliyor" : `${playerNames[0]} ve ${playerCount - 1} kişi bekliyor`));
+            if (!isOwnSearch)
+                button.onclick = () => matchmaking.selectOpponent(category, direction);
+            getElement("waitingPlayers").append(button);
+        }
+        if (!groups.size)
+            getElement("waitingPlayers").append(createElement("p", "Şu an bekleyen yok. Bir kategori seç, ilk sen bekle; açtığın herkese burada görünür."));
+    }
+    animateDirectionChange(getElement("matchmakingCategories"), screenState.selectedDirection);
+    document.querySelectorAll("#matchmakingDirections button").forEach(button => button.setAttribute("aria-pressed", button.dataset.direction === screenState.selectedDirection));
+    document.querySelectorAll("#matchmakingCategories button").forEach(button => button.setAttribute("aria-pressed", splitCategories(screenState.selectedCategories).includes(button.dataset.category)));
+    const isCurrentSearch = matchmaking.isSearching && matchmaking.category === screenState.selectedCategories && (isQuestionSelection(matchmaking.category) || matchmaking.direction === screenState.selectedDirection);
+    getElement("clearMatchmakingCategoriesButton").hidden = !screenState.selectedCategories;
+    getElement("matchmakingSelectionHint").textContent = getSelectionHint(screenState.selectedCategories);
+    getElement("searchButton").disabled = !screenState.selectedCategories || isCurrentSearch;
+    getElement("searchButton").textContent = isCurrentSearch ? "Aranıyor" : screenState.selectedCategories ? getCategoryLabel(screenState.selectedCategories) + " ile rakip ara" : "Kategori seç, sonra ara";
 }
-
-export { DIR, topicName, openPick, pickHead, drawPick, bindSelection };
+export { DIRECTION_LABELS, getSelectionDescription, openMatchmakingScreen, renderMatchmakingHeading, renderMatchmakingScreen, bindMatchmakingScreen };

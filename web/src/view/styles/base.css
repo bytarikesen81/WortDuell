@@ -1,10 +1,10 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;min-height:100dvh;background:var(--gelb);color:var(--ink);font:500 16px/1.45 "Onest",system-ui,sans-serif;display:flex;flex-direction:column;transition:background-color .4s;overflow-x:hidden}
+body{margin:0;min-height:100dvh;background:var(--yellow);color:var(--ink);font:500 16px/1.45 "Onest",system-ui,sans-serif;display:flex;flex-direction:column;transition:background-color .4s;overflow-x:hidden}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3{font-family:var(--display-font);letter-spacing:-.02em;text-wrap:balance}
 p{text-wrap:pretty}
 button,input,select{font:inherit;color:var(--ink);border:0}
 button{cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-input:focus-visible,select:focus-visible{outline-color:var(--blau);outline-offset:0}
+input:focus-visible,select:focus-visible{outline-color:var(--blue);outline-offset:0}

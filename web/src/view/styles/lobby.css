@@ -1,67 +1,67 @@
-/* Canlı sayı, üst düğmeler, rakip arama */
+/* Presence count, header controls, and matchmaking. */
 .online{display:inline-flex;align-items:center;gap:8px;font-weight:650;white-space:nowrap;margin-right:auto}
 .online i{width:10px;height:10px;border-radius:50%;background:#1f9d45;box-shadow:0 0 0 3px #fff;margin:0 3px;flex:none}
 .logo{margin-right:8px}
 .online[hidden]+*{margin-left:auto}
-[data-s=game] .online,[data-s=end] .online{color:#fff}
-header .mini{display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.mini svg,.btn svg,legend svg{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.btn svg{vertical-align:-.25em;margin-right:8px}
+[data-screen=gameScreen] .online,[data-screen=resultsScreen] .online{color:#fff}
+header .compact-button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.compact-button svg,.button svg,legend svg{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.button svg{vertical-align:-.25em;margin-right:8px}
 .pick{width:min(1120px,100%);margin:0 auto;padding:4px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px;text-align:center}
 .pick h1{font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.15}
 .pick h2{font-size:1.05rem;justify-self:start}
 .voices{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(680px,100%)}
 .voices fieldset{background:#fff;border:2px solid transparent;border-radius:16px;margin:0;padding:12px;min-width:0}
-.voices fieldset.warn{border-color:var(--rot-f)}
+.voices fieldset.warn{border-color:var(--red-strong)}
 .voices legend{float:left;width:100%;display:flex;justify-content:center;align-items:center;gap:8px;font-weight:700;padding:0;margin-bottom:10px}
 .voices fieldset>div{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .voices button{background:#fff3cf;border-radius:11px;min-height:44px;padding:6px 8px;font-weight:650;line-height:1.15}
 .voices button[aria-pressed=true]{background:var(--ink);color:#fff}
 .voices small{grid-column:1/-1;font-size:.88rem}
-.rowc{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.btn.wh{background:#fff;color:var(--ink)}
-.queue{display:flex;flex-wrap:wrap;gap:12px;justify-self:stretch;min-height:112px;align-items:center;text-align:left}
-.queue .card{width:158px;min-height:104px}
-.queue .card.me{outline:4px solid var(--ink);outline-offset:3px;animation:nabiz 1.1s infinite alternate}
-.queue .card small{font-weight:750;overflow-wrap:anywhere}
-@keyframes nabiz{to{transform:translateY(-4px);box-shadow:0 10px 0 var(--d)}}
+.centered-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.button.white{background:#fff;color:var(--ink)}
+.waiting-list{display:flex;flex-wrap:wrap;gap:12px;justify-self:stretch;min-height:112px;align-items:center;text-align:left}
+.waiting-list .card{width:158px;min-height:104px}
+.waiting-list .card.own-search{outline:4px solid var(--ink);outline-offset:3px;animation:nabiz 1.1s infinite alternate}
+.waiting-list .card small{font-weight:750;overflow-wrap:anywhere}
+@keyframes nabiz{to{transform:translateY(-4px);box-shadow:0 10px 0 var(--category-shadow)}}
 .pick .cards{justify-self:stretch;margin-top:0}
 
-.frage.cov{background:var(--gelb);gap:4px}
-.frage.cov .d{order:-1}
+.question-card.answer-reveal{background:var(--yellow);gap:4px}
+.question-card.answer-reveal .question-description{order:-1}
 
-/* Oda */
-.game.room{color:var(--ink);padding-bottom:20px}
-.room .seat{justify-content:center;padding-bottom:12vh}
-.room .clock,.room .play{display:none}
-.game:not(.room) .setup{display:none}
-.room .cam{font-size:3rem;color:#fff;padding:0}
+/* Room setup. */
+.game-layout.room-setup{color:var(--ink);padding-bottom:20px}
+.room-setup .seat{justify-content:center;padding-bottom:12vh}
+.room-setup .clock,.room-setup .game-play{display:none}
+.game-layout:not(.room-setup) .setup{display:none}
+.room-setup .avatar{font-size:3rem;color:#fff;padding:0}
 .invite{display:grid;gap:12px;justify-items:center;padding:8px}
-.invite b{font:850 1.6rem/1 var(--disp);letter-spacing:.06em}
-.invite .btn{padding:11px 13px;font-size:.82rem}
+.invite b{font:850 1.6rem/1 var(--display-font);letter-spacing:.06em}
+.invite .button{padding:11px 13px;font-size:.82rem}
 .setup{order:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:4px}
-.pill{display:inline-flex;gap:4px;padding:4px;background:#0002;border-radius:16px}
-.pill button{background:none;border-radius:12px;padding:8px 18px;display:grid;gap:1px;text-align:center}
-.pill b{font:700 .98rem var(--disp)}.pill small{font-size:.8rem}
-.pill button[aria-pressed=true]{background:#fff}
+.segmented-control{display:inline-flex;gap:4px;padding:4px;background:#0002;border-radius:16px}
+.segmented-control button{background:none;border-radius:12px;padding:8px 18px;display:grid;gap:1px;text-align:center}
+.segmented-control b{font:700 .98rem var(--display-font)}.segmented-control small{font-size:.8rem}
+.segmented-control button[aria-pressed=true]{background:#fff}
 .stage{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:center;align-self:stretch}
 .block{perspective:700px;padding:10px 8px 22px}
 .block>div{background:#fff;border-radius:14px;padding:12px;transform:rotateX(30deg) rotateZ(3deg);box-shadow:0 10px 0 #cfc6d6,0 22px 24px #0004}
-.block span{display:grid;place-content:center;height:112px;border-radius:12px;background:#fffbe9;box-shadow:0 14px 0 #dccfcf;transform:translateY(-14px);font:850 2.4rem/1 var(--disp);letter-spacing:-.04em}
-.block[data-d] span{color:var(--t,#fff);background:var(--bg,var(--c));box-shadow:0 14px 0 var(--d)}
-/* Maçta kartın üstündeki kategori etiketi */
-.frage[data-k]{position:relative;padding-top:54px}
-.frage[data-k]::before{content:attr(data-k);position:absolute;top:14px;left:0;right:0;margin:auto;width:fit-content;max-width:90%;padding:6px 14px;border-radius:9px;font:700 .8rem/1.2 var(--disp);color:var(--t,#fff);background:var(--c);box-shadow:0 3px 0 var(--d)}
+.block span{display:grid;place-content:center;height:112px;border-radius:12px;background:#fffbe9;box-shadow:0 14px 0 #dccfcf;transform:translateY(-14px);font:850 2.4rem/1 var(--display-font);letter-spacing:-.04em}
+.block[data-direction] span{color:var(--category-text,#fff);background:var(--category-background,var(--category-color));box-shadow:0 14px 0 var(--category-shadow)}
+/* Category label above the question card. */
+.question-card[data-category]{position:relative;padding-top:54px}
+.question-card[data-category]::before{content:attr(data-k);position:absolute;top:14px;left:0;right:0;margin:auto;width:fit-content;max-width:90%;padding:6px 14px;border-radius:9px;font:700 .8rem/1.2 var(--display-font);color:var(--category-text,#fff);background:var(--category-color);box-shadow:0 3px 0 var(--category-shadow)}
 .info{display:grid;gap:9px}
 .info h2{font-size:clamp(1.3rem,2.5vw,2.1rem);line-height:1.12}
-.go{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
-.go select{background:#fff;padding:11px 12px;opacity:1}
-.btn:disabled{opacity:.45;pointer-events:none}
-.mini:disabled{opacity:.5;pointer-events:none}
-.lvs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;align-self:stretch}
+.start-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.start-controls select{background:#fff;padding:11px 12px;opacity:1}
+.button:disabled{opacity:.45;pointer-events:none}
+.compact-button:disabled{opacity:.5;pointer-events:none}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;align-self:stretch}
 
-.lvs .card:disabled{cursor:default;transform:none;box-shadow:0 6px 0 var(--d)}
-.req{text-align:center}
-.req b{display:block;font:850 1.5rem/1.2 var(--disp);letter-spacing:-.02em;overflow-wrap:anywhere}
-.req .btn{padding:14px 10px}
+.category-grid .card:disabled{cursor:default;transform:none;box-shadow:0 6px 0 var(--category-shadow)}
+.request-dialog{text-align:center}
+.request-dialog b{display:block;font:850 1.5rem/1.2 var(--display-font);letter-spacing:-.02em;overflow-wrap:anywhere}
+.request-dialog .button{padding:14px 10px}
 .toast{position:fixed;bottom:24px;left:0;right:0;margin:auto;width:fit-content;max-width:92vw;background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-weight:650;z-index:9}

@@ -1,54 +1,71 @@
-import { submit, pass, play } from "../game/game-controller.js";
+import { submitAnswer, passQuestion, startMatch } from "../game/game-controller.js";
 import { session } from "./runtime.js";
-import { KAT, gecerli } from "../../model/vocab/categories.js";
-import { setCfg, showRoom } from "./room-controller.js";
-import { chat } from "./chat-controller.js";
-import { net } from "../network/peer.js";
-import { toast } from "../../view/ui/components/notifications.js";
-import { voice } from "../audio/voice.js";
-import { render } from "../../view/ui/screens/game.js";
-
-function fromGuest(d){
-  if(d.t==="ans"&&Array.isArray(d.texts))submit(1,d.qid,d.texts.slice(0,5).map(x=>String(x).slice(0,300)),!!d.final,d.pas,d.ses===true);
-  else if(d.t==="pass")pass(1,d.qid);
-  else if(d.t==="cfg"&&!session.S&&session.Rm&&d.o&&typeof d.o==="object"){
-    const {lv,tog,dir,sec,art}=d.o,o={};
-    if(KAT.includes(tog))return setCfg({tog},1);
-    if(lv===null||gecerli(lv))o.lv=lv;
-    if(["de","tr","mix"].includes(dir))o.dir=dir;
-    if([30,45,60,90].includes(sec))o.sec=sec;
-    if(typeof art==="boolean")o.art=art;
-    setCfg(o,1);
-  }
-  else if(d.t==="again"||d.t==="room")afterGame(d.t,1);
-  else chat.al(d);
+import { CATEGORY_NAMES, isValidCategorySelection } from "../../model/vocab/categories.js";
+import { updateRoomConfig, showRoom } from "./room-controller.js";
+import { chatController } from "./chat-controller.js";
+import { connection } from "../network/peer.js";
+import { showNotification } from "../../view/ui/components/notifications.js";
+import { voiceChat } from "../audio/voice.js";
+import { renderGameScreen } from "../../view/ui/screens/game.js";
+function handleGuestMessage(message) {
+    if (message.type === "answer" && Array.isArray(message.answerTexts))
+        submitAnswer(1, message.questionId, message.answerTexts.slice(0, 5).map(text => String(text).slice(0, 300)), !!message.isFinal, message.allowPass, message.isSpeechInput === true);
+    else if (message.type === "pass")
+        passQuestion(1, message.questionId);
+    else if (message.type === "config" && !session.gameState && session.roomState && message.options && typeof message.options === "object") {
+        const { category, toggleCategory, direction, durationSeconds, requireArticle } = message.options, options = {};
+        if (CATEGORY_NAMES.includes(toggleCategory))
+            return updateRoomConfig({ toggleCategory }, 1);
+        if (category === null || isValidCategorySelection(category))
+            options.category = category;
+        if (["de", "tr", "mix"].includes(direction))
+            options.direction = direction;
+        if ([30, 45, 60, 90].includes(durationSeconds))
+            options.durationSeconds = durationSeconds;
+        if (typeof requireArticle === "boolean")
+            options.requireArticle = requireArticle;
+        updateRoomConfig(options, 1);
+    }
+    else if (message.type === "rematch" || message.type === "room")
+        handlePostGameAction(message.type, 1);
+    else
+        chatController.receiveMessage(message);
 }
-// Maç bitince: "again" rövanş, "room" birlikte seviye seçimine dönüş
-function afterGame(k,who){
-  if(session.me===1)return net.send({t:k});
-  if(!session.S||session.S.phase!=="end"||!session.Rm||session.Rm.gone)return;
-  if(net.role==="host"){
-    const m=session.Rm.names[who]+(k==="again"?" rövanş başlattı.":" kategori seçimine döndü.");
-    if(who)toast(m);else net.send({t:"say",m});
-  }
-  if(k==="again")play();else{
-    session.Rm.by=null;
-    showRoom()
-  }
+// After a match, rematch starts another game and room returns both players to category selection.
+function handlePostGameAction(action, playerIndex) {
+    if (session.localPlayerIndex === 1)
+        return connection.send({ type: action });
+    if (!session.gameState || session.gameState.phase !== "ended" || !session.roomState || session.roomState.disconnectedPlayerName)
+        return;
+    if (connection.role === "host") {
+        const notice = session.roomState.playerNames[playerIndex] + (action === "rematch" ? " rövanş başlattı." : " kategori seçimine döndü.");
+        if (playerIndex)
+            showNotification(notice);
+        else
+            connection.send({ type: "notification", text: notice });
+    }
+    if (action === "rematch")
+        startMatch();
+    else {
+        session.roomState.selectedBy = null;
+        showRoom();
+    }
 }
-function fromHost(d){
-  if(d.t==="room"){
-    const first=!session.Rm;
-    session.Rm=d.r;
-    showRoom();
-    if(first)voice.sync()
-  }
-  else if(d.t==="state"){
-    session.S=d.s;
-    render()
-  }
-  else if(d.t==="say")toast(String(d.m).slice(0,80));
-  else chat.al(d);
+function handleHostMessage(message) {
+    if (message.type === "room") {
+        const first = !session.roomState;
+        session.roomState = message.roomState;
+        showRoom();
+        if (first)
+            voiceChat.synchronize();
+    }
+    else if (message.type === "state") {
+        session.gameState = message.gameState;
+        renderGameScreen();
+    }
+    else if (message.type === "notification")
+        showNotification(String(message.text).slice(0, 80));
+    else
+        chatController.receiveMessage(message);
 }
-
-export { fromGuest, afterGame, fromHost };
+export { handleGuestMessage, handlePostGameAction, handleHostMessage };

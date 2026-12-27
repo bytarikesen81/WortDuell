@@ -1,155 +1,153 @@
-import { live, rid } from "./presence.js";
+import { serializeRelayEnvelope, deserializeRelayEnvelope } from './protocol.js';
+import { presence, createRandomId } from "./presence.js";
 
-/* ---------- Yedek hat ----------
-Farklı internetlerdeki iki tarayıcı her zaman doğrudan bağlanamıyor. O zaman oyun mesajları canlı listenin
-aracılarından geçer. Aracılar herkese açık olduğu için mesajlar iki oyuncu arasında şifrelenir (ECDH + AES-GCM).
-PeerJS bağlantısıyla aynı biçimde kullanılır: on, send, close, open, peer. Konuşma sesi de buradan geçer (sesHat). */
-const HAT="wortduell-tr-de/v1/hat/";
-const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const hat={
-  adr:new Set(),
-  kutu:"",
-  dinle:null,
-  m:new Map(),
-  // Saat ve nabız sürekli yenilenir; geri kalan her mesaj teslim onaylı gider
-  yolla(a,o,q=1,tek){
-    const s=JSON.stringify(o);
-    (tek&&tek.connected?[tek]:live.cl).forEach(c=>{if(c.connected)c.publish(HAT+a,s,{qos:q})})
+/* Fallback transport sends game messages through presence brokers when direct peer connectivity is unavailable. Web Crypto protects the payloads using ECDH and AES-GCM. The adapter exposes the PeerJS connection interface: on, send, close, open, and peer. Audio relay packets use the same channel. */
+const RELAY_TOPIC_PREFIX="wortduell-tr-de/v1/hat/";
+const encodeBase64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))),decodeBase64=serializedPayload=>Uint8Array.from(atob(serializedPayload),channel=>channel.charCodeAt(0));
+const messageRelay={
+  addresses:new Set(),
+  inbox:"",
+  onConnection:null,
+  connections:new Map(),
+  // Timer snapshots and heartbeats use best-effort delivery; other messages request delivery acknowledgement.
+  publishEnvelope(address,envelope,qualityOfService=1,preferredClient){
+    const serializedPayload=JSON.stringify(serializeRelayEnvelope(envelope));
+    (preferredClient&&preferredClient.connected?[preferredClient]:presence.clients).forEach(channel=>{if(channel.connected)channel.publish(RELAY_TOPIC_PREFIX+address,serializedPayload,{qos:qualityOfService})})
   },
-  abone(a){
-    this.adr.add(a);
-    live.cl.forEach(c=>{if(c.connected)c.subscribe(HAT+a,{qos:1})})
+  subscribe(address){
+    this.addresses.add(address);
+    presence.clients.forEach(channel=>{if(channel.connected)channel.subscribe(RELAY_TOPIC_PREFIX+address,{qos:1})})
   },
-  birak(a){
-    if(this.adr.delete(a))live.cl.forEach(c=>{if(c.connected)c.unsubscribe(HAT+a)})
+  unsubscribe(address){
+    if(this.addresses.delete(address))presence.clients.forEach(channel=>{if(channel.connected)channel.unsubscribe(RELAY_TOPIC_PREFIX+address)})
   },
-  sus(){
-    for(const c of [...this.m.values()])c.close();
-    for(const a of [...this.adr])this.birak(a);
-    this.kutu="";
-    this.dinle=null
+  reset(){
+    for(const channel of [...this.connections.values()])channel.close();
+    for(const address of [...this.addresses])this.unsubscribe(address);
+    this.inbox="";
+    this.onConnection=null
   },
-  // Oda kuran ve rakip bekleyen kendi adresini dinler
-  bekle(a,f){
-    if(this.kutu)this.birak(this.kutu);
-    this.kutu=a;
-    this.dinle=f;
-    this.abone(a)
+  // Hosts and waiting players subscribe to their own address.
+  listenForConnections(address,listener){
+    if(this.inbox)this.unsubscribe(this.inbox);
+    this.inbox=address;
+    this.onConnection=listener;
+    this.subscribe(address)
   },
-  // Katılan, bekleyenin adresine bağlanır
-  ac(a,pid){
-    const id=rid(16),c=this.yeni(id,a,a);
-    this.abone("m-"+id);
-    const cal=async()=>{
-      if(c.open||c.bitti)return;
-      const k=await c.pub();
-      if(!c.open&&!c.bitti)this.yolla(a,{c:id,o:1,k,p:pid});
-      setTimeout(cal,1200)
+  // Joining players connect to the waiting address.
+  openConnection(address,peerId){
+    const id=createRandomId(16),channel=this.createConnection(id,address,address);
+    this.subscribe("m-"+id);
+    const retryHandshake=async()=>{
+      if(channel.open||channel.isClosed)return;
+      const publicKey=await channel.exportPublicKey();
+      if(!channel.open&&!channel.isClosed)this.publishEnvelope(address,{connectionId:id,operation:1,publicKey,peerId:peerId});
+      setTimeout(retryHandshake,1200)
     };
-    cal().catch(()=>{});
-    c.on("close",()=>this.birak("m-"+id));
-    return c;
+    retryHandshake().catch(()=>{});
+    channel.on("close",()=>this.unsubscribe("m-"+id));
+    return channel;
   },
-  got(t,b,cl){
-    if(b.length>9000)return;
-    let m;
-    try{m=JSON.parse(b.toString())}catch(e){return}
-    if(!m||typeof m.c!=="string"||!/^[a-z0-9]{16}$/.test(m.c))return;
-    const ev=t===HAT+this.kutu;
-    let c=this.m.get(m.c);
-    if(typeof m.d==="string"){
-      if(c)c.al(m.d,cl);
+  handleRelayMessage(topic,payload,broker){
+    if(payload.length>9000)return;
+    let message;
+    try{message=deserializeRelayEnvelope(JSON.parse(payload.toString()))}catch(error){return}
+    if(!message||typeof message.connectionId!=="string"||!/^[a-z0-9]{16}$/.test(message.connectionId))return;
+    const isInbox=topic===RELAY_TOPIC_PREFIX+this.inbox;
+    let channel=this.connections.get(message.connectionId);
+    if(typeof message.ciphertext==="string"){
+      if(channel)channel.receiveEncryptedMessage(message.ciphertext,broker);
       return
     }
-    if(m.o!==1||typeof m.k!=="string"||m.k.length>120)return;
-    if(ev){
-      const cevap=()=>c.pub().then(k=>this.yolla("m-"+m.c,{c:m.c,o:1,k})).catch(()=>{});
-      if(c){
-        if(c.open)cevap();
+    if(message.operation!==1||typeof message.publicKey!=="string"||message.publicKey.length>120)return;
+    if(isInbox){
+      const reply=()=>channel.exportPublicKey().then(publicKey=>this.publishEnvelope("m-"+message.connectionId,{connectionId:message.connectionId,operation:1,publicKey})).catch(()=>{});
+      if(channel){
+        if(channel.open)reply();
         return
       }
-      if(!this.dinle||this.m.size>20)return;
-      c=this.yeni(m.c,"m-"+m.c,typeof m.p==="string"?m.p.slice(0,64):"");
-      const f=this.dinle;
-      c.kur(m.k).then(()=>{
-        if(c.bitti)return;
-        c.open=true;
-        f(c);
-        cevap()
-      }).catch(()=>c.son());
-    }else if(c&&!c.open&&!c.kuruluyor){
-      c.kuruluyor=true;
-      c.kur(m.k).then(()=>{if(!c.bitti){
-        c.open=true;
-        c.emit("open")
-      }}).catch(()=>c.son());
+      if(!this.onConnection||this.connections.size>20)return;
+      channel=this.createConnection(message.connectionId,"m-"+message.connectionId,typeof message.peerId==="string"?message.peerId.slice(0,64):"");
+      const listener=this.onConnection;
+      channel.establishKey(message.publicKey).then(()=>{
+        if(channel.isClosed)return;
+        channel.open=true;
+        listener(channel);
+        reply()
+      }).catch(()=>channel.finishConnection());
+    }else if(channel&&!channel.open&&!channel.isEstablishing){
+      channel.isEstablishing=true;
+      channel.establishKey(message.publicKey).then(()=>{if(!channel.isClosed){
+        channel.open=true;
+        channel.emit("open")
+      }}).catch(()=>channel.finishConnection());
     }
   },
-  yeni(id,hedef,peer){
-    const E={name:"ECDH",namedCurve:"P-256"},S=crypto.subtle,h={},cift=S.generateKey(E,false,["deriveKey"]);
-    let no=0,durum=-1,enb=-1,key=null,git=Promise.resolve(),gel=Promise.resolve();
-    const gor=new Set();
-    const c={
+  createConnection(id,targetAddress,peer){
+    const KEY_ALGORITHM={name:"ECDH",namedCurve:"P-256"},subtleCrypto=crypto.subtle,handlers={},keyPair=subtleCrypto.generateKey(KEY_ALGORITHM,false,["deriveKey"]);
+    let sequenceNumber=0,latestStateSequence=-1,highestSequence=-1,key=null,outboundQueue=Promise.resolve(),inboundQueue=Promise.resolve();
+    const receivedSequences=new Set();
+    const channel={
       peer,
       open:false,
-      yavas:true,
-      bitti:false,
-      on(k,f){
-        (h[k]=h[k]||[]).push(f);
-        return c
+      isRelayed:true,
+      isClosed:false,
+      on(publicKey,listener){
+        (handlers[publicKey]=handlers[publicKey]||[]).push(listener);
+        return channel
       },
-      emit(k,v){(h[k]||[]).forEach(f=>f(v))},
-      async pub(){return b64(await S.exportKey("raw",(await cift).publicKey))},
-      async kur(k){
-        key=await S.deriveKey({name:"ECDH",public:await S.importKey("raw",unb64(k),E,false,[])},(await cift).privateKey,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])
+      emit(publicKey,decodedPacket){(handlers[publicKey]||[]).forEach(listener=>listener(decodedPacket))},
+      async exportPublicKey(){return encodeBase64(await subtleCrypto.exportKey("raw",(await keyPair).publicKey))},
+      async establishKey(publicKey){
+        key=await subtleCrypto.deriveKey({name:"ECDH",public:await subtleCrypto.importKey("raw",decodeBase64(publicKey),KEY_ALGORITHM,false,[])},(await keyPair).privateKey,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])
       },
-      send(m){
-        if(!key||c.bitti)return;
-        const n=no++,s=JSON.stringify([n,m]);
-        git=git.then(async()=>{
-          const iv=crypto.getRandomValues(new Uint8Array(12)),x=new Uint8Array(await S.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(s))),u=new Uint8Array(12+x.length);
-          u.set(iv);
-          u.set(x,12);
-          hat.yolla(hedef,{c:id,d:b64(u)},m.t==="ping"||m.t==="state"||m.t==="ses"?0:1,m.t==="ses"?c.yol:null)
+      send(message){
+        if(!key||channel.isClosed)return;
+        const sequence=sequenceNumber++,serializedPayload=JSON.stringify([sequence,message]);
+        outboundQueue=outboundQueue.then(async()=>{
+          const iv=crypto.getRandomValues(new Uint8Array(12)),encryptedBytes=new Uint8Array(await subtleCrypto.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(serializedPayload))),bytes=new Uint8Array(12+encryptedBytes.length);
+          bytes.set(iv);
+          bytes.set(encryptedBytes,12);
+          messageRelay.publishEnvelope(targetAddress,{connectionId:id,ciphertext:encodeBase64(bytes)},message.t==="ping"||message.t==="state"||message.t==="ses"?0:1,message.t==="ses"?channel.preferredBroker:null)
         }).catch(()=>{});
       },
-      // İki aracıdan da gelir: ilk gelen sayılır, tekrarı atılır. Oda ve maç durumunun eskisi de atılır
-      al(d,cl){
-        gel=gel.then(async()=>{
-          let v;
+      // Deduplicate messages arriving from both brokers and discard older room or game snapshots.
+      receiveEncryptedMessage(encryptedPayload,broker){
+        inboundQueue=inboundQueue.then(async()=>{
+          let decodedPacket;
           try{
-            const u=unb64(d);
-            v=JSON.parse(new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:u.slice(0,12)},key,u.slice(12))))
-          }catch(e){return}
-          const [n,m]=v;
-          if(c.bitti||!m||gor.has(n)||n<enb-300)return;
-          c.yol=cl; // rakibe hızlı ulaşan aracı: ses yalnız ondan gider
-          gor.add(n);
-          enb=Math.max(enb,n);
-          if(gor.size>600)for(const x of gor)if(x<enb-300)gor.delete(x);
-          if(m.t==="state"||m.t==="room"){
-            if(n<durum)return;
-            durum=n
+            const bytes=decodeBase64(encryptedPayload);
+            decodedPacket=JSON.parse(new TextDecoder().decode(await subtleCrypto.decrypt({name:"AES-GCM",iv:bytes.slice(0,12)},key,bytes.slice(12))))
+          }catch(error){return}
+          const [sequence,message]=decodedPacket;
+          if(channel.isClosed||!message||receivedSequences.has(sequence)||sequence<highestSequence-300)return;
+          channel.preferredBroker=broker; // Remember the fastest broker for outgoing audio.
+          receivedSequences.add(sequence);
+          highestSequence=Math.max(highestSequence,sequence);
+          if(receivedSequences.size>600)for(const encryptedBytes of receivedSequences)if(encryptedBytes<highestSequence-300)receivedSequences.delete(encryptedBytes);
+          if(message.t==="state"||message.t==="room"){
+            if(sequence<latestStateSequence)return;
+            latestStateSequence=sequence
           }
-          if(m.t==="son")c.son();else c.emit("data",m);
-        }).catch(e=>console.error(e));
+          if(message.t==="son")channel.finishConnection();else channel.emit("data",message);
+        }).catch(error=>console.error(error));
       },
       close(){
-        if(c.bitti)return;
-        if(c.open)c.send({t:"son"});
-        c.son()
+        if(channel.isClosed)return;
+        if(channel.open)channel.send({t:"son"});
+        channel.finishConnection()
       },
-      son(){
-        if(c.bitti)return;
-        c.bitti=true;
-        c.open=false;
-        hat.m.delete(id);
-        c.emit("close")
+      finishConnection(){
+        if(channel.isClosed)return;
+        channel.isClosed=true;
+        channel.open=false;
+        messageRelay.connections.delete(id);
+        channel.emit("close")
       }
     };
-    this.m.set(id,c);
-    return c;
+    this.connections.set(id,channel);
+    return channel;
   }
 };
 
-export { HAT, b64, unb64, hat };
+export { RELAY_TOPIC_PREFIX, encodeBase64, decodeBase64, messageRelay };

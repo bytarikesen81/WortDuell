@@ -1,11 +1,12 @@
-import { mine, session } from "../session/runtime.js";
-import { net } from "../network/peer.js";
-import { submit } from "./game-controller.js";
-
-function answer(qid,texts,final,pas,ses){
-  if(!mine())return;
-  if(session.me===1)net.send({t:"ans",qid,texts:texts.slice(0,5),final,pas,ses});
-  else submit(session.S.turn,qid,texts,final,pas,ses);
+import { canSubmitAnswer, session } from "../session/runtime.js";
+import { connection } from "../network/peer.js";
+import { submitAnswer } from "./game-controller.js";
+function submitPlayerAnswer(questionId, answerTexts, isFinal, allowPass, isSpeechInput) {
+    if (!canSubmitAnswer())
+        return;
+    if (session.localPlayerIndex === 1)
+        connection.send({ type: "answer", questionId, answerTexts: answerTexts.slice(0, 5), isFinal, allowPass, isSpeechInput });
+    else
+        submitAnswer(session.gameState.activePlayerIndex, questionId, answerTexts, isFinal, allowPass, isSpeechInput);
 }
-
-export { answer };
+export { submitPlayerAnswer };

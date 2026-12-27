@@ -1,16 +1,16 @@
-/* Seviyeler / Konular */
-[data-g=s] .gk,[data-g=k] .gs{display:none}
-.cards.c4,[data-g=k] #pLvs,[data-g=k] .lvs{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tile.gk.w{grid-column:1/-1;aspect-ratio:auto;min-height:62px}
-.card.t b{font-size:1.02rem;line-height:1.15}
-.tile.t{aspect-ratio:1.6}
-.tile.t b{font-size:clamp(.72rem,1.15vw,1rem);line-height:1.15}
-[data-g=k] .board{grid-template-columns:repeat(3,1fr)}
-.block.t span{font-size:1.05rem;line-height:1.2;text-align:center;padding:0 8px}
-.tabs button{min-height:44px;align-content:center}
-.boardbox{text-align:center}
-.boardbox .tabs{background:#ffffff26;margin-bottom:22px}
-.boardbox .tabs button:not([aria-pressed=true]){color:#fff}
-.frage .d{white-space:pre-line}
-.gen{white-space:pre}.dar{display:none}
-#bYaz{color:var(--ink);text-decoration:none}
+/* Level and topic categories. */
+[data-category-group=levels] .topic-category,[data-category-group=topics] .level-category{display:none}
+.cards.four-categories,[data-category-group=topics] #matchmakingCategories,[data-category-group=topics] .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile.topic-category.wildcard{grid-column:1/-1;aspect-ratio:auto;min-height:62px}
+.card.topic-card b{font-size:1.02rem;line-height:1.15}
+.tile.topic-card{aspect-ratio:1.6}
+.tile.topic-card b{font-size:clamp(.72rem,1.15vw,1rem);line-height:1.15}
+[data-category-group=topics] .board{grid-template-columns:repeat(3,1fr)}
+.block.topic-card span{font-size:1.05rem;line-height:1.2;text-align:center;padding:0 8px}
+.category-tabs button{min-height:44px;align-content:center}
+.board-container{text-align:center}
+.board-container .category-tabs{background:#ffffff26;margin-bottom:22px}
+.board-container .category-tabs button:not([aria-pressed=true]){color:#fff}
+.question-card .question-description{white-space:pre-line}
+.desktop-label{white-space:pre}.mobile-label{display:none}
+#feedbackLink{color:var(--ink);text-decoration:none}

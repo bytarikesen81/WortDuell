@@ -1,134 +1,151 @@
-import { WORDS, EKTR, EKDE } from "../vocab/vocabulary.js";
-import { ASKS } from "../vocab/questions.js";
-import { norm } from "./normalizer.js";
-
-// Sesle söylenince tarayıcının kısa bağlaçları yazabildiği başka haller (yazarak verilen cevapta geçmez)
-const DUYUM={
-  als:"aus also alls alles alts alt hals alz elz",
-  dass:"das",
-  denn:"den dan dann dahn dem denen",
-  wenn:"wen wem van wan wann wahn",
-  wann:"wenn wen wem van wan wahn",
-  weil:"weill weyl while weile weiss",
-  ob:"op opp opa ab hopp",
-  da:"dar daa ta",
-  seit:"seid zeit",
-  seitdem:"seidem",
-  statt:"stadt",
-  anstatt:"anstadt",
-  bis:"biss bist",
-  wie:"vie wi die sie nie",
-  wo:"woh vo",
-  je:"jeh ye yeah jedes",
-  um:"uhm hum",
-  ehe:"eher ehre",
-  oder:"order ode",
-  doch:"dog dock",
-  noch:"nach nog",
-  zwar:"war swar",
-  sonst:"sons sunst",
-  und:"unt hund",
-  damit:"dammit",
-  ohne:"one",
-  dann:"dan den denn dahn dem denen",
-  sobald:"bald",
-  falls:"fals fall",
-  umso:"umsonst",
-  desto:"testo",
-  auf:"auch hauf aufs",
-  an:"ann ahn am",
-  in:"ihn inn im",
-  fuer:"vier fur fuehr",
-  ueber:"uber",
-  von:"vonn vom fon",
-  mit:"mitt",
-  vor:"for fohr",
-  nach:"nah noch",
-  zu:"zuh zum zur",
-  aus:"haus",
-  bei:"beim bye",
-  gegen:"gegend"
+import { VOCABULARY_RECORDS, TURKISH_ALTERNATIVES, GERMAN_ALTERNATIVES } from "../vocab/vocabulary.js";
+import { QUESTION_RECORDS } from "../vocab/questions.js";
+import { normalizeText } from "./normalizer.js";
+// Alternative recognition results for short conjunctions; never apply these to typed answers.
+const RECOGNITION_VARIANTS = {
+    als: "aus also alls alles alts alt hals alz elz",
+    dass: "das",
+    denn: "den dan dann dahn dem denen",
+    wenn: "wen wem van wan wann wahn",
+    wann: "wenn wen wem van wan wahn",
+    weil: "weill weyl while weile weiss",
+    ob: "op opp opa ab hopp",
+    da: "dar daa ta",
+    seit: "seid zeit",
+    seitdem: "seidem",
+    statt: "stadt",
+    anstatt: "anstadt",
+    bis: "biss bist",
+    wie: "vie wi die sie nie",
+    wo: "woh vo",
+    je: "jeh ye yeah jedes",
+    um: "uhm hum",
+    ehe: "eher ehre",
+    oder: "order ode",
+    doch: "dog dock",
+    noch: "nach nog",
+    zwar: "war swar",
+    sonst: "sons sunst",
+    und: "unt hund",
+    damit: "dammit",
+    ohne: "one",
+    dann: "dan den denn dahn dem denen",
+    sobald: "bald",
+    falls: "fals fall",
+    umso: "umsonst",
+    desto: "testo",
+    auf: "auch hauf aufs",
+    an: "ann ahn am",
+    in: "ihn inn im",
+    fuer: "vier fur fuehr",
+    ueber: "uber",
+    von: "vonn vom fon",
+    mit: "mitt",
+    vor: "for fohr",
+    nach: "nah noch",
+    zu: "zuh zum zur",
+    aus: "haus",
+    bei: "beim bye",
+    gegen: "gegend"
 };
-for(const k in DUYUM)DUYUM[k]=new Set(DUYUM[k].split(" "));
-// İki kelime arasındaki harf farkı (n'den çoksa n+1)
-function fark(a,b,n){
-  if(Math.abs(a.length-b.length)>n)return n+1;
-  let p=Array.from({length:b.length+1},(_,i)=>i);
-  for(let i=1;i<=a.length;i++){
-    const q=[i];
-    for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));
-    p=q
-  }
-  return Math.min(p[b.length],n+1);
-}
-const yakin=(a,b,n)=>fark(a,b,n)<=n;
-/* Sesle verilen cevapta tarayıcı kelimeyi okunduğu gibi, biraz farklı yazabiliyor ("feshetmek" → "fes etmek").
-Kelimeler okunuşlarına göre karşılaştırılır; söylenen başka bir kelimemize en az o kadar yakınsa sayılmaz. */
-const OKU={
-  tr:s=>s.replace(/h/g,"").replace(/p/g,"b").replace(/t/g,"d").replace(/[kq]/g,"g").replace(/[fw]/g,"v").replace(/j/g,"c").replace(/z/g,"s").replace(/y/g,"i").replace(/x/g,"gs").replace(/(.)\1+/g,"$1"),
-  de:s=>s.replace(/sch/g,"S").replace(/ch/g,"X").replace(/ph/g,"f").replace(/ae/g,"e").replace(/oe/g,"O").replace(/(^|[^aeq])ue/g,"$1U").replace(/ie/g,"i").replace(/e[iy]|ay/g,"ai").replace(/h/g,"")
-  .replace(/v/g,"f").replace(/tz/g,"z").replace(/c?k|c/g,"k").replace(/d/g,"t").replace(/b/g,"p").replace(/g/g,"k").replace(/y/g,"i").replace(/(.)\1+/g,"$1")
-};
-// Bir harfle anlamı tersine dönen ya da değişen yerler aynı kalmalı: olumsuzluk, -siz, fiil çatısı, Almanca ön ekler
-const EK={
-  tr:s=>{
-    const f=s.match(/^(.*?)(m[ae])?(?:etm[ae]k|olmak|m[ae]k)$/);
-    return f?"f"+(f[2]?"-":"")+OKU.tr(s.replace(/m[ae]k$/,"")).slice(-1):/[^aeiou]?s[iu]z(lik|luk)?$/.test(s)?"siz":""
-  },
-  de:s=>(s.match(/^(un|ein|aus|auf|an|ab|be|ver|er|ent|zer|vor|nach|mit|zu|um|unter|ueber|wieder|weg|hin|her|ge)(?=.{3})/)||[""])[0]+(/(los|frei|voll|in)$/.exec(s)||[""])[0]
-};
-const unlusuz=s=>{
-  const f=s.match(/^(.{3,})(etmek|olmak)$/),k=f&&OKU.tr(f[1]);
-  return k&&k.replace(/[aeiou]/g,"").length>1?k.slice(0,2)+k.slice(2).replace(/[aeiou]/g,"")+f[2]:""
-};
-const TANI={};
-function tani(lang){ // bildiğimiz bütün cevaplar: [yazılışı, okunuşu]
-  if(!TANI[lang]){
-    const s=new Set();
-    for(const x of [...[...WORDS,...ASKS].flatMap(w=>lang==="tr"?(w.q?[]:w.tr):[...w.de,...w.ek||[]]),...[...(lang==="tr"?EKTR:EKDE).values()].flat()])s.add(norm(lang==="de"?x.replace(/^(der|die|das|sich) /,""):x,lang).replace(/ /g,""));
-    TANI[lang]={set:s,oku:[...s].map(x=>[x,OKU[lang](x)])}
-  }
-  return TANI[lang];
-}
-function benzer(text,ok,lang){
-  const s=text.split(" ").slice(-14),T=tani(lang),ART=/^(der|die|das|sich) /,cikar=c=>(lang==="de"?c.replace(ART,""):c).replace(/ /g,""),okS=new Set(ok.map(cikar));
-  const dizi=(i,n)=>s.slice(i,i+n).join(""),baska=[];
-  for(let n=2;n<5;n++)for(let i=0;i+n<=s.length;i++){
-    const x=dizi(i,n);
-    if(T.set.has(x)&&!okS.has(x))baska.push([i,i+n])
-  }
-  return ok.some(tam=>{
-    const art=lang==="de"&&(tam.match(ART)||[])[1],c=cikar(tam),kel=(art?tam.replace(ART,""):tam).split(" ").length,co=OKU[lang](c);
-    const kok=lang==="tr"?c.replace(/(etmek|olmak|yapmak|m[ae]k)$/,""):c,tol=kok.length<=(lang==="tr"?4:5)||co.length<5?0:kok.length<=7?1:2;
-    if(co.length<3)return false;
-    for(let n=1;n<=kel+1;n++)for(let i=0;i+n<=s.length;i++){
-      if(art&&s[i-1]!==art)continue; // artikel yanlışsa yakınlığa bakılmaz
-      if(baska.some(([a,b])=>a<=i&&i+n<=b))continue;
-      let x=dizi(i,n);
-      if(T.set.has(x)&&!okS.has(x))continue;
-      if(lang==="de")x=x.replace(/^f(er|or)(?=.{3})/,"v$1");else if(/m[ae]k$/.test(c)&&/m[ae]$/.test(x))x+="k"; // "fergessen", "istifa etme"
-      if(x.length<3||/\d/.test(x)||/^(pas+|passt|weiter)$/.test(x)||T.set.has(x)&&!okS.has(x)||EK[lang](x)!==EK[lang](c))continue;
-      // "fesih etmek" = feshetmek, "kayıp etmek" = kaybetmek: araya ünlü girmiş
-      if(lang==="tr"&&unlusuz(x)&&unlusuz(x)===unlusuz(c))return true;
-      const izin=n===kel?tol:Math.max(0,tol-1),xo=OKU[lang](x),d=Math.min(fark(xo,co,izin),fark(x,c,izin));
-      if(d<=izin&&!T.oku.some(([y,o])=>!okS.has(y)&&(fark(xo,o,d)<=d&&fark(x,y,9)<=fark(x,c,9))))return true;
+for (const stem in RECOGNITION_VARIANTS)
+    RECOGNITION_VARIANTS[stem] = new Set(RECOGNITION_VARIANTS[stem].split(" "));
+// Compute edit distance, capped at the requested limit plus one.
+function calculateEditDistance(firstText, secondText, maxDistance) {
+    if (Math.abs(firstText.length - secondText.length) > maxDistance)
+        return maxDistance + 1;
+    let previousRow = Array.from({ length: secondText.length + 1 }, (_, index) => index);
+    for (let index = 1; index <= firstText.length; index++) {
+        const currentRow = [index];
+        for (let column = 1; column <= secondText.length; column++)
+            currentRow[column] = Math.min(previousRow[column] + 1, currentRow[column - 1] + 1, previousRow[column - 1] + (firstText[index - 1] !== secondText[column - 1]));
+        previousRow = currentRow;
     }
-    return false;
-  });
+    return Math.min(previousRow[secondText.length], maxDistance + 1);
 }
-// Sesle verilen cevapta yanlış yazılmış kelimeyi doğrusu say; başka bir bağlaç ya da edat olarak duyulanı elleme
-function duzelt(t,c,ok,B){
-  if(t.includes(c))return t;
-  const n=c.length<3?0:c.length<8?1:2,es=x=>!ok.includes(x)&&((DUYUM[c]&&DUYUM[c].has(x))||(n>0&&x.length>2&&!B.has(x)&&yakin(x,c,n))),o=[];
-  for(let i=0;i<t.length;i++){
-    if(es(t[i]))o.push(c);
-    else if(c.length>5&&i+1<t.length&&t[i].length>1&&t[i+1].length>1&&yakin(t[i]+t[i+1],c,1)){
-      o.push(c);
-      i++
+const isWithinEditDistance = (firstText, secondText, maxDistance) => calculateEditDistance(firstText, secondText, maxDistance) <= maxDistance;
+/* Recognition may spell speech phonetically. Reject a fuzzy match when another known answer is at least as close. */
+const PHONETIC_TRANSFORMS = {
+    tr: text => text.replace(/h/g, "").replace(/p/g, "b").replace(/t/g, "d").replace(/[kq]/g, "g").replace(/[fw]/g, "v").replace(/j/g, "c").replace(/z/g, "s").replace(/y/g, "i").replace(/x/g, "gs").replace(/(.)\1+/g, "$1"),
+    de: text => text.replace(/sch/g, "S").replace(/ch/g, "X").replace(/ph/g, "f").replace(/ae/g, "e").replace(/oe/g, "O").replace(/(^|[^aeq])ue/g, "$1U").replace(/ie/g, "i").replace(/e[iy]|ay/g, "ai").replace(/h/g, "")
+        .replace(/v/g, "f").replace(/tz/g, "z").replace(/c?k|c/g, "k").replace(/d/g, "t").replace(/b/g, "p").replace(/g/g, "k").replace(/y/g, "i").replace(/(.)\1+/g, "$1")
+};
+// Preserve grammatical distinctions: negation, suffixes, verb voice, and German prefixes.
+const GRAMMATICAL_SIGNATURES = {
+    tr: text => {
+        const match = text.match(/^(.*?)(m[ae])?(?:etm[ae]k|olmak|m[ae]k)$/);
+        return match ? "f" + (match[2] ? "-" : "") + PHONETIC_TRANSFORMS.tr(text.replace(/m[ae]k$/, "")).slice(-1) : /[^aeiou]?s[iu]z(lik|luk)?$/.test(text) ? "siz" : "";
+    },
+    de: text => (text.match(/^(un|ein|aus|auf|an|ab|be|ver|er|ent|zer|vor|nach|mit|zu|um|unter|ueber|wieder|weg|hin|her|ge)(?=.{3})/) || [""])[0] + (/(los|frei|voll|in)$/.exec(text) || [""])[0]
+};
+const getConsonantStem = text => {
+    const match = text.match(/^(.{3,})(etmek|olmak)$/), stem = match && PHONETIC_TRANSFORMS.tr(match[1]);
+    return stem && stem.replace(/[aeiou]/g, "").length > 1 ? stem.slice(0, 2) + stem.slice(2).replace(/[aeiou]/g, "") + match[2] : "";
+};
+const KNOWN_ANSWER_CACHE = {};
+function getKnownAnswers(language) {
+    if (!KNOWN_ANSWER_CACHE[language]) {
+        const knownTexts = new Set();
+        for (const candidate of [...[...VOCABULARY_RECORDS, ...QUESTION_RECORDS].flatMap(record => language === "tr" ? (record.question ? [] : record.turkishAnswers) : [...record.germanAnswers, ...record.additionalAnswers || []]), ...[...(language === "tr" ? TURKISH_ALTERNATIVES : GERMAN_ALTERNATIVES).values()].flat()])
+            knownTexts.add(normalizeText(language === "de" ? candidate.replace(/^(der|die|das|sich) /, "") : candidate, language).replace(/ /g, ""));
+        KNOWN_ANSWER_CACHE[language] = { set: knownTexts, phoneticForms: [...knownTexts].map(candidate => [candidate, PHONETIC_TRANSFORMS[language](candidate)]) };
     }
-    else o.push(t[i]);
-  }
-  return o;
+    return KNOWN_ANSWER_CACHE[language];
 }
-
-export { benzer, duzelt };
+function isPhoneticallySimilar(text, acceptedAnswers, language) {
+    const words = text.split(" ").slice(-14), knownAnswers = getKnownAnswers(language), ARTICLE_PREFIX = /^(der|die|das|sich) /, compactAnswer = compactCandidate => (language === "de" ? compactCandidate.replace(ARTICLE_PREFIX, "") : compactCandidate).replace(/ /g, ""), acceptedSet = new Set(acceptedAnswers.map(compactAnswer));
+    const joinWords = (index, maxDistance) => words.slice(index, index + maxDistance).join(""), otherAnswerRanges = [];
+    for (let maxDistance = 2; maxDistance < 5; maxDistance++)
+        for (let index = 0; index + maxDistance <= words.length; index++) {
+            const candidate = joinWords(index, maxDistance);
+            if (knownAnswers.set.has(candidate) && !acceptedSet.has(candidate))
+                otherAnswerRanges.push([index, index + maxDistance]);
+        }
+    return acceptedAnswers.some(fullAnswer => {
+        const article = language === "de" && (fullAnswer.match(ARTICLE_PREFIX) || [])[1], compactCandidate = compactAnswer(fullAnswer), wordCount = (article ? fullAnswer.replace(ARTICLE_PREFIX, "") : fullAnswer).split(" ").length, phoneticCandidate = PHONETIC_TRANSFORMS[language](compactCandidate);
+        const stem = language === "tr" ? compactCandidate.replace(/(etmek|olmak|yapmak|m[ae]k)$/, "") : compactCandidate, tolerance = stem.length <= (language === "tr" ? 4 : 5) || phoneticCandidate.length < 5 ? 0 : stem.length <= 7 ? 1 : 2;
+        if (phoneticCandidate.length < 3)
+            return false;
+        for (let maxDistance = 1; maxDistance <= wordCount + 1; maxDistance++)
+            for (let index = 0; index + maxDistance <= words.length; index++) {
+                if (article && words[index - 1] !== article)
+                    continue; // Do not apply phonetic tolerance after an incorrect article.
+                if (otherAnswerRanges.some(([firstText, secondText]) => firstText <= index && index + maxDistance <= secondText))
+                    continue;
+                let candidate = joinWords(index, maxDistance);
+                if (knownAnswers.set.has(candidate) && !acceptedSet.has(candidate))
+                    continue;
+                if (language === "de")
+                    candidate = candidate.replace(/^f(er|or)(?=.{3})/, "v$1");
+                else if (/m[ae]k$/.test(compactCandidate) && /m[ae]$/.test(candidate))
+                    candidate += "k"; // Preserve the existing recognition corrections for German prefixes and Turkish verb endings.
+                if (candidate.length < 3 || /\d/.test(candidate) || /^(pas+|passt|weiter)$/.test(candidate) || knownAnswers.set.has(candidate) && !acceptedSet.has(candidate) || GRAMMATICAL_SIGNATURES[language](candidate) !== GRAMMATICAL_SIGNATURES[language](compactCandidate))
+                    continue;
+                // Allow the existing vowel-insertion variants of Turkish compound verbs.
+                if (language === "tr" && getConsonantStem(candidate) && getConsonantStem(candidate) === getConsonantStem(compactCandidate))
+                    return true;
+                const allowedDistance = maxDistance === wordCount ? tolerance : Math.max(0, tolerance - 1), phoneticInput = PHONETIC_TRANSFORMS[language](candidate), distance = Math.min(calculateEditDistance(phoneticInput, phoneticCandidate, allowedDistance), calculateEditDistance(candidate, compactCandidate, allowedDistance));
+                if (distance <= allowedDistance && !knownAnswers.phoneticForms.some(([knownText, phoneticText]) => !acceptedSet.has(knownText) && (calculateEditDistance(phoneticInput, phoneticText, distance) <= distance && calculateEditDistance(candidate, knownText, 9) <= calculateEditDistance(candidate, compactCandidate, 9))))
+                    return true;
+            }
+        return false;
+    });
+}
+// Correct speech recognition variants without replacing another known conjunction or preposition.
+function correctRecognitionResult(words, compactCandidate, acceptedAnswers, categoryAnswers) {
+    if (words.includes(compactCandidate))
+        return words;
+    const maxDistance = compactCandidate.length < 3 ? 0 : compactCandidate.length < 8 ? 1 : 2, shouldCorrect = candidate => !acceptedAnswers.includes(candidate) && ((RECOGNITION_VARIANTS[compactCandidate] && RECOGNITION_VARIANTS[compactCandidate].has(candidate)) || (maxDistance > 0 && candidate.length > 2 && !categoryAnswers.has(candidate) && isWithinEditDistance(candidate, compactCandidate, maxDistance))), phoneticText = [];
+    for (let index = 0; index < words.length; index++) {
+        if (shouldCorrect(words[index]))
+            phoneticText.push(compactCandidate);
+        else if (compactCandidate.length > 5 && index + 1 < words.length && words[index].length > 1 && words[index + 1].length > 1 && isWithinEditDistance(words[index] + words[index + 1], compactCandidate, 1)) {
+            phoneticText.push(compactCandidate);
+            index++;
+        }
+        else
+            phoneticText.push(words[index]);
+    }
+    return phoneticText;
+}
+export { isPhoneticallySimilar, correctRecognitionResult };

@@ -1,55 +1,59 @@
-import { $, el } from "./renderer.js";
-
-const chatView={
-  sifir(){
-    this.var=this.sus=false;
-    this.yeni=0;
-    this.gelen=[];
-    $("chatI").value="";
-    $("chatL").textContent="";
-    $("chatL").append(el("p","İlk mesajı sen yaz.","not"));
-    this.kapat();
-    this.ui()
-  },
-  goster(on){
-    on=on&&this.var;
-    if($("bChat").hidden===!on)return;
-    $("bChat").hidden=!on;
-    if(!on)this.kapat()
-  },
-  ui(){
-    $("bChat").lastChild.textContent=this.yeni?this.yeni>9?"9+":this.yeni:"";
-    const t="Sohbet"+(this.yeni?", "+this.yeni+" yeni mesaj":"");
-    $("bChat").setAttribute("aria-label",t);
-    $("bChat").title=t;
-    $("bChat").setAttribute("aria-expanded",!$("chat").hidden);
-    $("bSus").textContent=this.sus?"Geri aç":"Sustur";
-  },
-  ac(){
-    $("chat").hidden=false;
-    $("chatP").hidden=true;
-    this.yeni=0;
-    this.ui();
-    $("chatL").scrollTop=1e6;
-    $("chatI").focus({preventScroll:true})
-  },
-  kapat(){
-    $("chat").hidden=$("chatP").hidden=true;
-    $("bChat").setAttribute("aria-expanded",false)
-  },
-  yaziyor(){
-    return !$("chat").hidden&&document.activeElement===$("chatI")&&!!$("chatI").value
-  },
-  // Dar ekranda kutu soruyu örter: sıra sana gelince kapanır, yazmaktaysan kapanmaz
-  sira(){
-    if(!$("chat").hidden&&!this.yaziyor()&&matchMedia("(max-width:860px)").matches)this.kapat()
-  },
-  ekle(m,cls){
-    const l=$("chatL"),n=l.querySelector(".not");
-    if(n)n.remove();
-    l.append(el("p",m,cls));
-    while(l.children.length>100)l.firstChild.remove();
-    l.scrollTop=1e6;
-  },
+import { getElement, createElement } from "./renderer.js";
+const chatView = {
+    resetChat() {
+        this.isSupported = this.isMuted = false;
+        this.unreadCount = 0;
+        this.receivedAt = [];
+        getElement("chatInput").value = "";
+        getElement("chatMessages").textContent = "";
+        getElement("chatMessages").append(createElement("p", "İlk mesajı sen yaz.", "not"));
+        this.closeChat();
+        this.updateControls();
+    },
+    setVisible(isVisible) {
+        isVisible = isVisible && this.isSupported;
+        if (getElement("chatButton").hidden === !isVisible)
+            return;
+        getElement("chatButton").hidden = !isVisible;
+        if (!isVisible)
+            this.closeChat();
+    },
+    updateControls() {
+        getElement("chatButton").lastChild.textContent = this.unreadCount ? this.unreadCount > 9 ? "9+" : this.unreadCount : "";
+        const label = "Sohbet" + (this.unreadCount ? ", " + this.unreadCount + " yeni mesaj" : "");
+        getElement("chatButton").setAttribute("aria-label", label);
+        getElement("chatButton").title = label;
+        getElement("chatButton").setAttribute("aria-expanded", !getElement("chatPanel").hidden);
+        getElement("muteChatButton").textContent = this.isMuted ? "Geri aç" : "Sustur";
+    },
+    openChat() {
+        getElement("chatPanel").hidden = false;
+        getElement("chatPreview").hidden = true;
+        this.unreadCount = 0;
+        this.updateControls();
+        getElement("chatMessages").scrollTop = 1e6;
+        getElement("chatInput").focus({ preventScroll: true });
+    },
+    closeChat() {
+        getElement("chatPanel").hidden = getElement("chatPreview").hidden = true;
+        getElement("chatButton").setAttribute("aria-expanded", false);
+    },
+    isComposing() {
+        return !getElement("chatPanel").hidden && document.activeElement === getElement("chatInput") && !!getElement("chatInput").value;
+    },
+    // On narrow screens, close chat at the local turn unless the player is composing a message.
+    handleTurnChange() {
+        if (!getElement("chatPanel").hidden && !this.isComposing() && matchMedia("(max-width:860px)").matches)
+            this.closeChat();
+    },
+    appendMessage(message, className) {
+        const list = getElement("chatMessages"), placeholder = list.querySelector(".not");
+        if (placeholder)
+            placeholder.remove();
+        list.append(createElement("p", message, className));
+        while (list.children.length > 100)
+            list.firstChild.remove();
+        list.scrollTop = 1e6;
+    },
 };
 export { chatView };

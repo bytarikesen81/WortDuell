@@ -1,33 +1,38 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WORDS,EKTR,EKDE } from '../../../src/model/vocab/vocabulary.js';
-import { ASKS } from '../../../src/model/vocab/questions.js';
-import { pool,KAT } from '../../../src/model/vocab/categories.js';
-import { right,pasDedi } from '../../../src/model/validation/validator.js';
-test('Kayıtlar ve kategoriler eksiksiz',()=>{
-  assert.equal(WORDS.length,1820); assert.equal(ASKS.length,311); assert.equal(KAT.length,15);
-  assert.equal(new Set(WORDS.map(w=>w.de[0])).size,1704);
-  for(const k of KAT) assert.ok(pool(k).length>0);
-  assert.ok(EKTR.size && EKDE.size && ASKS.some(w=>w.ek));
+import { VOCABULARY_RECORDS, TURKISH_ALTERNATIVES, GERMAN_ALTERNATIVES } from '../../../src/model/vocab/vocabulary.js';
+import { QUESTION_RECORDS } from '../../../src/model/vocab/questions.js';
+import { getCategoryPool, CATEGORY_NAMES } from '../../../src/model/vocab/categories.js';
+import { validateAnswer, isPassCommand } from '../../../src/model/validation/validator.js';
+test("Vocabulary records and categories are complete", () => {
+    assert.equal(VOCABULARY_RECORDS.length, 1820);
+    assert.equal(QUESTION_RECORDS.length, 311);
+    assert.equal(CATEGORY_NAMES.length, 15);
+    assert.equal(new Set(VOCABULARY_RECORDS.map(record => record.germanAnswers[0])).size, 1704);
+    for (const key of CATEGORY_NAMES)
+        assert.ok(getCategoryPool(key).length > 0);
+    assert.ok(TURKISH_ALTERNATIVES.size && GERMAN_ALTERNATIVES.size && QUESTION_RECORDS.some(record => record.additionalAnswers));
 });
-test('Karma havuz Almanca başlıkları tekilleştirir',()=>{
-  const rows=pool('A1+A2+B1+Yemekler');
-  assert.equal(rows.length,new Set(rows.map(w=>w.de[0])).size);
+test("Mixed pools deduplicate primary German expressions", () => {
+    const rows = getCategoryPool('A1+A2+B1+Yemekler');
+    assert.equal(rows.length, new Set(rows.map(record => record.germanAnswers[0])).size);
 });
-test('Artikel, yazılı cevap ve çeviri yönü',()=>{
-  const w=WORDS.find(w=>w.de[0]==='der Dienstag');
-  assert.ok(right('SALI',w,'de',false,false));
-  assert.ok(right('Dienstag',w,'tr',false,false));
-  assert.ok(!right('Dienstag',w,'tr',true,false));
-  assert.ok(right('der Dienstag',w,'tr',true,false));
-  assert.ok(!right('unrelated',w,'tr',false,false));
+test("Article requirement, typed answers, and translation direction", () => {
+    const record = VOCABULARY_RECORDS.find(record => record.germanAnswers[0] === 'der Dienstag');
+    assert.ok(validateAnswer('SALI', record, 'de', false, false));
+    assert.ok(validateAnswer('Dienstag', record, 'tr', false, false));
+    assert.ok(!validateAnswer('Dienstag', record, 'tr', true, false));
+    assert.ok(validateAnswer('der Dienstag', record, 'tr', true, false));
+    assert.ok(!validateAnswer('unrelated', record, 'tr', false, false));
 });
-test('Pas komutu ve tekrarlı sesli pas',()=>{
-  assert.ok(pasDedi(['pas geç']));assert.ok(pasDedi(['pass pass']));assert.ok(!pasDedi(['was']));
+test("Pass commands and repeated spoken pass variants", () => {
+    assert.ok(isPassCommand(['pas geç']));
+    assert.ok(isPassCommand(['pass pass']));
+    assert.ok(!isPassCommand(['was']));
 });
-test('Dört soru kategorisinin cevapları işlenir',()=>{
-  for(const k of new Set(ASKS.map(w=>w.lv))) {
-    const w=ASKS.find(x=>x.lv===k);
-    assert.ok(right(w.de[0],w,'tr',false,false),k);
-  }
+test("Answers are accepted for all four question categories", () => {
+    for (const key of new Set(QUESTION_RECORDS.map(record => record.category))) {
+        const record = QUESTION_RECORDS.find(entry => entry.category === key);
+        assert.ok(validateAnswer(record.germanAnswers[0], record, 'tr', false, false), key);
+    }
 });
