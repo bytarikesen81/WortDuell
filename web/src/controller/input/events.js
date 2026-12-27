@@ -14,7 +14,7 @@ import { renderMatchmakingHeading, openMatchmakingScreen, renderMatchmakingScree
 import { presence } from "../network/presence.js";
 import { connection } from "../network/peer.js";
 import { goHome, startMatch } from "../game/game-controller.js";
-import { renderHomeScreen } from "../../view/ui/screens/home.js";
+import { renderHomeScreen, renderLaunchPanel } from "../../view/ui/screens/home.js";
 import { CATEGORY_NAMES, isLevelSelection } from "../../model/vocab/categories.js";
 import { microphoneTest } from "../audio/microphone.js";
 import { handlePostGameAction } from "../session/match-controller.js";
@@ -188,13 +188,37 @@ function bindInputEvents() {
         session.localPlayerIndex = "both";
         openRoom([getElement("firstPlayerName").value.trim() || "Oyuncu 1", getElement("secondPlayerName").value.trim() || "Oyuncu 2"], "local");
     };
+    const requirePlayerName = () => {
+        const nameInput = getElement("onlinePlayerName");
+        const nameError = getElement("playerNameError");
+        if (nameInput.value.trim()) {
+            nameError.hidden = true;
+            return true;
+        }
+        renderLaunchPanel("launchMain", true);
+        nameError.hidden = false;
+        nameInput.focus();
+        return false;
+    };
+    getElement("onlinePlayerName").oninput = () => {
+        if (getElement("onlinePlayerName").value.trim())
+            getElement("playerNameError").hidden = true;
+    };
     getElement("soloGameButton").onclick = () => {
+        if (!requirePlayerName())
+            return;
         session.localPlayerIndex = "both";
         openRoom([getElement("onlinePlayerName").value.trim() || "Sen"], "solo");
     };
     getElement("hostButton").onclick = () => hostRoom();
+    getElement("duelMenuButton").onclick = () => { if (requirePlayerName()) renderLaunchPanel("launchDuel"); };
+    getElement("joinMenuButton").onclick = () => { if (requirePlayerName()) renderLaunchPanel("launchJoin"); };
+    getElement("duelBackButton").onclick = () => renderLaunchPanel("launchMain", true);
+    getElement("joinBackButton").onclick = () => renderLaunchPanel("launchDuel", true);
     getElement("onlineForm").onsubmit = event => {
         event.preventDefault();
+        if (getElement("launchJoin").hidden)
+            return;
         const code = getElement("roomCode").value.trim().toLocaleUpperCase("en");
         if (!/^[A-Z]{5}$/.test(code)) {
             getElement("statusMessage").textContent = "Oda kodu 5 harften oluşur.";
@@ -225,6 +249,7 @@ function bindInputEvents() {
         getElement("statusMessage").textContent = "Mikrofon iznini tekrar tekrar sormaması için oyunu Baslat.bat ile aç.";
     const invitedRoomCode = new URLSearchParams(location.search).get("oda");
     if (invitedRoomCode) {
+        renderLaunchPanel("launchJoin");
         getElement("roomCode").value = invitedRoomCode.slice(0, 5).toUpperCase();
         getElement("inviteDescription").textContent = "Arkadaşın seni düelloya çağırdı. Adını yaz ve Katıl’a bas.";
         getElement("onlineForm").scrollIntoView({ block: "center" });

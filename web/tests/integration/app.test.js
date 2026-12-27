@@ -110,6 +110,7 @@ test("Search button cancels category and wildcard searches without leaving the s
 function selectBeginnerCategory() { get("roomCategories").children.find(item => item.dataset.category === 'A1').onclick(); }
 test("Simulated DOM: cards, solo game, pass, expiration, and rematch", async () => {
     assert.equal(get("roomCategories").children.length, 15);
+    get("onlinePlayerName").value = "Test Player";
     get("soloGameButton").onclick();
     selectBeginnerCategory();
     get("startButton").onclick();

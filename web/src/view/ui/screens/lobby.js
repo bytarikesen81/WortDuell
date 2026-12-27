@@ -2,8 +2,8 @@ import { splitCategories, getPoolDescription, isQuestionSelection, isLevelSelect
 import { screenState, showScreen, getElement, getPlayerSeats, createElement } from "../renderer.js";
 import { setCategoryGroup } from "./home.js";
 import { animateDirectionChange, applyCategoryColors, CATEGORY_DESCRIPTIONS } from "../components/cards.js";
-let session;
-function bindRoomScreen(actions) { ({ session } = actions); }
+let session, copyInvite;
+function bindRoomScreen(actions) { ({ session, copyInvite } = actions); }
 const getSelectionHint = selection => splitCategories(selection).length > 1 ? splitCategories(selection).length + " kategori karışık, " + getPoolDescription(selection) + ". Çıkarmak için tekrar bas." : "Birden fazla seçebilirsin, sorular karışık gelir.";
 function renderRoomScreen() {
     const gameConfig = session.roomState.gameConfig, isOwner = session.localPlayerIndex !== 1, isFull = session.roomState.playerNames.every(Boolean), isSolo = session.roomState.playerNames.length < 2, isQuestionMode = !!gameConfig.category && isQuestionSelection(gameConfig.category);

@@ -63,7 +63,7 @@ const presence = {
         statusLabel.textContent = this.playersById.size + 1 + " kişi";
         statusLabel.append(createElement("span", " çevrimiçi", "desktop-label"));
         const waitingCount = this.getWaitingPlayers().length, waitingLabel = waitingCount ? ` (${waitingCount} kişi bekliyor)` : "";
-        renderIconButton("findOpponentButton", "players", "Rastgele rakip bul" + waitingLabel);
+        getElement("quickPlayLabel").textContent = "Hızlı Oyun" + waitingLabel;
         renderIconButton("anyOpponentButton", "shuffle", "Fark etmez" + waitingLabel);
         if (!getElement("matchmakingScreen").hidden)
             renderMatchmakingScreen();

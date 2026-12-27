@@ -65,3 +65,19 @@ body[data-screen=homeScreen]::before{content:"";position:absolute;inset:0 0 auto
 .how h2{font-size:clamp(1.5rem,3vw,2.6rem)}
 .how p{max-width:34ch;font-size:1.06rem}
 .site-footer{padding:10px 16px;text-align:center;font-size:.75rem;opacity:.72}
+.gate{overflow:hidden}
+.launch-panel{display:grid;gap:12px;animation:panel-enter .24s ease-out}
+.launch-panel.backward{animation-name:panel-return}
+.gate .mode-button{display:grid;gap:7px;text-align:left;width:100%;padding:16px;white-space:normal}
+.gate .mode-button{grid-template-columns:32px minmax(0,1fr);align-items:center;column-gap:12px}
+.mode-icon{width:32px;height:32px;object-fit:contain;transition:filter .16s}
+.mode-button:hover .mode-icon{filter:invert(1)}
+.mode-copy{display:grid;gap:7px;min-width:0}
+.gate .launch-panel>.button{background:#fff;color:#000;transition:background-color .16s,color .16s,transform 80ms,box-shadow 80ms}
+.gate .launch-panel>.button:hover{background:#000;color:#fff}
+.gate .launch-panel>.button.secondary{background:#fff;color:#000}
+.gate .launch-panel>.button.secondary:hover{background:#000;color:#fff}
+.mode-button small{font-family:"Onest",system-ui,sans-serif;font-size:.82rem;font-weight:500;line-height:1.45;opacity:.85}
+.field-error{display:block;color:#b32a0f;font-size:.85rem;font-weight:650;margin-top:-10px}
+@keyframes panel-enter{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+@keyframes panel-return{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:translateX(0)}}

@@ -50,4 +50,14 @@ function renderHomeScreen() {
         getElement("categoryBoard").append(button);
     });
 }
-export { setCategoryGroup, renderHomeScreen, bindHomeScreen };
+function renderLaunchPanel(panelId, isBack = false) {
+    getElement("playerNameField").hidden = panelId !== "launchMain";
+    for (const id of ["launchMain", "launchDuel", "launchJoin"]) {
+        const panel = getElement(id);
+        panel.hidden = id !== panelId;
+        panel.classList.toggle("backward", isBack);
+    }
+    getElement("statusMessage").textContent = "";
+    getElement(panelId).querySelector("input, button").focus();
+}
+export { setCategoryGroup, renderHomeScreen, bindHomeScreen, renderLaunchPanel };

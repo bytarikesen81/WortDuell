@@ -24,6 +24,7 @@ function showScreen(elementId, screen = elementId) {
     SCREENS.forEach(screenId => getElement(screenId).hidden = screenId !== elementId);
     document.body.dataset.screen = screen;
     getElement("feedbackLink").hidden = getElement("microphoneTestButton").hidden = elementId !== "homeScreen";
+    getElement("coffeeLink").hidden = elementId !== "homeScreen";
     getElement("quitButton").hidden = elementId === "homeScreen" || elementId === "connectionScreen";
     if (screen !== "gameScreen")
         delete document.body.dataset.activePlayerIndex;

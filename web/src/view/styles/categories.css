@@ -15,3 +15,4 @@
 .question-card .question-description{white-space:pre-line}
 .desktop-label{white-space:pre}.mobile-label{display:none}
 #feedbackLink{color:var(--ink);text-decoration:none}
+#coffeeLink,#coffeeLink:visited,#coffeeLink:hover,#coffeeLink:active{background:#ffdd00;color:#000;text-decoration:none}

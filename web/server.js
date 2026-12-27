@@ -3,14 +3,14 @@ import {readFile} from 'node:fs/promises';
 import {extname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-const mime = {'.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.json':'application/json'};
+const mime = {'.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.json':'application/json', '.png':'image/png'};
 export function makeServer() {
   return createServer(async (req,res) => {
     try {
       const url = new URL(req.url,'http://localhost');
       const name = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
       const type = mime[extname(name)];
-      if (!type || !/^(?:index\.html|(?:src|data|tests\/e2e)\/[a-zA-Z0-9_./-]+)$/.test(name) || name.includes('..')) {
+      if (!type || !/^(?:index\.html|(?:src|data|res\/assets\/icons|tests\/e2e)\/[a-zA-Z0-9_./-]+)$/.test(name) || name.includes('..')) {
         throw new Error('Unsupported path');
       }
       const data = await readFile(new URL(name,import.meta.url));
