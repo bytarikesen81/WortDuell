@@ -18,6 +18,7 @@ function showScreen(elementId, screen = elementId) {
     getElement("matchScoreboard").hidden = !(isMatchScreen && session.gameState?.playerNames.length > 1 && session.gameState?.wins?.length);
     getElement("hearPreference").hidden = getElement("talkPreference").hidden = elementId !== "matchmakingScreen";
     getElement("hearButton").hidden = getElement("talkButton").hidden = !isConnected || (elementId !== "gameScreen" && elementId !== "resultsScreen");
+    getElement("restartSoloButton").hidden = screen !== "gameScreen" || session.roomState?.mode !== "solo" || !session.gameState;
     chatController.setVisible(isConnected && (elementId === "gameScreen" || elementId === "resultsScreen"));
     if (!getElement(elementId).hidden && document.body.dataset.screen === screen)
         return;

@@ -13,7 +13,7 @@ import { matchmaking } from "../network/matchmaking.js";
 import { renderMatchmakingHeading, openMatchmakingScreen, renderMatchmakingScreen } from "../../view/ui/screens/selection.js";
 import { presence } from "../network/presence.js";
 import { connection } from "../network/peer.js";
-import { goHome, startMatch } from "../game/game-controller.js";
+import { goHome, startMatch, restartSoloMatch } from "../game/game-controller.js";
 import { renderHomeScreen, renderLaunchPanel } from "../../view/ui/screens/home.js";
 import { CATEGORY_NAMES, isLevelSelection } from "../../model/vocab/categories.js";
 import { microphoneTest } from "../audio/microphone.js";
@@ -233,6 +233,7 @@ function bindInputEvents() {
     getElement("microphoneDialog").onclose = () => microphoneTest.close();
     getElement("categorySelectionButton").onclick = () => handlePostGameAction("room", 0);
     getElement("quitButton").onclick = getElement("leaveButton").onclick = getElement("logoButton").onclick = () => goHome();
+    getElement("restartSoloButton").onclick = restartSoloMatch;
     getElement("rematchButton").onclick = () => handlePostGameAction("rematch", 0);
     getElement("newOpponentButton").onclick = () => {
         connection.close();

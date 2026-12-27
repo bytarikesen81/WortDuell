@@ -118,6 +118,18 @@ test("Simulated DOM: cards, solo game, pass, expiration, and rematch", async () 
     advanceTestClock(3000);
     assert.equal(session.gameState.phase, "playing");
     assert.equal(get("matchScoreboard").hidden, true);
+    assert.equal(get("restartSoloButton").hidden, false);
+    const previousGame = session.gameState;
+    advanceTestClock(1200);
+    get("restartSoloButton").onclick();
+    assert.notEqual(session.gameState, previousGame);
+    assert.equal(session.gameState.phase, "countdown");
+    assert.equal(session.gameState.remainingTimeMs[0], 45000);
+    assert.equal(session.gameState.scores[0], 0);
+    get("passButton").onclick();
+    advanceTestClock(3000);
+    assert.equal(session.gameState.phase, "playing");
+    assert.equal(session.gameState.questionId, 1);
     get("passButton").onclick();
     assert.ok(session.gameState.answerReveal);
     advanceTestClock(3000);

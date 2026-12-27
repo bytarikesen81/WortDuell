@@ -54,6 +54,15 @@ function publishGameState() {
         connection.send({ type: "state", gameState: session.gameState });
     renderGameScreen();
 }
+function restartSoloMatch() {
+    if (session.roomState?.mode !== "solo" || !session.gameState || document.body.dataset.screen !== "gameScreen")
+        return;
+    session.startGeneration++;
+    speechRecognition.pauseRecognition();
+    screenState.renderedPhase = "";
+    screenState.renderedQuestionId = -1;
+    beginGame([...session.roomState.playerNames], "solo", { ...session.roomState.gameConfig });
+}
 function goHome(message) {
     session.startGeneration++;
     stopClock();
@@ -92,4 +101,4 @@ async function startMatch() {
         beginGame([...session.roomState.playerNames], session.roomState.mode, gameConfig);
     }
 }
-export { beginGame, submitAnswer, passQuestion, goHome, startMatch };
+export { beginGame, submitAnswer, passQuestion, goHome, startMatch, restartSoloMatch };
