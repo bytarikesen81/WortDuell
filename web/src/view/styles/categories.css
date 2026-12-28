@@ -13,6 +13,6 @@
 .board-container .category-tabs{background:#ffffff26;margin-bottom:22px}
 .board-container .category-tabs button:not([aria-pressed=true]){color:#fff}
 .question-card .question-description{white-space:pre-line}
-.desktop-label{white-space:pre}.mobile-label{display:none}
+.desktop-label{white-space:pre}
 #feedbackLink{color:var(--ink);text-decoration:none}
 #coffeeLink,#coffeeLink:visited,#coffeeLink:hover,#coffeeLink:active{background:#ffdd00;color:#000;text-decoration:none}

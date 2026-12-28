@@ -1,4 +1,5 @@
 import {createServer} from 'node:http';
+import {isIP} from 'node:net';
 import {readFile} from 'node:fs/promises';
 import {extname} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -20,6 +21,15 @@ export function makeServer() {
   });
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  const port = Number(process.env.PORT || 8080);
-  makeServer().listen(port,'127.0.0.1',()=>console.log('WortDuell → http://127.0.0.1:'+port));
+  const host = process.argv[2] || '127.0.0.1';
+  const portText = process.argv[3] || process.env.PORT || '8080';
+  const port = Number(portText);
+  const ipVersion = isIP(host);
+  if (!ipVersion || !/^\d+$/.test(portText) || port < 1 || port > 65535) {
+    console.error('Expected an IPv4 or IPv6 address and a port from 1 to 65535.');
+    process.exitCode = 1;
+  } else {
+    const urlHost = ipVersion === 6 ? '[' + host + ']' : host;
+    makeServer().listen(port, host, () => console.log('WortDuell: http://' + urlHost + ':' + port + '/'));
+  }
 }

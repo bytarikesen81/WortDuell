@@ -6,7 +6,9 @@ A German–Turkish vocabulary duel extracted from Mehmet Emir Esen's single-file
 
 Use Node.js 22 or 24. From the repository root, run `npm --prefix web start`; from `web/`, run `npm start`. On Windows, `web/runserver.bat` starts the same server. Open http://127.0.0.1:8080/ and stop the process with Ctrl+C.
 
-Set `PORT` to use another port. In PowerShell, for example: `$env:PORT='8187'`, followed by `npm.cmd --prefix web start`. Use `npm.cmd` when the execution policy blocks `npm.ps1`; changing the system policy is unnecessary. Do not stop another process merely because it occupies port 8080.
+Pass the bind IP and port in that order. From the repository root, run `web\runserver.bat 0.0.0.0 8187` or `npm --prefix web start -- 0.0.0.0 8187`. From `web/`, use `node server.js 0.0.0.0 8187`. Binding to `0.0.0.0` listens on all IPv4 interfaces. Use the computer's LAN IP to connect from another device.
+
+The IP defaults to `127.0.0.1`. The port argument takes precedence over `PORT`, which defaults to `8080`. In PowerShell, set `$env:PORT='8187'` before running `npm.cmd --prefix web start` to override only the port. Use `npm.cmd` when the execution policy blocks `npm.ps1`.
 
 No build or dependency installation is required. Serve ES modules and JSON over HTTP; opening index.html through `file://` is insufficient.
 
