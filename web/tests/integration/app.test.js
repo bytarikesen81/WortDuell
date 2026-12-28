@@ -314,19 +314,20 @@ async function setupNetwork(context, pair) {
 
 for (const pair of ['TR-DE', 'EN-DE']) {
     test(pair + ' private host only admits matching players and retains its pair after disconnect', async context => {
-        const { connection, hostRoom, other, setLanguageMode, translate } = await setupNetwork(context, pair);
+        const { connection, hostRoom, other, setLanguageMode } = await setupNetwork(context, pair);
         await hostRoom();
         connection.peer.emit('open');
         assert.equal(session.roomState.languagePair, pair);
         assert.equal(setLanguageMode(other), pair);
         assert.throws(() => { session.roomState.languagePair = other; }, TypeError);
+        const previousNotification = get('notification').textContent;
         for (const hello of [{ t: 'hi', lp: other }, { t: 'hi', lp: null }, { t: 'hi', lp: pair, q: { lp: other } }]) {
             const rejected = new TestChannel();
             connection.peer.emit('connection', rejected);
             rejected.emit('data', hello);
             rejected.emit('data', { t: 'hi', lp: pair });
             assert.equal(rejected.sent[0].t, 'languageMismatch');
-            assert.equal(get('notification').textContent, translate('languageMismatch'));
+            assert.equal(get('notification').textContent, previousNotification);
             assert.equal(connection.channel, null);
             assert.equal(session.roomState.playerNames[1], null);
         }

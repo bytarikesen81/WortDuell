@@ -24,7 +24,6 @@ function rejectLanguageMismatch(channel) {
     if (channel.open)
         channel.send({ type: 'languageMismatch' });
     setTimeout(() => channel.close(), 500);
-    showNotification(translate('languageMismatch'));
 }
 const connection = {
     role: null,
