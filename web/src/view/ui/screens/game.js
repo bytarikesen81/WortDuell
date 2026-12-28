@@ -11,6 +11,7 @@ function bindGameScreen(actions) {
 }
 const formatRemainingTime = remainingTimeMs => (Math.ceil(remainingTimeMs / 100) / 10).toFixed(1).replace(".", ",");
 function showRecognitionFeedback(remainingTimeMs, isLive) {
+    getElement("retryRecognition").disabled = !(IS_MOBILE_DEVICE && speechRecognition.isSupported && canSubmitAnswer());
     getElement("recognitionFeedback").textContent = remainingTimeMs;
     getElement("recognitionFeedback").className = "heard" + (isLive ? " live" : "");
 }

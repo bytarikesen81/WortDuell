@@ -233,6 +233,7 @@ function bindInputEvents() {
         joinRoom(code);
     };
     getElement("microphoneTestButton").onclick = () => microphoneTest.open();
+    getElement("retryRecognition").onclick = () => speechRecognition.retryForQuestion();
     getElement("microphoneDialog").onclose = () => microphoneTest.close();
     getElement("categorySelectionButton").onclick = () => handlePostGameAction("room", 0);
     getElement("quitButton").onclick = getElement("leaveButton").onclick = getElement("logoButton").onclick = () => goHome();

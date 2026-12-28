@@ -20,8 +20,11 @@ const voiceChat = {
     },
     /* The microphone normally serves recognition and outgoing voice together. If a mobile device cannot share it, reserve recognition for the local turn and transmit voice during the opponent turn. Recheck after reopening the page. */
     usesExclusiveMicrophone: false,
+    isSynchronizing: false,
     shouldResynchronize: false,
-    hasSharedMicrophone() { return IS_MOBILE_DEVICE && !!connection.microphoneStream && !this.usesExclusiveMicrophone; },
+    hasSharedMicrophone() {
+        return IS_MOBILE_DEVICE && !this.usesExclusiveMicrophone && (!!connection.microphoneStream || this.isSynchronizing);
+    },
     canListenContinuously() { return IS_MOBILE_DEVICE && !this.usesExclusiveMicrophone && this.shouldTransmitAudio && !!connection.channel; }, // Keep recognition running throughout the match when microphone sharing is available.
     shouldReserveMicrophone() {
         return IS_MOBILE_DEVICE && speechRecognition.isEnabled && this.usesExclusiveMicrophone && (this.isStartingMatch || (!!session.gameState && (session.gameState.phase === "countdown" || canSubmitAnswer())));
@@ -75,10 +78,13 @@ const voiceChat = {
         }
         if (!channel || !this.shouldTransmitAudio || connection.microphoneStream)
             return;
-        this.pendingConnection = true;
+        if (channel.isRelayed && !audioRelay.isSupported())
+            return;
+        this.isSynchronizing = true;
+        let stream;
         try {
-            const stream = await captureAudio();
-            if (connection.channel !== channel || this.shouldReserveMicrophone() || (IS_MOBILE_DEVICE && !this.shouldTransmitAudio))
+            stream = await captureAudio();
+            if (connection.channel !== channel || this.shouldReserveMicrophone() || !this.shouldTransmitAudio)
                 stream.getTracks().forEach(track => track.stop());
             else if (channel.isRelayed) {
                 connection.microphoneStream = stream;
@@ -91,18 +97,24 @@ const voiceChat = {
                     connection.mediaCalls.push(connection.microphoneCall = call);
                 }
                 else
-                    stream.getTracks().forEach(track => track.stop());
+                    throw new Error("Unable to start the microphone call");
             }
         }
         catch (error) {
-            if (connection.channel === channel) {
+            if (stream && connection.microphoneStream === stream)
+                this.releaseMicrophone();
+            else if (stream)
+                stream.getTracks().forEach(track => track.stop());
+            if (connection.channel === channel && this.shouldTransmitAudio && !this.shouldReserveMicrophone()) {
                 this.shouldTransmitAudio = false;
-                showNotification(translate('voiceUnavailable'));
+                showNotification(translate(error.name === 'NotAllowedError' ? 'permissionDenied' : 'voiceUnavailable'));
             }
+        }
+        finally {
+            this.isSynchronizing = false;
         }
         if (IS_MOBILE_DEVICE && connection.microphoneStream && !this.usesExclusiveMicrophone)
             microphoneMonitor.startMonitoring(connection.microphoneStream);
-        this.pendingConnection = false;
         this.updateControls();
         if (this.shouldResynchronize) {
             this.shouldResynchronize = false;

@@ -202,6 +202,8 @@ export default Object.freeze({
     unmuteSelf: 'Unmute my microphone',
     invalidCode: 'The room code must be 5 letters.',
     testMicrophone: 'Test your microphone',
+    retryRecognition: 'Restart voice answers',
+    retrySpeechHint: 'Tap the microphone to try again or type your answer.',
     localPermission: 'Launch the game with Baslat.bat to avoid repeated microphone permission prompts.',
     invited: 'Your friend invited you to a duel. Enter your name and press Join.',
     openingMicrophone: 'Turning on the microphone',

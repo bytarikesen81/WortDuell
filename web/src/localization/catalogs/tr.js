@@ -202,6 +202,8 @@ export default Object.freeze({
     unmuteSelf: 'Sesim gitsin',
     invalidCode: 'Oda kodu 5 harften oluşur.',
     testMicrophone: 'Mikrofonunu dene',
+    retryRecognition: 'Sesli cevabı yeniden başlat',
+    retrySpeechHint: 'Tekrar denemek için mikrofona dokun veya cevabını yaz.',
     localPermission: 'Mikrofon iznini tekrar tekrar sormaması için oyunu Baslat.bat ile aç.',
     invited: 'Arkadaşın seni düelloya çağırdı. Adını yaz ve Katıl’a bas.',
     openingMicrophone: 'Mikrofon açılıyor',

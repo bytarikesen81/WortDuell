@@ -29,7 +29,14 @@ const speechRecognition = {
     start() {
         if (!this.isEnabled || !this.language || this.recognizer)
             return;
-        const recognizer = this.recognizer = new this.RecognitionConstructor(), startedAt = Date.now();
+        let recognizer;
+        try {
+            recognizer = this.recognizer = new this.RecognitionConstructor();
+        } catch {
+            return this.handleFailure(translate('speechUnavailable'));
+        }
+        const startedAt = Date.now();
+        const isCurrent = () => this.isEnabled && this.recognizer === recognizer && !recognizer.isAborted;
         let hasResult = false, errorReason = "";
         recognizer.lang = this.language;
         recognizer.continuous = !IS_MOBILE_DEVICE || voiceChat.canListenContinuously();
@@ -38,17 +45,23 @@ const speechRecognition = {
         this.processedResults = { resultIndex: 0, words: [] };
         this.skippedResults = { resultIndex: 0, words: [] };
         recognizer.onstart = () => {
+            if (!isCurrent()) return;
+            recognizer.hasStarted = true;
             this.ensureReady();
             if (this.testCallback)
                 this.testCallback("on");
+            else if (IS_MOBILE_DEVICE && this.questionId !== null && canSubmitAnswer())
+                showRecognitionFeedback(this.getInputHint(), true);
         };
         recognizer.onsoundstart = recognizer.onspeechstart = () => {
+            if (!isCurrent()) return;
             this.hasDetectedSound = true;
             recognizer.lastSoundAt = Date.now();
             if (this.testCallback)
                 this.testCallback("sound");
         };
         recognizer.onresult = event => {
+            if (!isCurrent() || !event.results.length) return;
             hasResult = this.hasDetectedSound = true;
             this.failureCount = 0;
             this.lastResultAt = Date.now();
@@ -60,9 +73,11 @@ const speechRecognition = {
                 this.restartSession();
         };
         recognizer.onerror = event => {
+            if (!isCurrent()) return;
             errorReason = event.error;
-            // If the device cannot share the microphone, alternate capture and recognition instead of disabling recognition.
-            if (voiceChat.hasSharedMicrophone() && !recognizer.isAborted && canSubmitAnswer() && (errorReason === "audio-capture" || (errorReason === "aborted" && microphoneMonitor.hasRepeatedFailures())))
+            // Mobile capture can conflict during warm-up, before either player can answer.
+            const needsRecognition = voiceChat.isStartingMatch || session.gameState?.phase === "countdown" || canSubmitAnswer();
+            if (voiceChat.hasSharedMicrophone() && needsRecognition && (errorReason === "audio-capture" || (errorReason === "aborted" && microphoneMonitor.hasRepeatedFailures())))
                 return voiceChat.useExclusiveMicrophone();
             if (errorReason === "not-allowed")
                 this.handleFailure(translate('permissionDenied'));
@@ -71,14 +86,15 @@ const speechRecognition = {
             else if (errorReason === "service-not-allowed" || errorReason === "language-not-supported")
                 this.handleFailure(translate('speechUnavailable'));
             // Another tab may interrupt recognition; yield when it is not the local turn.
-            else if (errorReason === "aborted" && !recognizer.isAborted && !canSubmitAnswer() && !this.testCallback) {
+            else if (errorReason === "aborted" && !needsRecognition && !this.testCallback) {
                 this.language = null;
                 this.ensureReady();
             }
         };
         recognizer.onend = () => {
-            if (this.recognizer === recognizer)
-                this.recognizer = null;
+            if (this.recognizer !== recognizer) return;
+            this.recognizer = null;
+            if (!this.isEnabled || !this.language) return;
             // Report repeated recognition failures rather than stopping after a single interruption.
             if (!recognizer.isAborted && !hasResult && (errorReason === "network" || (errorReason !== "no-speech" && errorReason !== "aborted" && Date.now() - startedAt < 1000)) && ++this.failureCount >= 4)
                 return this.handleFailure(errorReason === "network" ? translate('speechServiceError') : translate('speechUnavailable'));
@@ -89,24 +105,53 @@ const speechRecognition = {
         }
         catch (event) {
             this.recognizer = null;
-            this.handleFailure(translate('microphoneError'));
+            this.handleFailure(translate(event.name === 'NotAllowedError' ? 'permissionDenied' : 'microphoneError'));
         }
     },
-    // Start the replacement before aborting the previous session to avoid losing speech.
+    // Mobile recognizers may reject a second session until the first has ended.
     restartSession() {
         const recognizer = this.recognizer;
         if (!recognizer || !this.isEnabled || !this.language)
             return;
+        if (IS_MOBILE_DEVICE)
+            return this.abortCurrentSession();
         recognizer.isAborted = true;
         this.recognizer = null;
         this.start();
         recognizer.abort();
     },
     abortCurrentSession() {
-        if (this.recognizer) {
-            this.recognizer.isAborted = true;
-            this.recognizer.abort();
+        const recognizer = this.recognizer;
+        if (!recognizer || recognizer.isAborted) return;
+        recognizer.isAborted = true;
+        // Some mobile implementations omit the end event after an interruption.
+        if (IS_MOBILE_DEVICE)
+            setTimeout(() => {
+                if (this.recognizer !== recognizer) return;
+                this.recognizer = null;
+                this.start();
+            }, 1000);
+        try {
+            recognizer.abort();
+        } catch {
+            recognizer.onend();
         }
+    },
+    retryForQuestion() {
+        if (!IS_MOBILE_DEVICE || !this.isSupported || !canSubmitAnswer()) return;
+        const isListening = this.isEnabled && this.recognizer?.hasStarted;
+        this.enableForMatch();
+        this.failureCount = 0;
+        this.hasDetectedSound = false;
+        if (voiceChat.hasSharedMicrophone())
+            voiceChat.useExclusiveMicrophone();
+        else if (IS_MOBILE_DEVICE && voiceChat.usesExclusiveMicrophone)
+            voiceChat.synchronize();
+        // Wait for live capture to end. Failed starts need a fresh request within the tap.
+        this.abortCurrentSession();
+        if (!isListening) this.recognizer = null;
+        showRecognitionFeedback(this.getInputHint(), true);
+        this.listenForQuestion(getRecognitionLanguage(session.gameState.question.direction), session.gameState.questionId);
     },
     result(event) {
         // The browser can split and later merge unfinished speech; process interim parts as one utterance.
@@ -164,9 +209,11 @@ const speechRecognition = {
             return this.testCallback("fail", message);
         showNotification(message);
         if (canSubmitAnswer())
-            showRecognitionFeedback(translate('speechDisabled'));
+            showRecognitionFeedback(this.getInputHint());
     },
     getInputHint() {
+        if (!this.isEnabled && IS_MOBILE_DEVICE && this.isSupported)
+            return translate('retrySpeechHint');
         if (!this.isEnabled)
             return translate(this.errorMessage ? 'speechDisabled' : 'microphoneOff');
         if (!session.allowSpokenPass)
@@ -189,8 +236,10 @@ const speechRecognition = {
         clearTimeout(this.silenceTimerId);
         if (this.isEnabled)
             this.silenceTimerId = setTimeout(() => {
-                if (this.isEnabled && this.questionId === questionId && canSubmitAnswer())
-                    showRecognitionFeedback(this.hasDetectedSound ? translate('trySpeakingAgain') : translate('noSound'), this.hasDetectedSound);
+                if (!this.isEnabled || this.questionId !== questionId || !canSubmitAnswer()) return;
+                if (IS_MOBILE_DEVICE && !this.recognizer?.hasStarted)
+                    return showRecognitionFeedback(translate('retrySpeechHint'));
+                showRecognitionFeedback(this.hasDetectedSound ? translate('trySpeakingAgain') : translate('noSound'), this.hasDetectedSound);
             }, this.hasDetectedSound ? 4000 : 6000);
     },
     pauseRecognition() {
@@ -208,6 +257,7 @@ const speechRecognition = {
         this.questionId = null;
         this.language = null;
         clearTimeout(this.passTimerId);
+        clearTimeout(this.silenceTimerId);
         this.abortCurrentSession();
     },
     // Request microphone permission before starting the game clock. Continue with typed answers if capture stalls.
