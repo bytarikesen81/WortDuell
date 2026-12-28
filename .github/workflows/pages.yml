@@ -1,0 +1,44 @@
+name: Deploy WortDuell to GitHub Pages
+
+on:
+  push:
+    branches: [refactor/multi-lang]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/refactor/multi-lang'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Run tests
+        run: npm --prefix web test
+      - name: Prepare static site
+        run: |
+          mkdir -p site/res
+          cp -R web/index.html web/src web/data site/
+          cp -R web/res/assets site/res/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
