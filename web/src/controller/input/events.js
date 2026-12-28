@@ -1,5 +1,9 @@
+import { activeLanguageMode, isLanguageModeLocked } from '../../localization/language-modes.js';
+import { initializeLocalization } from '../../view/ui/initialize-localization.js';
+import { reloadVocabulary, isVocabularyAvailable } from '../../model/vocab/vocabulary.js';
+import { translate } from '../../localization/translate.js';
 import { audioEffects } from "../audio/effects.js";
-import { speechRecognition, SPEECH_UNAVAILABLE_MESSAGE } from "../audio/recognition.js";
+import { speechRecognition } from "../audio/recognition.js";
 import { canSubmitAnswer, session } from "../session/runtime.js";
 import { showRecognitionFeedback } from "../../view/ui/screens/game.js";
 import { chatController } from "../session/chat-controller.js";
@@ -15,7 +19,7 @@ import { presence } from "../network/presence.js";
 import { connection } from "../network/peer.js";
 import { goHome, startMatch, restartSoloMatch } from "../game/game-controller.js";
 import { renderHomeScreen, renderLaunchPanel } from "../../view/ui/screens/home.js";
-import { CATEGORY_NAMES, isLevelSelection } from "../../model/vocab/categories.js";
+import { AVAILABLE_CATEGORY_IDS, isLevelSelection } from "../../model/vocab/categories.js";
 import { microphoneTest } from "../audio/microphone.js";
 import { handlePostGameAction } from "../session/match-controller.js";
 import { deserializeVoicePreferences, serializeVoicePreferences } from '../network/protocol.js';
@@ -33,7 +37,7 @@ function bindInputEvents() {
     }, 250);
     speechRecognition.isSupported = speechRecognition.isEnabled = !!speechRecognition.RecognitionConstructor;
     if (!speechRecognition.isSupported)
-        speechRecognition.errorMessage = SPEECH_UNAVAILABLE_MESSAGE;
+        speechRecognition.errorMessage = translate('speechUnavailable');
     /* Each player enables spoken pass commands on their own device. */
     // Start with spoken pass disabled; do not restore the previous preference.
     try {
@@ -67,9 +71,9 @@ function bindInputEvents() {
         voiceChat.shouldTransmitAudio = !voiceChat.shouldTransmitAudio;
         voiceChat.synchronize();
         if (voiceChat.shouldTransmitAudio && voiceChat.shouldReserveMicrophone())
-            showNotification("Sıra sendeyken mikrofon cevaplarını dinliyor. Sıra rakibe geçince sesin ona gider.");
+            showNotification(translate('turnMicrophone'));
     };
-    renderIconButton("chatButton", "chatPanel", "Sohbet", null, true);
+    renderIconButton("chatButton", "chatPanel", translate('chat'), null, true);
     getElement("chatButton").append(createElement("i"));
     chatController.updateControls();
     getElement("chatButton").onclick = () => getElement("chatPanel").hidden ? chatController.openChat() : chatController.closeChat();
@@ -87,7 +91,7 @@ function bindInputEvents() {
     getElement("muteChatButton").onclick = () => {
         chatController.isMuted = !chatController.isMuted;
         chatController.updateControls();
-        showNotification(chatController.isMuted ? "Rakibinin mesajları artık gelmeyecek." : "Rakibinin mesajları yine gelecek.");
+        showNotification(chatController.isMuted ? translate('mutedChat') : translate('unmutedChat'));
     };
     getElement("chatForm").onsubmit = event => {
         event.preventDefault();
@@ -110,13 +114,14 @@ function bindInputEvents() {
                     voiceChat.preferences[key] = preferences[key];
     }
     catch (event) { }
+    const updatePreferences = [];
     [
-        ["hearPreference", "canHearOpponent", "speaker", "mutedSpeaker", "Rakibin sesini kapat", "Rakibin sesini aç"],
-        ["talkPreference", "shouldTransmitAudio", "microphone", "mutedMicrophone", "Sesim gitmesin", "Sesim gitsin"]
+        ["hearPreference", "canHearOpponent", "speaker", "mutedSpeaker", 'muteOpponent', 'hearOpponent'],
+        ["talkPreference", "shouldTransmitAudio", "microphone", "mutedMicrophone", 'muteSelf', 'unmuteSelf']
     ].forEach(([buttonId, key, enabledIcon, disabledIcon, enabledLabel, disabledLabel]) => {
         const updatePreferenceButton = () => {
             const isEnabled = voiceChat.preferences[key];
-            renderIconButton(buttonId, isEnabled ? enabledIcon : disabledIcon, isEnabled ? enabledLabel : disabledLabel, !isEnabled, true);
+            renderIconButton(buttonId, isEnabled ? enabledIcon : disabledIcon, translate(isEnabled ? enabledLabel : disabledLabel), !isEnabled, true);
         };
         getElement(buttonId).onclick = () => {
             voiceChat.preferences[key] = !voiceChat.preferences[key];
@@ -126,7 +131,7 @@ function bindInputEvents() {
             }
             catch (event) { }
         };
-        updatePreferenceButton();
+        updatePreferences.push(updatePreferenceButton);
     });
     getElement("findOpponentButton").onclick = openMatchmakingScreen;
     getElement("anyOpponentButton").onclick = function fieldsetId() {
@@ -164,12 +169,12 @@ function bindInputEvents() {
     });
     addEventListener("pageshow", event => { if (event.persisted)
         location.reload(); });
-    renderHomeScreen();
+
     document.querySelectorAll("#roomDirections button").forEach(button => button.onclick = () => updateRoomConfig({ direction: button.dataset.direction }));
     getElement("durationSelect").onchange = () => updateRoomConfig({ durationSeconds: +getElement("durationSelect").value });
     getElement("requireArticle").onchange = () => updateRoomConfig({ requireArticle: getElement("requireArticle").checked });
     getElement("randomCategoryButton").onclick = () => {
-        const categories = CATEGORY_NAMES.filter(key => key !== session.roomState.gameConfig.category && isLevelSelection(key) === (document.body.dataset.categoryGroup === "levels"));
+        const categories = AVAILABLE_CATEGORY_IDS.filter(key => key !== session.roomState.gameConfig.category && isLevelSelection(key) === (document.body.dataset.categoryGroup === "levels"));
         updateRoomConfig({ category: categories[Math.random() * categories.length | 0] });
     };
     getElement("clearCategoriesButton").onclick = () => updateRoomConfig({ category: null });
@@ -179,16 +184,16 @@ function bindInputEvents() {
         getElement("firstPlayerName").value = getElement("firstPlayerName").value || getElement("onlinePlayerName").value;
         getElement("localPlayersDialog").showModal();
     };
-    presence.updateControls();
     presence.start();
     getElement("cancelLocalPlayersButton").onclick = () => getElement("localPlayersDialog").close();
     getElement("localPlayersForm").onsubmit = event => {
         event.preventDefault();
         getElement("localPlayersDialog").close();
         session.localPlayerIndex = "both";
-        openRoom([getElement("firstPlayerName").value.trim() || "Oyuncu 1", getElement("secondPlayerName").value.trim() || "Oyuncu 2"], "local");
+        openRoom([getElement("firstPlayerName").value.trim() || translate('playerOne'), getElement("secondPlayerName").value.trim() || translate('playerTwo')], "local");
     };
     const requirePlayerName = () => {
+        if (!isVocabularyAvailable) return false;
         const nameInput = getElement("onlinePlayerName");
         const nameError = getElement("playerNameError");
         if (nameInput.value.trim()) {
@@ -208,7 +213,7 @@ function bindInputEvents() {
         if (!requirePlayerName())
             return;
         session.localPlayerIndex = "both";
-        openRoom([getElement("onlinePlayerName").value.trim() || "Sen"], "solo");
+        openRoom([getElement("onlinePlayerName").value.trim() || translate('you')], "solo");
     };
     getElement("hostButton").onclick = () => hostRoom();
     getElement("duelMenuButton").onclick = () => { if (requirePlayerName()) renderLaunchPanel("launchDuel"); };
@@ -217,18 +222,16 @@ function bindInputEvents() {
     getElement("joinBackButton").onclick = () => renderLaunchPanel("launchDuel", true);
     getElement("onlineForm").onsubmit = event => {
         event.preventDefault();
-        if (getElement("launchJoin").hidden)
+        if (!isVocabularyAvailable || getElement("launchJoin").hidden)
             return;
         const code = getElement("roomCode").value.trim().toLocaleUpperCase("en");
         if (!/^[A-Z]{5}$/.test(code)) {
-            getElement("statusMessage").textContent = "Oda kodu 5 harften oluşur.";
+            getElement("statusMessage").textContent = translate('invalidCode');
             return;
         }
         getElement("statusMessage").textContent = "";
         joinRoom(code);
     };
-    renderIconButton("microphoneTestButton", "microphone", "Mikrofonunu dene");
-    getElement("microphoneTestButton").lastChild.className = "desktop-label";
     getElement("microphoneTestButton").onclick = () => microphoneTest.open();
     getElement("microphoneDialog").onclose = () => microphoneTest.close();
     getElement("categorySelectionButton").onclick = () => handlePostGameAction("room", 0);
@@ -247,12 +250,60 @@ function bindInputEvents() {
     const updateHeroHeight = () => document.body.style.setProperty("--hero-height", document.querySelector(".hero").offsetHeight + document.querySelector("header").offsetHeight + "px");
     new ResizeObserver(updateHeroHeight).observe(document.querySelector(".hero"));
     if (location.protocol === "file:")
-        getElement("statusMessage").textContent = "Mikrofon iznini tekrar tekrar sormaması için oyunu Baslat.bat ile aç.";
+        getElement("statusMessage").textContent = translate('localPermission');
+    const selector = getElement('languageMode');
+    const status = getElement('vocabularyStatus');
+    let isLoading = false;
+    function updateAvailability() {
+        const isBlocked = isLoading || !isVocabularyAvailable;
+        status.hidden = !isBlocked;
+        status.textContent = isBlocked ? translate(isLoading ? 'vocabularyLoading' : 'vocabularyUnavailable') : '';
+        document.querySelectorAll('#launchJoin button[type=submit]').forEach(button => button.disabled = isBlocked);
+        for (const id of ['soloGameButton', 'duelMenuButton', 'findOpponentButton', 'hostButton', 'joinMenuButton', 'localGameButton'])
+            getElement(id).disabled = isBlocked;
+    }
+    function refreshHome() {
+        selector.setAttribute('aria-checked', String(activeLanguageMode === 'EN-DE'));
+        renderHomeScreen();
+        renderIconButton("microphoneTestButton", "microphone", translate('testMicrophone'));
+        getElement("microphoneTestButton").lastChild.className = "desktop-label";
+        updatePreferences.forEach(update => update());
+        voiceChat.updateControls();
+        chatController.updateControls();
+        presence.updateControls();
+        updateAvailability();
+    }
+    selector.onclick = async () => {
+        const mode = activeLanguageMode === 'TR-DE' ? 'EN-DE' : 'TR-DE';
+        if (isLoading || isLanguageModeLocked || connection.role || connection.channel ||
+            matchmaking.isSearching || matchmaking.pendingConnection) {
+            return;
+        }
+        isLoading = selector.disabled = true;
+        presence.publishPresence({ isLeaving: 1 });
+        speechRecognition.stop();
+        initializeLocalization(mode);
+        presence.switchLanguage();
+        screenState.selectedCategories = null;
+        screenState.selectedDirection = 'de';
+        screenState.renderedCategory = null;
+        getElement('notification').hidden = true;
+        getElement('statusMessage').textContent = '';
+        getElement('inviteDescription').textContent = translate(invitedRoomCode ? 'invited' : 'introduction');
+        if (location.protocol === 'file:') getElement('statusMessage').textContent = translate('localPermission');
+        try { localStorage.setItem('wd-language-mode', mode); } catch { }
+        const loading = reloadVocabulary();
+        refreshHome();
+        await loading;
+        isLoading = selector.disabled = false;
+        refreshHome();
+    };
     const invitedRoomCode = new URLSearchParams(location.search).get("oda");
+    refreshHome();
     if (invitedRoomCode) {
         renderLaunchPanel("launchJoin");
         getElement("roomCode").value = invitedRoomCode.slice(0, 5).toUpperCase();
-        getElement("inviteDescription").textContent = "Arkadaşın seni düelloya çağırdı. Adını yaz ve Katıl’a bas.";
+        getElement("inviteDescription").textContent = translate('invited');
         getElement("onlineForm").scrollIntoView({ block: "center" });
     }
 }

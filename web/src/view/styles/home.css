@@ -6,6 +6,15 @@ body[data-screen=homeScreen]::before{content:"";position:absolute;inset:0 0 auto
 .pitch>p{font-size:1.12rem;max-width:36ch}
 .gate{background:#fff;border-radius:22px;box-shadow:0 8px #0003;padding:20px;display:grid;gap:14px;max-width:440px}
 .three{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:8px}
+.language-mode{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:650}
+.language-switch{position:relative;display:flex;align-items:center;gap:4px;padding:4px;background:#92969d;border-radius:26px}
+.language-switch::before{content:"";position:absolute;left:4px;width:44px;height:44px;border-radius:50%;background:#d6d9de;transition:transform .28s cubic-bezier(.2,.8,.25,1)}
+.language-switch[aria-checked=false]::before{transform:translateX(48px)}
+.language-switch i{position:relative;width:30px;height:20px;margin:12px 7px;border-radius:4px;opacity:.75;transition:opacity .2s}
+.language-switch[aria-checked=false] .turkish-flag,.language-switch[aria-checked=true] .british-flag{opacity:1}
+@media(prefers-reduced-motion:reduce){.language-switch::before,.language-switch i{transition:none}}
+.language-switch:disabled{cursor:default;opacity:.6}
+.launch-panel button:disabled{opacity:.55;cursor:default}
 .three select{padding:12px 8px}
 .join{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
 .join input{text-transform:uppercase}
@@ -42,7 +51,8 @@ body[data-screen=homeScreen]::before{content:"";position:absolute;inset:0 0 auto
 .direction-indicator{display:inline-flex;align-items:center;gap:6px;font-style:normal;justify-self:start}
 .direction-indicator i{width:21px;height:14px;border-radius:3px;flex:none;box-shadow:0 0 0 1.5px #fff}
 .direction-indicator .german-flag{background:linear-gradient(#111 33.3%,#d00 0 66.6%,#ffce00 0)}
-.direction-indicator .turkish-flag{background:#e30a17 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Ccircle cx='11' cy='10' r='5' fill='%23fff'/%3E%3Ccircle cx='12.250' cy='10' r='4' fill='%23e30a17'/%3E%3Cpath fill='%23fff' d='M15 10l4.520-1.470-2.790 3.850V7.620l2.790 3.850z'/%3E%3C/svg%3E") center/cover}
+.british-flag,html:lang(en) .direction-indicator .turkish-flag{background:#012169 url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2030%2020'%3E%3Cpath%20fill%3D'%23012169'%20d%3D'M0%200h30v20H0z'%2F%3E%3Cpath%20stroke%3D'white'%20stroke-width%3D'4'%20d%3D'M0%200l30%2020M30%200L0%2020'%2F%3E%3Cpath%20fill%3D'%23c8102e'%20d%3D'M0%200l15%2010h-2.4L0%201.6zM30%200L15%2010V8.4L27.6%200zM30%2020L15%2010h2.4L30%2018.4zM0%2020l15-10v1.6L2.4%2020z'%2F%3E%3Cpath%20stroke%3D'white'%20stroke-width%3D'6'%20d%3D'M15%200v20M0%2010h30'%2F%3E%3Cpath%20stroke%3D'%23c8102e'%20stroke-width%3D'4'%20d%3D'M15%200v20M0%2010h30'%2F%3E%3C%2Fsvg%3E") center/cover}
+.turkish-flag{background:#e30a17 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Ccircle cx='11' cy='10' r='5' fill='%23fff'/%3E%3Ccircle cx='12.250' cy='10' r='4' fill='%23e30a17'/%3E%3Cpath fill='%23fff' d='M15 10l4.520-1.470-2.790 3.850V7.620l2.790 3.850z'/%3E%3C/svg%3E") center/cover}
 .direction-indicator u{text-decoration:none;font:800 1rem/1 var(--display-font)}.direction-indicator u::before{content:"→"}
 [data-direction=tr] .direction-indicator{flex-direction:row-reverse}[data-direction=mix] .direction-indicator u::before{content:"⇄"}
 [data-direction=de] .direction-indicator .turkish-flag,[data-direction=tr] .direction-indicator .german-flag{width:30px;height:20px}

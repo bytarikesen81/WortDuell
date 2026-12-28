@@ -1,3 +1,4 @@
+import { translate } from '../../../localization/translate.js';
 import { getElement } from "../renderer.js";
 import { getSelectionDescription } from "../screens/selection.js";
 import { showNotification } from "./notifications.js";
@@ -5,7 +6,7 @@ let matchmaking, presence;
 function bindDialogs(actions) { ({ matchmaking, presence } = actions); }
 // Keep the opponent-disconnected dialog open until the user dismisses it.
 function showOpponentDisconnectedDialog(opponentName, description) {
-    getElement("disconnectedTitle").textContent = opponentName + " ayrıldı";
+    getElement("disconnectedTitle").textContent = translate('left', undefined, { name: opponentName });
     getElement("disconnectedDescription").textContent = description;
     if (!getElement("disconnectedDialog").open)
         getElement("disconnectedDialog").showModal();
@@ -20,9 +21,11 @@ const joinDialog = {
             return;
         this.options = opponent;
         this.preferredSelection = preferredSelection || null;
-        getElement("cancelJoinButton").textContent = preferredSelection ? "Başkasını ara" : "Vazgeç";
+        getElement("cancelJoinButton").textContent = preferredSelection ? translate('searchElsewhere') : translate('cancel');
         getElement("joinDialogTitle").firstChild.textContent = opponent.name;
-        getElement("joinDialogTitle").lastChild.textContent = `${opponent.category === "*" ? "Seviyesi fark etmiyor" : getSelectionDescription(opponent.category, opponent.direction)}. Oyuna katılmak istiyor musun?`;
+        getElement("joinDialogTitle").lastChild.textContent = translate('joinPrompt', undefined, {
+            selection: opponent.category === "*" ? translate('anyLevel') : getSelectionDescription(opponent.category, opponent.direction)
+        });
         if (!getElement("joinDialog").open)
             getElement("joinDialog").showModal();
     },
@@ -31,7 +34,7 @@ const joinDialog = {
         if (!opponent)
             return;
         if (!presence.getWaitingPlayers().some(entry => entry.id === opponent.id))
-            showNotification(opponent.name + " artık beklemiyor, sana başka rakip aranıyor.");
+            showNotification(translate('opponentGone', undefined, { name: opponent.name }));
         matchmaking.start(opponent.category, opponent.direction);
     },
     no() {

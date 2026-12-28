@@ -1,3 +1,5 @@
+import { DIRECTION } from "../../localization/language-modes.js";
+import { translate } from '../../localization/translate.js';
 import { createEngine } from "../../model/game/engine.js";
 import { session } from "../session/runtime.js";
 import { startClock, elapsed, stopClock } from "./timer-controller.js";
@@ -9,7 +11,6 @@ import { speechRecognition, IS_MOBILE_DEVICE } from "../audio/recognition.js";
 import { screenState, showScreen, getElement } from "../../view/ui/renderer.js";
 import { isQuestionSelection } from "../../model/vocab/categories.js";
 import { lobby } from "../../view/ui/screens/lobby.js";
-import { MICROPHONE_PERMISSION_MESSAGE } from "../session/room-controller.js";
 import { voiceChat } from "../audio/voice.js";
 let engine;
 function beginGame(playerNames, mode, gameConfig) {
@@ -84,12 +85,12 @@ async function startMatch() {
     const generation = ++session.startGeneration;
     const gameConfig = { ...session.roomState.gameConfig };
     if (isQuestionSelection(gameConfig.category)) {
-        gameConfig.direction = "tr";
+        gameConfig.direction = DIRECTION.TO_GERMAN;
         gameConfig.requireArticle = false;
     }
     speechRecognition.enableForMatch();
     if (speechRecognition.isEnabled && !speechRecognition.recognizer)
-        lobby("Mikrofon açılıyor", "", MICROPHONE_PERMISSION_MESSAGE, false);
+        lobby(translate('openingMicrophone'), "", false);
     if (IS_MOBILE_DEVICE) {
         voiceChat.isStartingMatch = true;
         voiceChat.synchronize();

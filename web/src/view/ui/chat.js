@@ -1,3 +1,4 @@
+import { translate } from '../../localization/translate.js';
 import { getElement, createElement } from "./renderer.js";
 const chatView = {
     resetChat() {
@@ -6,7 +7,7 @@ const chatView = {
         this.receivedAt = [];
         getElement("chatInput").value = "";
         getElement("chatMessages").textContent = "";
-        getElement("chatMessages").append(createElement("p", "İlk mesajı sen yaz.", "not"));
+        getElement("chatMessages").append(createElement("p", translate('firstMessage'), "not"));
         this.closeChat();
         this.updateControls();
     },
@@ -20,11 +21,11 @@ const chatView = {
     },
     updateControls() {
         getElement("chatButton").lastChild.textContent = this.unreadCount ? this.unreadCount > 9 ? "9+" : this.unreadCount : "";
-        const label = "Sohbet" + (this.unreadCount ? ", " + this.unreadCount + " yeni mesaj" : "");
+        const label = this.unreadCount ? translate('unreadChat', undefined, { count: this.unreadCount }) : translate('chat');
         getElement("chatButton").setAttribute("aria-label", label);
         getElement("chatButton").title = label;
         getElement("chatButton").setAttribute("aria-expanded", !getElement("chatPanel").hidden);
-        getElement("muteChatButton").textContent = this.isMuted ? "Geri aç" : "Sustur";
+        getElement("muteChatButton").textContent = this.isMuted ? translate('unmute') : translate('mute');
     },
     openChat() {
         getElement("chatPanel").hidden = false;

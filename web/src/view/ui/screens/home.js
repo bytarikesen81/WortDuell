@@ -1,7 +1,8 @@
+import { translate } from '../../../localization/translate.js';
 import { createElement, getElement, screenState } from "../renderer.js";
-import { CATEGORY_NAMES, isLevelSelection, isQuestionSelection, toggleCategory, getPoolDescription } from "../../../model/vocab/categories.js";
-import { createCategoryCard, createDirectionIndicator, applyCategoryColors, TOPIC_CATEGORIES } from "../components/cards.js";
-import { renderMatchmakingScreen, DIRECTION_LABELS } from "./selection.js";
+import { AVAILABLE_CATEGORY_IDS, isLevelSelection, isQuestionSelection, toggleCategory } from "../../../model/vocab/categories.js";
+import { createCategoryCard, createDirectionIndicator, applyCategoryColors, getPoolDescription, getCategoryLabel } from "../components/cards.js";
+import { renderMatchmakingScreen, getDirectionLabel } from "./selection.js";
 let updateRoomConfig, session, hostRoom;
 function bindHomeScreen(actions) { ({ updateRoomConfig, session, hostRoom } = actions); }
 // Share level/topic tabs between home, room, and matchmaking screens.
@@ -10,7 +11,10 @@ function setCategoryGroup(group) {
     document.querySelectorAll(".category-tabs button").forEach(button => button.setAttribute("aria-pressed", button.dataset.categoryGroup === group));
 }
 function renderHomeScreen() {
-    document.querySelectorAll(".category-tabs").forEach(container => [["levels", "Seviyeler"], ["topics", "Konular"]].forEach(([group, label]) => {
+    for (const id of ['roomCategories', 'matchmakingCategories', 'categoryBoard'])
+        getElement(id).replaceChildren();
+    document.querySelectorAll('.category-tabs').forEach(container => container.replaceChildren());
+    document.querySelectorAll(".category-tabs").forEach(container => [["levels", translate('levels')], ["topics", translate('topics')]].forEach(([group, label]) => {
         const button = createElement("button");
         button.type = "button";
         button.dataset.categoryGroup = group;
@@ -19,7 +23,7 @@ function renderHomeScreen() {
         container.append(button);
     }));
     setCategoryGroup("levels");
-    for (const category of CATEGORY_NAMES) {
+    for (const category of AVAILABLE_CATEGORY_IDS) {
         const button = createCategoryCard(category, isLevelSelection(category) ? "level-category" : "topic-category");
         button.dataset.category = category;
         if (!isQuestionSelection(category))
@@ -33,20 +37,21 @@ function renderHomeScreen() {
         };
         getElement("matchmakingCategories").append(card);
     }
-    CATEGORY_NAMES.filter(isLevelSelection).flatMap(category => [[category, "de"], [category, "tr"]]).forEach(([category, direction], index) => {
+    AVAILABLE_CATEGORY_IDS.filter(isLevelSelection).flatMap(category => [[category, "de"], [category, "tr"]]).forEach(([category, direction], index) => {
         const button = applyCategoryColors(createElement("button", null, "tile level-category"), category);
         button.type = "button";
         button.style.setProperty("--animation-index", index);
         button.dataset.direction = direction;
-        button.setAttribute("aria-label", category + ", " + DIRECTION_LABELS[direction]);
-        button.append(createElement("b", category), createDirectionIndicator());
+        button.setAttribute("aria-label", getCategoryLabel(category) + ", " + getDirectionLabel(direction));
+        button.append(createElement("b", getCategoryLabel(category)), createDirectionIndicator());
         getElement("categoryBoard").append(button);
     });
-    [...TOPIC_CATEGORIES, null].forEach((category, index) => {
+    if (!AVAILABLE_CATEGORY_IDS.length) return;
+    [...AVAILABLE_CATEGORY_IDS.filter(category => !isLevelSelection(category)), null].forEach((category, index) => {
         const button = applyCategoryColors(createElement("button", null, "tile topic-category topic-card" + (category ? "" : " wildcard")), category);
         button.type = "button";
         button.style.setProperty("--animation-index", index);
-        button.append(createElement("b", category || "Rastgele"), createElement("small", category ? getPoolDescription(category) : "Bana sen seç"));
+        button.append(createElement("b", getCategoryLabel(category) || translate('random')), createElement("small", category ? getPoolDescription(category) : translate('chooseForMe')));
         getElement("categoryBoard").append(button);
     });
 }

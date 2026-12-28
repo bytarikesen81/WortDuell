@@ -1,14 +1,20 @@
-import { VOCABULARY_RECORDS, TURKISH_ALTERNATIVES, GERMAN_ALTERNATIVES } from "../vocab/vocabulary.js";
+import { getAnswerLanguage, getTranslationLanguage } from "../../localization/language-modes.js";
+import { VOCABULARY_RECORDS, TRANSLATION_ALTERNATIVES, GERMAN_ALTERNATIVES } from "../vocab/vocabulary.js";
 import { normalizeText, containsWholeExpression } from "./normalizer.js";
 import { QUESTION_RECORDS, isGap } from "../vocab/questions.js";
 import { isPhoneticallySimilar, correctRecognitionResult } from "./phonetics.js";
 function getAcceptedAnswers(record, direction, requireArticle) {
-    if (direction === "de") { // Turkish answers include every translation of the same German expression.
-        return [...new Set(VOCABULARY_RECORDS.filter(entry => entry.germanAnswers.some(germanAnswer => record.germanAnswers.includes(germanAnswer))).flatMap(entry => entry.turkishAnswers).concat(record.germanAnswers.flatMap(germanAnswer => TURKISH_ALTERNATIVES.get(germanAnswer) || [])))].map(correctedWords => normalizeText(correctedWords, "tr"));
+    const language = getAnswerLanguage(direction);
+    if (language !== "de") {
+        const translations = VOCABULARY_RECORDS
+            .filter(entry => entry.germanAnswers.some(answer => record.germanAnswers.includes(answer)))
+            .flatMap(entry => entry.translationAnswers);
+        const alternatives = record.germanAnswers.flatMap(answer => TRANSLATION_ALTERNATIVES.get(answer) || []);
+        return [...new Set([...translations, ...alternatives])].map(answer => normalizeText(answer, language));
     }
-    const acceptedAnswers = new Set(); // German answers include every expression sharing the primary Turkish meaning.
-    for (const entry of [...VOCABULARY_RECORDS, { turkishAnswers: record.turkishAnswers, germanAnswers: GERMAN_ALTERNATIVES.get(record.turkishAnswers[0]) || [] }])
-        if (entry.turkishAnswers.includes(record.turkishAnswers[0]))
+    const acceptedAnswers = new Set();
+    for (const entry of [...VOCABULARY_RECORDS, { translationAnswers: record.translationAnswers, germanAnswers: GERMAN_ALTERNATIVES.get(record.translationAnswers[0]) || [] }])
+        if (entry.translationAnswers.includes(record.translationAnswers[0]))
             for (const germanAnswer of entry.germanAnswers) {
                 acceptedAnswers.add(normalizeText(germanAnswer, "de"));
                 const bare = germanAnswer.replace(/^(der|die|das|sich) /, "");
@@ -19,11 +25,6 @@ function getAcceptedAnswers(record, direction, requireArticle) {
 }
 // Reject enumeration of conjunctions when two distinct incorrect conjunctions immediately precede the answer.
 // Earlier speech does not matter; repeating the correct answer remains sufficient.
-const GAP_ANSWERS = {};
-for (const record of QUESTION_RECORDS)
-    if (isGap(record.category))
-        for (const germanAnswer of record.germanAnswers)
-            (GAP_ANSWERS[record.category] = GAP_ANSWERS[record.category] || new Set()).add(normalizeText(germanAnswer, "de"));
 function validateQuestionAnswer(text, record, isSpeechInput) {
     const words = normalizeText(text, "de").split(" "), acceptedAnswers = [...record.germanAnswers, ...record.additionalAnswers || []].flatMap(germanAnswer => [germanAnswer, germanAnswer.replace(/^(der|die|das|sich) /, "")]).map(germanAnswer => normalizeText(germanAnswer, "de"));
     if (!isGap(record.category))
@@ -33,7 +34,8 @@ function validateQuestionAnswer(text, record, isSpeechInput) {
         if (startIndex >= 0)
             words.splice(startIndex, 1);
     }
-    const categoryAnswers = GAP_ANSWERS[record.category];
+    const categoryAnswers = new Set(QUESTION_RECORDS.filter(entry => entry.category === record.category)
+        .flatMap(entry => entry.germanAnswers.map(answer => normalizeText(answer, "de"))));
     return acceptedAnswers.some(candidate => {
         const correctedWords = isSpeechInput ? correctRecognitionResult(words, candidate, acceptedAnswers, categoryAnswers) : words;
         for (let startIndex = 0; startIndex < correctedWords.length; startIndex++) {
@@ -49,7 +51,7 @@ function validateQuestionAnswer(text, record, isSpeechInput) {
 const validateAnswer = (text, record, direction, requireArticle, isSpeechInput) => {
     if (record.question)
         return validateQuestionAnswer(text, record, isSpeechInput);
-    const language = direction === "de" ? "tr" : "de", words = normalizeText(text, language), acceptedAnswers = getAcceptedAnswers(record, direction, requireArticle);
+    const language = getAnswerLanguage(direction), words = normalizeText(text, language), acceptedAnswers = getAcceptedAnswers(record, direction, requireArticle);
     return acceptedAnswers.some(candidate => containsWholeExpression(words, candidate)) || (!!isSpeechInput && isPhoneticallySimilar(words, acceptedAnswers, language));
 };
 // Inspect the final words for pass commands, including the existing German recognition variants.
@@ -61,5 +63,14 @@ const isRepeatedPassCommand = words => {
     return endIndex.length > 1 && endIndex.every(entry => REPEATED_PASS_TOKENS.has(entry));
 };
 // Use the primary recognition alternative; consider other alternatives only for two-word pass commands.
-const isPassCommand = language => endsWithPassCommand(language[0] || "") || language.slice(0, 3).some(words => isRepeatedPassCommand(words) || (/\s(ge|get)\S*$/i.test(words) && endsWithPassCommand(words)));
+function isPassCommand(answerTexts, language = getTranslationLanguage()) {
+    const primary = answerTexts[0] || "";
+    if (language === "en")
+        return /(^| )(pass|skip|next)$/.test(normalizeText(primary, language));
+    if (language === "de" && getTranslationLanguage() !== "tr")
+        return /(^| )(weiter|pass|passt|passe|ueberspringen)$/.test(normalizeText(primary, language));
+    // The original Turkish command set also applies during German turns in TR-DE.
+    return endsWithPassCommand(primary) || answerTexts.slice(0, 3).some(words =>
+        isRepeatedPassCommand(words) || (/\s(ge|get)\S*$/i.test(words) && endsWithPassCommand(words)));
+}
 export { getAcceptedAnswers, validateAnswer, isPassCommand };

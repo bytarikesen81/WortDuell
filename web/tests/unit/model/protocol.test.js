@@ -3,10 +3,63 @@ import assert from 'node:assert/strict';
 import {
     serializeMessage, deserializeMessage, serializePresence, deserializePresence,
     serializeRelayEnvelope, deserializeRelayEnvelope, serializeVoicePreferences,
-    deserializeVoicePreferences, adaptConnection
+    deserializeVoicePreferences, adaptConnection, getLanguagePair
 } from '../../../src/controller/network/protocol.js';
 
 // Golden fixtures describe the published legacy protocol, not the implementation.
+test('Language metadata and translated question text round-trip for each pair', () => {
+    for (const [pair, field, text] of [['TR-DE', 'tr', 'çünkü'], ['EN-DE', 'en', 'because']]) {
+        const snapshot = {
+            t: 'state', lp: pair, s: {
+                lp: pair, q: { k: 'Bağlaçlar', [field]: text }, last: { de: 'weil', [field]: text }
+            }
+        };
+        const message = deserializeMessage(snapshot);
+        assert.equal(getLanguagePair(message), pair);
+        assert.equal(message.gameState.question.translationAnswers, text);
+        assert.equal(message.gameState.lastAnswer.translationAnswers, text);
+        assert.deepEqual(serializeMessage(message), snapshot);
+        const presence = { i: 'abcdefghijkl', lp: pair, q: { lp: pair, k: 'A1' } };
+        assert.deepEqual(serializePresence(deserializePresence(presence)), presence);
+    }
+    assert.equal(getLanguagePair(deserializeMessage({ t: 'hi' })), 'TR-DE');
+});
+
+test('Invalid and conflicting language declarations cannot be interpreted as legacy packets', () => {
+    for (const packet of [
+        { t: 'hi', lp: null }, { t: 'hi', lp: ['TR-DE'] }, { t: 'hi', lp: 'unknown' },
+        { t: 'hi', lp: 'EN-DE', languagePair: 'TR-DE' },
+        { t: 'hi', lp: 'TR-DE', q: { lp: 'EN-DE' } },
+        { t: 'room', lp: 'TR-DE', r: { lp: 'EN-DE' } },
+        { t: 'state', lp: 'EN-DE', s: { q: { tr: 'çünkü' } } },
+        { t: 'state', s: { last: { en: 'bread' } } },
+        { t: 'state', lp: 'TR-DE', s: { q: { tr: 'a', en: 'b' } } }
+    ]) {
+        assert.equal(getLanguagePair(packet), null);
+        assert.equal(deserializeMessage(packet).type, 'languageMismatch');
+    }
+    assert.equal(deserializePresence({ lp: 'EN-DE', q: { lp: 'TR-DE' } }), null);
+});
+
+test('Category IDs retain published values in selections, questions and presence', () => {
+    const packets = [
+        { t: 'cfg', o: { tog: 'Yemekler', lv: 'A1+Yemekler' } },
+        { t: 'room', r: { cfg: { lv: 'Genel' } } },
+        { t: 'state', s: { lv: 'Zıt anlam+Bağlaçlar', q: { k: 'Zıt anlam', l: 'Zıt anlam' } } },
+        { t: 'hi', q: { k: 'Eş anlam' } }
+    ];
+    const messages = packets.map(deserializeMessage);
+    assert.deepEqual(messages[0].options, { toggleCategory: 'food', category: 'A1+food' });
+    assert.equal(messages[1].roomState.gameConfig.category, 'allLevels');
+    assert.equal(messages[2].gameState.category, 'antonyms+conjunctions');
+    assert.deepEqual(messages[2].gameState.question, { category: 'antonyms', sourceCategory: 'antonyms' });
+    assert.equal(messages[3].searchCriteria.category, 'synonyms');
+    assert.deepEqual(messages.map(serializeMessage), packets);
+    const presence = { q: { k: "Almanya'da yaşam" } };
+    assert.equal(deserializePresence(presence).searchCriteria.category, 'lifeInGermany');
+    assert.deepEqual(serializePresence(deserializePresence(presence)), presence);
+});
+
 test('Legacy game snapshots retain every field and phase across the boundary', () => {
     const snapshot = {
         t: 'state', s: {
@@ -21,6 +74,7 @@ test('Legacy game snapshots retain every field and phase across the boundary', (
     assert.equal(message.type, 'state');
     assert.equal(message.gameState.phase, 'playing');
     assert.equal(message.gameState.question.sourceCategory, 'A1');
+    assert.equal(message.gameState.lastAnswer.translationAnswers, 'ağaç');
     assert.equal(message.gameState.answerReveal.remainingMs, 3000);
     assert.deepEqual(serializeMessage(message), snapshot);
     for (const [wirePhase, phase] of [['count', 'countdown'], ['play', 'playing'], ['end', 'ended']]) {
@@ -64,7 +118,7 @@ test('Connection adaptation exchanges legacy packets without double conversion',
     };
     assert.equal(adaptConnection(adaptConnection(channel)), channel);
     channel.send({ type: 'rematch' });
-    assert.deepEqual(sent, [{ t: 'again' }]);
+    assert.deepEqual(sent, [{ t: 'again', lp: 'TR-DE' }]);
     let received;
     channel.on('data', message => { received = message; });
     listeners.get('data')({ t: 'ans', qid: 3, texts: ['ağaç'], final: true });

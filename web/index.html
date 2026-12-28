@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wortduell: Almanca kelime düellosu</title>
-<meta name="description" content="Arkadaşınla sesli Almanca-Türkçe kelime düellosu. A1'den C1'e seviyeler, konular, zıt ve eş anlam, bağlaçlar, edatlı fiiller.">
+<title data-i18n="pageTitle"></title>
+<meta name="description" data-i18n-content="pageDescription">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;650;750&family=Unbounded:wght@700;850&display=swap">
 <link rel="stylesheet" href="./src/view/styles/variables.css">
@@ -24,73 +24,82 @@
   <button class="logo" id="logoButton">Wortduell</button>
   <span class="online" id="onlineStatus" role="status" hidden><i aria-hidden="true"></i><span></span></span>
   <button class="compact-button" id="microphoneTestButton"></button>
-  <a class="compact-button" id="feedbackLink" href="https://www.instagram.com/mehmet.emr_esen/" target="_blank" rel="noopener noreferrer" aria-label="İstek, öneri, şikayet: Instagram’dan yaz" title="Instagram’dan yaz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span class="desktop-label">İstek, öneri, şikayet</span><span class="mobile-label">Öneri yaz</span></a>
-  <a class="compact-button" id="coffeeLink" href="https://buymeacoffee.com/r6xokmkhet" target="_blank" rel="noopener noreferrer" aria-label="Buy us a coffee" title="Buy us a coffee"><span aria-hidden="true">☕</span><span class="desktop-label">Buy us a coffee</span><span class="mobile-label">Coffee</span></a>
+  <a class="compact-button" id="feedbackLink" href="https://www.instagram.com/mehmet.emr_esen/" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="feedbackLabel" data-i18n-title="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span class="desktop-label" data-i18n="feedback"></span><span class="mobile-label" data-i18n="mobileFeedback"></span></a>
+  <a class="compact-button" id="coffeeLink" href="https://buymeacoffee.com/r6xokmkhet" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="coffeeLink" data-i18n-title="coffeeLink"><span aria-hidden="true">☕</span><span class="desktop-label" data-i18n="coffeeLink"></span><span class="mobile-label" data-i18n="coffee"></span></a>
   <button class="compact-button" id="hearButton" hidden></button>
   <button class="compact-button" id="talkButton" hidden></button>
   <button class="compact-button" type="button" id="hearPreference" hidden></button>
   <button class="compact-button" type="button" id="talkPreference" hidden></button>
   <button class="compact-button" id="chatButton" aria-expanded="false" aria-controls="chatPanel" hidden></button>
-  <button class="compact-button" id="quitButton" hidden>Çık</button>
+  <button class="compact-button" type="button" id="restartSoloButton" hidden data-i18n="restartSolo"></button>
+  <button class="compact-button" id="quitButton" hidden data-i18n="quit"></button>
 </header>
-<div class="match-scoreboard" id="matchScoreboard" aria-label="Galibiyet skoru" hidden><span id="firstPlayerWins">0</span><span aria-hidden="true">v</span><span id="secondPlayerWins">0</span></div>
+<div class="match-scoreboard" id="matchScoreboard" data-i18n-aria-label="winScore" hidden><span id="firstPlayerWins">0</span><span aria-hidden="true">v</span><span id="secondPlayerWins">0</span></div>
 
 <main id="homeScreen">
   <div class="hero">
     <div class="pitch">
-      <h1>Duolingo. <br><h2>Ama Rekabetçi</h2></h1>
-      <p id="inviteDescription">Arkadaşınla sesli Almanca düellosu. Çeviriyi söyle, sıra ona geçsin. Önce süresi biten kaybeder.</p>
+      <h1><span data-i18n="brandHeadline"></span> <br><h2 data-i18n="headline"></h2></h1>
+      <p id="inviteDescription" data-i18n="introduction"></p>
       <form class="gate" id="onlineForm">
-        <label class="form-field" id="playerNameField">Adın<input id="onlinePlayerName" maxlength="18" autocomplete="off" aria-describedby="playerNameError"></label>
-        <small class="field-error" id="playerNameError" role="alert" hidden>Ad kısmı boş bırakılamaz</small>
+        <div class="language-mode">
+          <span data-i18n="languageMode"></span>
+          <button type="button" id="languageMode" class="language-switch" role="switch" aria-checked="true" data-i18n-aria-label="englishMode">
+            <i class="british-flag" aria-hidden="true"></i>
+            <i class="turkish-flag" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="status-message" id="vocabularyStatus" role="status" hidden></p>
+        <label class="form-field" id="playerNameField"><span data-i18n="playerName"></span><input id="onlinePlayerName" maxlength="18" autocomplete="off" aria-describedby="playerNameError"></label>
+        <small class="field-error" id="playerNameError" role="alert" hidden data-i18n="nameRequired"></small>
 
         <div class="launch-panel" id="launchMain">
-          <button class="button mode-button" type="button" id="duelMenuButton"><img class="mode-icon" src="./res/assets/icons/multiplayer.png" alt=""><span class="mode-copy"><b>Düello (1v1)</b><small>Klasik düello modu, arkadaşlarınla zamana karşı yarış</small></span></button>
-          <button class="button secondary mode-button" type="button" id="soloGameButton"><img class="mode-icon" src="./res/assets/icons/timed.png" alt=""><span class="mode-copy"><b>Zamana Karşı</b><small>Seçtiğin seviye ve konularla tek başına oyna</small></span></button>
+          <button class="button mode-button" type="button" id="duelMenuButton"><img class="mode-icon" src="./res/assets/icons/multiplayer.png" alt=""><span class="mode-copy"><b data-i18n="duel"></b><small data-i18n="duelDescription"></small></span></button>
+          <button class="button secondary mode-button" type="button" id="soloGameButton"><img class="mode-icon" src="./res/assets/icons/timed.png" alt=""><span class="mode-copy"><b data-i18n="timedGame"></b><small data-i18n="timedDescription"></small></span></button>
         </div>
         <div class="launch-panel" id="launchDuel" hidden>
-          <button class="button mode-button" type="button" id="findOpponentButton"><img class="mode-icon" src="./res/assets/icons/lighting.png" alt=""><span class="mode-copy"><b id="quickPlayLabel">Hızlı Oyun</b><small>Rastgele rakip bul, istediğin konu/seviyede mücadele arayan diğer oyuncularla eşleş</small></span></button>
-          <button class="button secondary mode-button" type="button" id="hostButton"><img class="mode-icon" src="./res/assets/icons/create.png" alt=""><span class="mode-copy"><b>Oda Oluştur</b><small>Arkadaşını davet et, özel odada düello yap</small></span></button>
-          <button class="button secondary mode-button" type="button" id="joinMenuButton"><img class="mode-icon" src="./res/assets/icons/join.png" alt=""><span class="mode-copy"><b>Odaya Katıl</b><small>Arkadaşının davet ettiği özel odada düello yap</small></span></button>
-          <button class="button secondary mode-button" type="button" id="localGameButton"><img class="mode-icon" src="./res/assets/icons/home.png" alt=""><span class="mode-copy"><b>Çevrimdışı Bölünmüş Ekran</b><small>Arkadaşınla aynı ekranda düello yap</small></span></button>
-          <button class="button secondary" type="button" id="duelBackButton">Geri</button>
+          <button class="button mode-button" type="button" id="findOpponentButton"><img class="mode-icon" src="./res/assets/icons/lighting.png" alt=""><span class="mode-copy"><b id="quickPlayLabel" data-i18n="quickPlay"></b><small data-i18n="quickDescription"></small></span></button>
+          <button class="button secondary mode-button" type="button" id="hostButton"><img class="mode-icon" src="./res/assets/icons/create.png" alt=""><span class="mode-copy"><b data-i18n="createRoom"></b><small data-i18n="createDescription"></small></span></button>
+          <button class="button secondary mode-button" type="button" id="joinMenuButton"><img class="mode-icon" src="./res/assets/icons/join.png" alt=""><span class="mode-copy"><b data-i18n="joinRoom"></b><small data-i18n="joinDescription"></small></span></button>
+          <button class="button secondary mode-button" type="button" id="localGameButton"><img class="mode-icon" src="./res/assets/icons/home.png" alt=""><span class="mode-copy"><b data-i18n="localGame"></b><small data-i18n="localDescription"></small></span></button>
+          <button class="button secondary" type="button" id="duelBackButton" data-i18n="back"></button>
         </div>
         <div class="launch-panel" id="launchJoin" hidden>
-          <label class="form-field">Oda kodu<input id="roomCode" maxlength="5" autocomplete="off"></label>
-          <button class="button" type="submit">Katıl</button>
-          <button class="button secondary" type="button" id="joinBackButton">Geri</button>
+          <label class="form-field"><span data-i18n="roomCode"></span><input id="roomCode" maxlength="5" autocomplete="off"></label>
+          <button class="button" type="submit" data-i18n="join"></button>
+          <button class="button secondary" type="button" id="joinBackButton" data-i18n="back"></button>
         </div>
         <p class="status-message" id="statusMessage" role="alert"></p>
       </form>
     </div>
     <div class="board-container">
-      <div class="segmented-control category-tabs" role="group" aria-label="Kategori türü"></div>
+      <div class="segmented-control category-tabs" role="group" data-i18n-aria-label="categoryType"></div>
       <div class="board" id="categoryBoard" aria-hidden="true"></div>
-      <p class="hint">5 farklı seviye, 9 farklı konu ile Almanca kelime bilginizi arkadaşlarınızla mücadele ederken geliştirin.</p>
+      <p class="hint" data-i18n="categoryHint"></p>
     </div>
   </div>
   <section class="how">
-    <div><h2>Çağır</h2><p>Oda kurup kodu arkadaşına gönder ya da aynı ekranda karşılıklı oynayın.</p></div>
-    <div><h2>Çevir</h2><p>Cevabı cümle içinde söylesen de sayılır, istersen yazarsın. Bilemezsen Pas’a bas ya da “Weiter ya da pas deyince geçsin”i açıp söyle: cevap 3 saniye gösterilir, o sırada süren akar.</p></div>
-    <div><h2>Kazan</h2><p>Süre yalnızca sırası gelende işler. Süresi önce biten kaybeder.</p></div>
+    <div><h2 data-i18n="invite"></h2><p data-i18n="inviteInstructions"></p></div>
+    <div><h2 data-i18n="translateAnswer"></h2><p data-i18n="translationInstructions"></p></div>
+    <div><h2 data-i18n="win"></h2><p data-i18n="winInstructions"></p></div>
   </section>
-  <section class="band"><p style="max-width:70ch">Sesli cevap Chrome ve Edge’de çalışır. Sesini yazıya tarayıcının ses tanıma servisi çevirir, oyun ses kaydı tutmaz. Rakip ararken adın bekleyenler listesinde görünür.</p></section>
-  <footer class="site-footer">Developed by Tarık ESEN &amp; Mehmet Emir ESEN (c) 2026 - v0.1</footer>
+  <section class="band"><p style="max-width:70ch" data-i18n="voiceNotice"></p></section>
+  <footer class="site-footer"><span data-i18n="credits"></span> Tarik ESEN &amp; Mehmet Emir ESEN (c) 2026 - v0.1</footer>
 </main>
 
 <main id="matchmakingScreen" class="pick" hidden>
   <h1 id="matchmakingTitle"></h1>
   <p id="matchmakingDescription"></p>
   <div class="centered-row"><button class="button" id="anyOpponentButton"></button></div>
-  <h2>Şu an rakip bekleyenler</h2>
+  <h2 data-i18n="waitingPlayers"></h2>
   <div class="waiting-list" id="waitingPlayers" aria-live="polite"></div>
-  <div class="segmented-control" id="matchmakingDirections" role="group" aria-label="Çeviri yönü">
-    <button data-direction="de"><b>DE → TR</b><small>Türkçesini söyle</small></button>
-    <button data-direction="tr"><b>TR → DE</b><small>Almancasını söyle</small></button>
-    <button data-direction="mix"><b>Karışık</b><small>İki yön birden</small></button>
+  <div class="segmented-control" id="matchmakingDirections" role="group" data-i18n-aria-label="direction">
+    <button data-direction="de"><b data-i18n="fromGerman"></b><small data-i18n="sayTranslation"></small></button>
+    <button data-direction="tr"><b data-i18n="toGerman"></b><small data-i18n="sayGerman"></small></button>
+    <button data-direction="mix"><b data-i18n="mixed"></b><small data-i18n="bothDirections"></small></button>
   </div>
-  <div class="segmented-control category-tabs" role="group" aria-label="Kategori türü"></div>
-  <div class="selection-hint-row"><p class="selection-hint" id="matchmakingSelectionHint" aria-live="polite"></p><button class="compact-button" type="button" id="clearMatchmakingCategoriesButton" aria-label="Seçili kategorileri temizle" hidden>Temizle</button></div>
+  <div class="segmented-control category-tabs" role="group" data-i18n-aria-label="categoryType"></div>
+  <div class="selection-hint-row"><p class="selection-hint" id="matchmakingSelectionHint" aria-live="polite"></p><button class="compact-button" type="button" id="clearMatchmakingCategoriesButton" data-i18n-aria-label="clearCategories" hidden data-i18n="clear"></button></div>
   <div class="cards" id="matchmakingCategories"></div>
   <div class="search-actions"><button class="button" id="searchButton" disabled></button></div>
 </main>
@@ -100,33 +109,33 @@
   <div class="room-code" id="connectionCode"></div>
   <p id="connectionDescription"></p>
 
-  <button class="link" id="leaveButton">Vazgeç</button>
+  <button class="link" id="leaveButton" data-i18n="cancel"></button>
 </main>
 
 <main id="gameScreen" class="game-layout" hidden>
-  <div class="seat"><div class="avatar"><span></span></div><div class="player-details"><b></b><small></small></div><div class="clock"><span></span><small>saniye</small></div></div>
-  <div class="seat two-columns"><div class="avatar"><span></span></div><div class="player-details"><b></b><small></small></div><div class="clock"><span></span><small>saniye</small></div></div>
+  <div class="seat"><div class="avatar"><span></span></div><div class="player-details"><b></b><small></small></div><div class="clock"><span></span><small data-i18n="seconds"></small></div></div>
+  <div class="seat two-columns"><div class="avatar"><span></span></div><div class="player-details"><b></b><small></small></div><div class="clock"><span></span><small data-i18n="seconds"></small></div></div>
   <div class="setup">
-    <div class="segmented-control" id="roomDirections" role="group" aria-label="Çeviri yönü">
-      <button data-direction="de"><b>DE → TR</b><small>Türkçesini söyle</small></button>
-      <button data-direction="tr"><b>TR → DE</b><small>Almancasını söyle</small></button>
-      <button data-direction="mix"><b>Karışık</b><small>İki yön birden</small></button>
+    <div class="segmented-control" id="roomDirections" role="group" data-i18n-aria-label="direction">
+      <button data-direction="de"><b data-i18n="fromGerman"></b><small data-i18n="sayTranslation"></small></button>
+      <button data-direction="tr"><b data-i18n="toGerman"></b><small data-i18n="sayGerman"></small></button>
+      <button data-direction="mix"><b data-i18n="mixed"></b><small data-i18n="bothDirections"></small></button>
     </div>
     <div class="stage">
       <div class="block" id="categoryPreview"><div><span></span></div><em class="direction-indicator" aria-hidden="true"><i class="german-flag"></i><u></u><i class="turkish-flag"></i></em></div>
       <div class="info">
         <h2 id="roomTitle"></h2><p id="roomDescription"></p>
         <div class="start-controls">
-          <label class="form-field">Kişi başı süre<select id="durationSelect"><option value="30">30 sn</option><option value="45">45 sn</option><option value="60">60 sn</option><option value="90">90 sn</option></select></label>
-          <button class="button" id="startButton">Başlat</button>
-          <button class="compact-button" id="randomCategoryButton">Rastgele</button>
+          <label class="form-field"><span data-i18n="timePerPlayer"></span><select id="durationSelect"><option value="30" data-i18n="duration30"></option><option value="45" data-i18n="duration45"></option><option value="60" data-i18n="duration60"></option><option value="90" data-i18n="duration90"></option></select></label>
+          <button class="button" id="startButton" data-i18n="start"></button>
+          <button class="compact-button" id="randomCategoryButton" data-i18n="random"></button>
         </div>
-        <label class="check" id="articleRequirementOption"><input type="checkbox" id="requireArticle">Artikel (der, die, das) şart olsun</label>
-        <label class="check"><input type="checkbox" class="spoken-pass" autocomplete="off">“Weiter” ya da “pas” deyince geçsin (sadece sende)</label>
+        <label class="check" id="articleRequirementOption"><input type="checkbox" id="requireArticle"><span data-i18n="requireArticle"></span></label>
+        <label class="check"><input type="checkbox" class="spoken-pass" autocomplete="off"><span data-i18n="personalSpokenPass"></span></label>
       </div>
     </div>
-    <div class="segmented-control category-tabs" role="group" aria-label="Kategori türü"></div>
-    <div class="selection-hint-row"><p class="selection-hint" id="roomSelectionHint" aria-live="polite"></p><button class="compact-button" type="button" id="clearCategoriesButton" aria-label="Seçili kategorileri temizle" hidden>Temizle</button></div>
+    <div class="segmented-control category-tabs" role="group" data-i18n-aria-label="categoryType"></div>
+    <div class="selection-hint-row"><p class="selection-hint" id="roomSelectionHint" aria-live="polite"></p><button class="compact-button" type="button" id="clearCategoriesButton" data-i18n-aria-label="clearCategories" hidden data-i18n="clear"></button></div>
     <div class="category-grid" id="roomCategories"></div>
   </div>
   <div class="game-play">
@@ -134,12 +143,12 @@
     <div class="question-card" id="questionCard"><div class="question-text" id="questionText"></div><div class="question-description" id="questionInstruction"></div></div>
     <div class="heard" id="recognitionFeedback"></div>
     <form class="answer-form" id="answerForm">
-      <input id="answerInput" aria-label="Cevabını yaz" placeholder="ya da buraya yaz" autocomplete="off" autocorrect="off" spellcheck="false">
+      <input id="answerInput" data-i18n-aria-label="answerLabel" data-i18n-placeholder="answerPlaceholder" autocomplete="off" autocorrect="off" spellcheck="false">
       <div class="keys" id="specialCharacters"></div>
-      <button class="button highlighted">Cevapla</button>
-      <button class="button secondary" type="button" id="passButton">Pas, −3 sn</button>
+      <button class="button highlighted" data-i18n="submitAnswer"></button>
+      <button class="button secondary" type="button" id="passButton" data-i18n="pass"></button>
     </form>
-    <label class="check"><input type="checkbox" class="spoken-pass" autocomplete="off">“Weiter” ya da “pas” deyince geçsin</label>
+    <label class="check"><input type="checkbox" class="spoken-pass" autocomplete="off"><span data-i18n="spokenPass"></span></label>
   </div>
 </main>
 
@@ -150,27 +159,27 @@
     <h1 id="resultsTitle"></h1>
     <p id="resultsSummary"></p>
     <p id="disconnectionMessage" hidden></p>
-    <div class="button-row"><button class="button highlighted" id="rematchButton">Rövanş</button><button class="button secondary" id="categorySelectionButton">Başka kategori</button><button class="button secondary" id="newOpponentButton" hidden>Yeni rakip bul</button></div>
+    <div class="button-row"><button class="button highlighted" id="rematchButton" data-i18n="rematch"></button><button class="button secondary" id="categorySelectionButton" data-i18n="anotherCategory"></button><button class="button secondary" id="newOpponentButton" hidden data-i18n="newOpponent"></button></div>
   </div>
 </main>
 
-<dialog class="request-dialog" id="joinDialog" aria-labelledby="joinDialogTitle"><form method="dialog"><p id="joinDialogTitle"><b></b><span></span></p><div class="two-columns"><button class="button highlighted" id="confirmJoinButton">Katıl</button><button class="button secondary" id="cancelJoinButton">Vazgeç</button></div></form></dialog>
-<aside class="chat" id="chatPanel" aria-label="Sohbet" hidden>
-  <div class="chat-header"><b>Sohbet</b><button class="compact-button" type="button" id="muteChatButton"></button><button class="compact-button" type="button" id="closeChatButton" aria-label="Sohbeti kapat">✕</button></div>
+<dialog class="request-dialog" id="joinDialog" aria-labelledby="joinDialogTitle"><form method="dialog"><p id="joinDialogTitle"><b></b><span></span></p><div class="two-columns"><button class="button highlighted" id="confirmJoinButton" data-i18n="join"></button><button class="button secondary" id="cancelJoinButton" data-i18n="cancel"></button></div></form></dialog>
+<aside class="chat" id="chatPanel" data-i18n-aria-label="chat" hidden>
+  <div class="chat-header"><b data-i18n="chat"></b><button class="compact-button" type="button" id="muteChatButton"></button><button class="compact-button" type="button" id="closeChatButton" data-i18n-aria-label="closeChat">✕</button></div>
   <div class="chat-messages" id="chatMessages" role="log"></div>
-  <form id="chatForm"><input id="chatInput" maxlength="200" aria-label="Mesajın" placeholder="Mesaj yaz" autocomplete="off"><button class="button">Gönder</button></form>
+  <form id="chatForm"><input id="chatInput" maxlength="200" data-i18n-aria-label="messageLabel" data-i18n-placeholder="messagePlaceholder" autocomplete="off"><button class="button" data-i18n="send"></button></form>
 </aside>
 <button class="chat-preview" type="button" id="chatPreview" hidden></button>
 <div class="toast" id="notification" role="status" hidden></div>
 <audio id="opponentAudio" autoplay></audio>
-<dialog class="request-dialog" id="disconnectedDialog" aria-labelledby="disconnectedTitle"><form method="dialog"><p><b id="disconnectedTitle"></b><span id="disconnectedDescription"></span></p><button class="button highlighted">Tamam</button></form></dialog>
-<dialog class="request-dialog" id="microphoneDialog" aria-labelledby="microphoneTitle"><form method="dialog"><p aria-live="polite"><b id="microphoneTitle"></b><span id="microphoneDescription"></span></p><button class="button">Kapat</button></form></dialog>
+<dialog class="request-dialog" id="disconnectedDialog" aria-labelledby="disconnectedTitle"><form method="dialog"><p><b id="disconnectedTitle"></b><span id="disconnectedDescription"></span></p><button class="button highlighted" data-i18n="confirm"></button></form></dialog>
+<dialog class="request-dialog" id="microphoneDialog" aria-labelledby="microphoneTitle"><form method="dialog"><p aria-live="polite"><b id="microphoneTitle"></b><span id="microphoneDescription"></span></p><button class="button" data-i18n="close"></button></form></dialog>
 <dialog id="localPlayersDialog"><form id="localPlayersForm">
-  <h2>Kimler oynuyor?</h2>
-  <label class="form-field">1. oyuncu<input id="firstPlayerName" maxlength="18" autocomplete="off"></label>
-  <label class="form-field">2. oyuncu<input id="secondPlayerName" maxlength="18" autocomplete="off"></label>
-  <button class="button">Oda kur</button>
-  <button class="link" type="button" id="cancelLocalPlayersButton">Vazgeç</button>
+  <h2 data-i18n="localPlayers"></h2>
+  <label class="form-field"><span data-i18n="firstPlayer"></span><input id="firstPlayerName" maxlength="18" autocomplete="off"></label>
+  <label class="form-field"><span data-i18n="secondPlayer"></span><input id="secondPlayerName" maxlength="18" autocomplete="off"></label>
+  <button class="button" data-i18n="hostRoom"></button>
+  <button class="link" type="button" id="cancelLocalPlayersButton" data-i18n="cancel"></button>
 </form></dialog>
 
 <script type="module" src="./src/controller/main.js"></script>

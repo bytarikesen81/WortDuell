@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { VOCABULARY_RECORDS, TURKISH_ALTERNATIVES, GERMAN_ALTERNATIVES } from '../../../src/model/vocab/vocabulary.js';
+import { VOCABULARY_RECORDS, TRANSLATION_ALTERNATIVES, GERMAN_ALTERNATIVES } from '../../../src/model/vocab/vocabulary.js';
 import { QUESTION_RECORDS } from '../../../src/model/vocab/questions.js';
 import { getCategoryPool, CATEGORY_NAMES } from '../../../src/model/vocab/categories.js';
 import { validateAnswer, isPassCommand } from '../../../src/model/validation/validator.js';
@@ -11,7 +11,7 @@ test("Vocabulary records and categories are complete", () => {
     assert.equal(new Set(VOCABULARY_RECORDS.map(record => record.germanAnswers[0])).size, 1704);
     for (const key of CATEGORY_NAMES)
         assert.ok(getCategoryPool(key).length > 0);
-    assert.ok(TURKISH_ALTERNATIVES.size && GERMAN_ALTERNATIVES.size && QUESTION_RECORDS.some(record => record.additionalAnswers));
+    assert.ok(TRANSLATION_ALTERNATIVES.size && GERMAN_ALTERNATIVES.size && QUESTION_RECORDS.some(record => record.additionalAnswers));
 });
 test("Mixed pools deduplicate primary German expressions", () => {
     const rows = getCategoryPool('A1+A2+B1+Yemekler');

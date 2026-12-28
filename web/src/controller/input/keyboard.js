@@ -1,3 +1,4 @@
+import { translate } from '../../localization/translate.js';
 import { getElement, createElement } from "../../view/ui/renderer.js";
 import { session, canSubmitAnswer } from "../session/runtime.js";
 import { submitPlayerAnswer } from "../game/answer-controller.js";
@@ -13,7 +14,7 @@ function bindKeyboardInput() {
         submitPlayerAnswer(questionId, [answerText], true, true);
         setTimeout(() => {
             if (session.gameState && session.gameState.questionId === questionId && session.gameState.phase === "playing") {
-                showRecognitionFeedback("“" + answerText + "” olmadı, tekrar dene.");
+                showRecognitionFeedback(translate('retryAnswer', undefined, { answer: answerText }));
                 getElement("answerForm").classList.remove("invalid-answer");
                 void getElement("answerForm").offsetWidth;
                 getElement("answerForm").classList.add("invalid-answer");

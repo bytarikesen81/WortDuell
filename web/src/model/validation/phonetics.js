@@ -1,4 +1,4 @@
-import { VOCABULARY_RECORDS, TURKISH_ALTERNATIVES, GERMAN_ALTERNATIVES } from "../vocab/vocabulary.js";
+import { VOCABULARY_RECORDS, TRANSLATION_ALTERNATIVES, GERMAN_ALTERNATIVES } from "../vocab/vocabulary.js";
 import { QUESTION_RECORDS } from "../vocab/questions.js";
 import { normalizeText } from "./normalizer.js";
 // Alternative recognition results for short conjunctions; never apply these to typed answers.
@@ -82,17 +82,25 @@ const getConsonantStem = text => {
     const match = text.match(/^(.{3,})(etmek|olmak)$/), stem = match && PHONETIC_TRANSFORMS.tr(match[1]);
     return stem && stem.replace(/[aeiou]/g, "").length > 1 ? stem.slice(0, 2) + stem.slice(2).replace(/[aeiou]/g, "") + match[2] : "";
 };
-const KNOWN_ANSWER_CACHE = {};
+let cachedRecords;
+let knownAnswerCache = {};
 function getKnownAnswers(language) {
-    if (!KNOWN_ANSWER_CACHE[language]) {
-        const knownTexts = new Set();
-        for (const candidate of [...[...VOCABULARY_RECORDS, ...QUESTION_RECORDS].flatMap(record => language === "tr" ? (record.question ? [] : record.turkishAnswers) : [...record.germanAnswers, ...record.additionalAnswers || []]), ...[...(language === "tr" ? TURKISH_ALTERNATIVES : GERMAN_ALTERNATIVES).values()].flat()])
-            knownTexts.add(normalizeText(language === "de" ? candidate.replace(/^(der|die|das|sich) /, "") : candidate, language).replace(/ /g, ""));
-        KNOWN_ANSWER_CACHE[language] = { set: knownTexts, phoneticForms: [...knownTexts].map(candidate => [candidate, PHONETIC_TRANSFORMS[language](candidate)]) };
+    if (cachedRecords !== VOCABULARY_RECORDS) {
+        cachedRecords = VOCABULARY_RECORDS;
+        knownAnswerCache = {};
     }
-    return KNOWN_ANSWER_CACHE[language];
+    if (!knownAnswerCache[language]) {
+        const knownTexts = new Set();
+        for (const candidate of [...[...VOCABULARY_RECORDS, ...QUESTION_RECORDS].flatMap(record => language !== "de" ? (record.question ? [] : record.translationAnswers) : [...record.germanAnswers, ...record.additionalAnswers || []]), ...[...(language !== "de" ? TRANSLATION_ALTERNATIVES : GERMAN_ALTERNATIVES).values()].flat()])
+            knownTexts.add(normalizeText(language === "de" ? candidate.replace(/^(der|die|das|sich) /, "") : candidate, language).replace(/ /g, ""));
+        knownAnswerCache[language] = { set: knownTexts, phoneticForms: [...knownTexts].map(candidate => [candidate, PHONETIC_TRANSFORMS[language](candidate)]) };
+    }
+    return knownAnswerCache[language];
 }
 function isPhoneticallySimilar(text, acceptedAnswers, language) {
+    // English uses normalized whole expressions and explicit alternatives only.
+    if (!Object.hasOwn(PHONETIC_TRANSFORMS, language))
+        return false;
     const words = text.split(" ").slice(-14), knownAnswers = getKnownAnswers(language), ARTICLE_PREFIX = /^(der|die|das|sich) /, compactAnswer = compactCandidate => (language === "de" ? compactCandidate.replace(ARTICLE_PREFIX, "") : compactCandidate).replace(/ /g, ""), acceptedSet = new Set(acceptedAnswers.map(compactAnswer));
     const joinWords = (index, maxDistance) => words.slice(index, index + maxDistance).join(""), otherAnswerRanges = [];
     for (let maxDistance = 2; maxDistance < 5; maxDistance++)
@@ -117,7 +125,7 @@ function isPhoneticallySimilar(text, acceptedAnswers, language) {
                     continue;
                 if (language === "de")
                     candidate = candidate.replace(/^f(er|or)(?=.{3})/, "v$1");
-                else if (/m[ae]k$/.test(compactCandidate) && /m[ae]$/.test(candidate))
+                else if (language === "tr" && /m[ae]k$/.test(compactCandidate) && /m[ae]$/.test(candidate))
                     candidate += "k"; // Preserve the existing recognition corrections for German prefixes and Turkish verb endings.
                 if (candidate.length < 3 || /\d/.test(candidate) || /^(pas+|passt|weiter)$/.test(candidate) || knownAnswers.set.has(candidate) && !acceptedSet.has(candidate) || GRAMMATICAL_SIGNATURES[language](candidate) !== GRAMMATICAL_SIGNATURES[language](compactCandidate))
                     continue;

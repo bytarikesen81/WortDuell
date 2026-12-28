@@ -13,6 +13,7 @@ class Element {
     value = '';
     hidden = false;
     append(...items) { this.children.push(...items); }
+    replaceChildren(...items) { this.children = items; }
     prepend(...items) { this.children.unshift(...items); }
     cloneNode() { return Object.assign(new Element(), { dataset: { ...this.dataset } }); }
     querySelector(question) { if (!this.parts.has(question))
@@ -48,6 +49,7 @@ Object.assign(globalThis, {
     setInterval: (fn, delay) => { timers.set(fn, delay); return fn; },
     clearInterval: fn => timers.delete(fn),
     document: {
+        documentElement: new Element(),
         body: new Element(), createElement: () => new Element(), getElementById: get,
         querySelector: () => new Element(),
         querySelectorAll: question => question.endsWith(' .seat') ? getPlayerSeats : question === "#roomCategories button" ? get("roomCategories").children : []
@@ -154,7 +156,7 @@ test("Simulated DOM: two players, typed answer, and time allocation", async () =
     advanceTestClock(3000);
     const value = session.gameState, index = value.activePlayerIndex;
     assert.equal(get("matchScoreboard").hidden, false);
-    get("answerInput").value = VOCABULARY_RECORDS.find(record => record.germanAnswers[0] === value.question.text).turkishAnswers[0];
+    get("answerInput").value = VOCABULARY_RECORDS.find(record => record.germanAnswers[0] === value.question.text).translationAnswers[0];
     time += 90;
     get("answerForm").onsubmit(event);
     advanceTestClock(10);
@@ -198,7 +200,7 @@ test("A late answer cannot rescue an expired player", async () => {
     await flushAsyncWork();
     advanceTestClock(3000);
     const value = session.gameState, index = value.activePlayerIndex;
-    get("answerInput").value = VOCABULARY_RECORDS.find(record => record.germanAnswers[0] === value.question.text).turkishAnswers[0];
+    get("answerInput").value = VOCABULARY_RECORDS.find(record => record.germanAnswers[0] === value.question.text).translationAnswers[0];
     time += 45001;
     get("answerForm").onsubmit(event);
     assert.equal(value.phase, "ended");
@@ -226,3 +228,206 @@ test("Simulated host, guest, and chat messages", async () => {
     connection.role = null;
     get("quitButton").onclick();
 });
+
+class TestChannel {
+    listeners = new Map();
+    sent = [];
+    open = true;
+    on(name, listener) {
+        this.listeners.set(name, [...(this.listeners.get(name) || []), listener]);
+    }
+    emit(name, value) {
+        for (const listener of this.listeners.get(name) || []) listener(value);
+    }
+    send(packet) { this.sent.push(packet); }
+    close() { this.open = false; this.emit('close'); }
+}
+
+test('Changing language preserves the name and blocks play without the selected vocabulary', async context => {
+    const { activeLanguageMode: initialMode } = await import('../../src/localization/language-modes.js');
+    const { getRecognitionLanguage } = await import('../../src/controller/audio/recognition.js');
+    const { VOCABULARY_RECORDS: initialRecords } = await import('../../src/model/vocab/vocabulary.js');
+    const { translate } = await import('../../src/localization/translate.js');
+    const selector = get('languageMode');
+    const name = get('onlinePlayerName');
+    const storage = new Map();
+    globalThis.localStorage = { setItem: (key, value) => storage.set(key, value) };
+    context.after(() => { delete globalThis.localStorage; });
+    assert.equal(initialMode, 'TR-DE');
+    name.value = 'Ada';
+    await selector.onclick();
+    assert.equal(document.documentElement.lang, 'en');
+    assert.equal(storage.get('wd-language-mode'), 'EN-DE');
+    assert.equal(getRecognitionLanguage('de'), 'en-US');
+    assert.equal(name.value, 'Ada');
+    const vocabulary = await import('../../src/model/vocab/vocabulary.js');
+    if (!vocabulary.isVocabularyAvailable) {
+        assert.equal(vocabulary.VOCABULARY_RECORDS.length, 0);
+        assert.equal(get('vocabularyStatus').textContent, translate('vocabularyUnavailable'));
+        assert.equal(get('soloGameButton').disabled, true);
+        assert.equal(get('findOpponentButton').disabled, true);
+        get('soloGameButton').onclick();
+        assert.equal(session.roomState, null);
+    }
+    await selector.onclick();
+    assert.equal(document.documentElement.lang, 'tr');
+    assert.equal(get('vocabularyStatus').hidden, true);
+    assert.equal(get('roomCategories').children.length, 15);
+    assert.equal(vocabulary.VOCABULARY_RECORDS.length, initialRecords.length);
+    get('soloGameButton').onclick();
+    await selector.onclick();
+    assert.equal(document.documentElement.lang, 'tr');
+    assert.equal(session.roomState.languagePair, 'TR-DE');
+    get('quitButton').onclick();
+});
+
+class TestPeer extends TestChannel {
+    connect() { return this.outgoing = new TestChannel(); }
+    destroy() { this.destroyed = true; }
+}
+
+async function setupNetwork(context, pair) {
+    const { setLanguageMode } = await import('../../src/localization/language-modes.js');
+    const { connection } = await import('../../src/controller/network/peer.js');
+    const { presence } = await import('../../src/controller/network/presence.js');
+    const { matchmaking } = await import('../../src/controller/network/matchmaking.js');
+    const { messageRelay } = await import('../../src/controller/network/relay.js');
+    const { voiceChat } = await import('../../src/controller/audio/voice.js');
+    const { translate } = await import('../../src/localization/translate.js');
+    const { hostRoom, joinRoom } = await import('../../src/controller/session/room-controller.js');
+    const previousPeer = globalThis.Peer;
+    globalThis.Peer = TestPeer;
+    setLanguageMode(pair);
+    context.mock.method(connection, 'load', async () => {});
+    context.mock.method(matchmaking, 'ensureReady', () => true);
+    context.mock.method(messageRelay, 'listenForConnections', doNothing);
+    context.mock.method(voiceChat, 'synchronize', doNothing);
+    context.after(() => {
+        get('quitButton').onclick();
+        presence.playersById.clear();
+        setLanguageMode('TR-DE');
+        globalThis.Peer = previousPeer;
+    });
+    const other = pair === 'TR-DE' ? 'EN-DE' : 'TR-DE';
+    return { connection, presence, matchmaking, hostRoom, joinRoom, other, setLanguageMode, translate };
+}
+
+for (const pair of ['TR-DE', 'EN-DE']) {
+    test(pair + ' private host only admits matching players and retains its pair after disconnect', async context => {
+        const { connection, hostRoom, other, setLanguageMode, translate } = await setupNetwork(context, pair);
+        await hostRoom();
+        connection.peer.emit('open');
+        assert.equal(session.roomState.languagePair, pair);
+        assert.equal(setLanguageMode(other), pair);
+        assert.throws(() => { session.roomState.languagePair = other; }, TypeError);
+        for (const hello of [{ t: 'hi', lp: other }, { t: 'hi', lp: null }, { t: 'hi', lp: pair, q: { lp: other } }]) {
+            const rejected = new TestChannel();
+            connection.peer.emit('connection', rejected);
+            rejected.emit('data', hello);
+            rejected.emit('data', { t: 'hi', lp: pair });
+            assert.equal(rejected.sent[0].t, 'languageMismatch');
+            assert.equal(get('notification').textContent, translate('languageMismatch'));
+            assert.equal(connection.channel, null);
+            assert.equal(session.roomState.playerNames[1], null);
+        }
+        const guest = new TestChannel();
+        connection.peer.emit('connection', guest);
+        guest.emit('data', { t: 'hi', name: 'B', ...(pair === 'EN-DE' ? { lp: pair } : {}) });
+        assert.equal(connection.channel, guest);
+        assert.equal(guest.sent[0].r.lp, pair);
+        guest.emit('data', { t: 'cfg', lp: other, o: { sec: 60 } });
+        assert.equal(session.roomState.gameConfig.durationSeconds, 45);
+        guest.close();
+        assert.equal(session.roomState.languagePair, pair);
+        assert.equal(session.roomState.playerNames[1], null);
+    });
+
+    test(pair + ' private guest verifies the room before attaching and protects game snapshots', async context => {
+        const { connection, joinRoom, other, setLanguageMode, translate } = await setupNetwork(context, pair);
+        const room = { mode: 'online', names: ['A', 'B'], wins: [0, 0], cfg: { lv: 'A1', dir: 'de', sec: 45 } };
+        await joinRoom('ABCDE');
+        connection.peer.emit('open');
+        const rejected = connection.peer.outgoing;
+        rejected.emit('open');
+        assert.equal(rejected.sent[0].lp, pair);
+        rejected.emit('data', { t: 'room', lp: other, r: room });
+        assert.equal(connection.channel, null);
+        assert.equal(session.roomState, null);
+        assert.equal(get('statusMessage').textContent, translate('languageMismatch'));
+
+        await joinRoom('ABCDE');
+        connection.peer.emit('open');
+        const channel = connection.peer.outgoing;
+        channel.emit('open');
+        channel.emit('data', { t: 'room', lp: pair, r: { ...room, lp: pair } });
+        assert.equal(connection.channel, channel);
+        const field = pair === 'TR-DE' ? 'tr' : 'en';
+        const hint = pair === 'TR-DE' ? 'çünkü' : 'because';
+        const state = {
+            lp: pair, mode: 'online', phase: 'play', names: ['A', 'B'], score: [0, 0],
+            time: [45000, 45000], sec: 45, turn: 1, lv: 'Bağlaçlar', qid: 1,
+            q: { dir: 'tr', k: 'Bağlaçlar', l: 'Bağlaçlar', text: 'Ich ___', [field]: hint }
+        };
+        channel.emit('data', { t: 'state', lp: pair, s: state });
+        assert.equal(session.gameState.question.translationAnswers, hint);
+        assert.ok(get('questionInstruction').textContent.includes(hint));
+        assert.equal(setLanguageMode(other), pair);
+        const current = session.gameState;
+        channel.emit('data', { t: 'state', lp: other, s: { ...state, qid: 2 } });
+        assert.equal(session.gameState, current);
+        assert.equal(get('notification').textContent, translate('languageMismatch'));
+    });
+
+    test(pair + ' public search filters presence and verifies both sides of the handshake', async context => {
+        const { connection, presence, matchmaking, other, translate } = await setupNetwork(context, pair);
+        const { getPresenceTopic } = await import('../../src/controller/network/presence.js');
+        assert.equal(getPresenceTopic(), 'wortduell-' + pair.toLowerCase() + '/v1/canli');
+        const search = { k: '*', d: 'de', t: 1, p: 'wortduell-q-abcdefghijklmnop', n: 'B' };
+        const publish = packet => presence.handlePresenceMessage(JSON.stringify(packet));
+        publish({ i: 'abcdefghijkl', lp: other, q: search });
+        publish({ i: 'abcdefghijkl', lp: pair, q: { ...search, lp: other } });
+        assert.equal(presence.getWaitingPlayers().length, 0);
+        publish({ i: 'abcdefghijkl', q: search });
+        assert.equal(presence.getWaitingPlayers().length, pair === 'TR-DE' ? 1 : 0);
+        presence.playersById.clear();
+        await matchmaking.start('*', 'de');
+        connection.peer.emit('open');
+        assert.equal(presence.searchCriteria.languagePair, pair);
+        const incoming = new TestChannel();
+        connection.peer.emit('connection', incoming);
+        incoming.emit('data', { t: 'hi', lp: other, q: search });
+        assert.equal(incoming.sent[0].t, 'languageMismatch');
+        assert.equal(matchmaking.isSearching, true);
+        assert.equal(session.roomState, null);
+        publish({ i: 'abcdefghijkl', lp: pair, q: { ...search, lp: pair } });
+        assert.equal(presence.getWaitingPlayers().length, 1);
+        const rejected = connection.peer.outgoing;
+        rejected.emit('open');
+        assert.equal(rejected.sent[0].q.lp, pair);
+        rejected.emit('data', { t: 'rnd', lp: other, names: ['B', 'A'] });
+        assert.equal(session.roomState, null);
+        assert.equal(get('notification').textContent, translate('languageMismatch'));
+        matchmaking.skippedResults.clear();
+        matchmaking.tryMatch();
+        const accepted = connection.peer.outgoing;
+        accepted.emit('open');
+        accepted.emit('data', { t: 'rnd', lp: pair, names: ['B', 'A'] });
+        assert.equal(session.roomState.languagePair, pair);
+        assert.equal(connection.channel, accepted);
+        assert.equal(matchmaking.isSearching, false);
+    });
+
+    test(pair + ' public host sends pair metadata on match and game snapshots', async context => {
+        const { connection, matchmaking } = await setupNetwork(context, pair);
+        await matchmaking.start('A1', 'de');
+        connection.peer.emit('open');
+        const guest = new TestChannel();
+        connection.peer.emit('connection', guest);
+        guest.emit('data', { t: 'hi', lp: pair, name: 'B', q: { lp: pair, k: 'A1', d: 'de' } });
+        await flushAsyncWork();
+        assert.equal(session.roomState.languagePair, pair);
+        assert.equal(session.gameState.languagePair, pair);
+        assert.equal(guest.sent.find(packet => packet.t === 'rnd').lp, pair);
+        assert.equal(guest.sent.find(packet => packet.t === 'state').s.lp, pair);
+    });
+}

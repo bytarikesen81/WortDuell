@@ -1,3 +1,4 @@
+import { translate } from '../../localization/translate.js';
 import { loadExternalScript } from "./loader.js";
 import { joinDialog, showOpponentDisconnectedDialog } from "../../view/ui/components/dialogs.js";
 import { messageRelay } from "./relay.js";
@@ -13,12 +14,18 @@ import { stopClock } from "../game/timer-controller.js";
 import { speechRecognition } from "../audio/recognition.js";
 import { openMatchmakingScreen } from "../../view/ui/screens/selection.js";
 import { showRoom } from "../session/room-controller.js";
-import { adaptConnection } from './protocol.js';
+import { adaptConnection, isCompatiblePacket } from './protocol.js';
 const rejectFullRoom = channel => {
     if (channel.open)
         channel.send({ type: "full" });
     setTimeout(() => channel.close(), 500);
 };
+function rejectLanguageMismatch(channel) {
+    if (channel.open)
+        channel.send({ type: 'languageMismatch' });
+    setTimeout(() => channel.close(), 500);
+    showNotification(translate('languageMismatch'));
+}
 const connection = {
     role: null,
     peer: null,
@@ -67,12 +74,13 @@ const connection = {
         getElement("opponentAudio").srcObject = null;
     },
     handleConnectionError(error) {
-        goHome({ "peer-unavailable": "Bu kodla açık bir oda yok. Kodu kontrol et.", "unavailable-id": "Oda kodu dolu çıktı, tekrar dene." }[error && error.type] || "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.");
+        goHome({ "peer-unavailable": translate('roomUnavailable'), "unavailable-id": translate('codeTaken') }[error && error.type] || translate('connectionError'));
     },
     // Transport close events may not arrive after a network interruption; use a heartbeat timeout.
     monitorHeartbeat(channel) {
         let miss = -1, last = Date.now();
-        channel.on("data", message => { if (message && message.type === "ping")
+        channel.on("data", message => { if (!isCompatiblePacket(message)) return;
+        if (message.type === "ping")
             miss = 0;
         else if (miss > 0)
             miss = 0; });
@@ -102,27 +110,27 @@ const connection = {
         setTimeout(() => { if (this.channel === channel)
             this.send({ type: "chatCapability" }); }, 1000);
         if (channel.isRelayed) {
-            channel.on("data", message => { if (message && message.type === "audio" && this.channel === channel)
+            channel.on("data", message => { if (isCompatiblePacket(message) && message.type === "audio" && this.channel === channel)
                 audioRelay.receiveAudioPacket(message); });
             if (audioRelay.isSupported())
                 audioRelay.initializePlayback();
             else
                 setTimeout(() => {
                     if (this.channel === channel && (voiceChat.canHearOpponent || voiceChat.shouldTransmitAudio))
-                        showNotification("Bu tarayıcıda rakiple sesli konuşma çalışmıyor. Chrome ya da Edge ile dene.");
+                        showNotification(translate('voiceUnsupported'));
                 }, 1500);
         }
         channel.on("close", () => {
             if (this.channel !== channel)
                 return;
-            const opponentName = (session.roomState && session.roomState.playerNames[1 - session.localPlayerIndex]) || (session.gameState && session.gameState.playerNames[1 - session.localPlayerIndex]) || "Rakibin";
+            const opponentName = (session.roomState && session.roomState.playerNames[1 - session.localPlayerIndex]) || (session.gameState && session.gameState.playerNames[1 - session.localPlayerIndex]) || translate('yourOpponent');
             if (session.roomState && session.roomState.mode === "random") {
                 if (session.gameState && session.gameState.phase === "ended") {
                     session.startGeneration++;
                     this.close();
                     session.roomState.disconnectedPlayerName = opponentName;
                     renderResultsScreen();
-                    showOpponentDisconnectedDialog(opponentName, "Rövanş için yeni bir rakip bulabilirsin.");
+                    showOpponentDisconnectedDialog(opponentName, translate('findRematch'));
                     return;
                 }
                 session.startGeneration++;
@@ -134,14 +142,14 @@ const connection = {
                 screenState.renderedPhase = "";
                 screenState.renderedQuestionId = -1;
                 openMatchmakingScreen();
-                showOpponentDisconnectedDialog(opponentName, "Maç yarıda kaldı. Yeni bir rakip arayabilirsin.");
+                showOpponentDisconnectedDialog(opponentName, translate('matchInterrupted'));
                 return;
             }
             if (this.role !== "host" || !session.roomState) {
-                const hadRoom = !!session.roomState, message = hadRoom ? opponentName + " ayrıldı, oda kapandı." : "Oda kapandı.";
+                const hadRoom = !!session.roomState, message = hadRoom ? translate('roomClosedBy', undefined, { name: opponentName }) : translate('roomClosed');
                 goHome(message);
                 if (hadRoom)
-                    showOpponentDisconnectedDialog(opponentName, "Oda kapandı. Yeni bir oda kurabilirsin.");
+                    showOpponentDisconnectedDialog(opponentName, translate('createNewRoom'));
                 else
                     showNotification(message);
                 return;
@@ -154,7 +162,7 @@ const connection = {
             session.roomState.departedPlayerName = opponentName;
             session.roomState.wins = [0, 0];
             showRoom();
-            showOpponentDisconnectedDialog(opponentName, "Oda açık duruyor, aynı kodla tekrar girebilir.");
+            showOpponentDisconnectedDialog(opponentName, translate('roomOpen'));
         });
     },
     handleMediaCall(call) {
@@ -207,4 +215,4 @@ function establishConnection(peerId, onConnected) {
 // Reconnect a waiting peer after signaling disconnects, including background-tab interruptions.
 const enablePeerReconnect = peer => peer.on("disconnected", () => setTimeout(() => { if (connection.peer === peer && peer.disconnected && !peer.destroyed)
     peer.reconnect(); }, 1500));
-export { rejectFullRoom, connection, establishConnection, enablePeerReconnect };
+export { rejectFullRoom, rejectLanguageMismatch, connection, establishConnection, enablePeerReconnect };

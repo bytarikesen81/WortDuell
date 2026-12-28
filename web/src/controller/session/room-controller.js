@@ -1,10 +1,11 @@
+import { translate } from '../../localization/translate.js';
 import { session } from "./runtime.js";
 import { createRoom } from "../../model/session/room.js";
 import { stopClock } from "../game/timer-controller.js";
 import { screenState, getElement } from "../../view/ui/renderer.js";
 import { speechRecognition, IS_MOBILE_DEVICE } from "../audio/recognition.js";
 import { renderRoomScreen, lobby } from "../../view/ui/screens/lobby.js";
-import { connection, enablePeerReconnect, rejectFullRoom, establishConnection } from "../network/peer.js";
+import { connection, enablePeerReconnect, rejectFullRoom, rejectLanguageMismatch, establishConnection } from "../network/peer.js";
 import { voiceChat } from "../audio/voice.js";
 import { toggleCategory } from "../../model/vocab/categories.js";
 import { handleGuestMessage, handleHostMessage } from "./match-controller.js";
@@ -13,7 +14,7 @@ import { showNotification } from "../../view/ui/components/notifications.js";
 import { messageRelay } from "../network/relay.js";
 import { presence } from "../network/presence.js";
 import { goHome } from "../game/game-controller.js";
-import { adaptConnection } from '../network/protocol.js';
+import { adaptConnection, isCompatiblePacket } from '../network/protocol.js';
 function openRoom(playerNames, mode, code) {
     session.roomState = createRoom(playerNames, mode, code, session.requestedConfig);
     session.requestedConfig = { category: null, direction: "de" };
@@ -36,7 +37,7 @@ function showRoom() {
 }
 // Both players can change categories, direction, and duration; the host owns the settings.
 function updateRoomConfig(options, playerIndex = 0) {
-    if (!session.roomState)
+    if (!session.roomState || Object.hasOwn(options, 'languagePair'))
         return;
     if (session.localPlayerIndex === 1)
         return connection.send({ type: "config", options });
@@ -54,16 +55,15 @@ function updateRoomConfig(options, playerIndex = 0) {
 }
 const getRoomPeerId = channel => "wortduell-tr-de-" + channel;
 const createRoomCode = () => Array.from({ length: 5 }, () => "ABCDEFGHJKLMNPRSTUVYZ"[Math.random() * 21 | 0]).join("");
-const MICROPHONE_PERMISSION_MESSAGE = "Tarayıcı mikrofon izni isterse “İzin ver”e bas. Oyun ondan sonra başlar.";
 async function hostRoom() {
     connection.close();
     voiceChat.canHearOpponent = voiceChat.shouldTransmitAudio = true;
-    connection.name = getElement("onlinePlayerName").value.trim() || "Oyuncu 1";
+    connection.name = getElement("onlinePlayerName").value.trim() || translate('playerOne');
     connection.code = createRoomCode();
     connection.role = "host";
     session.localPlayerIndex = 0;
     const code = connection.code;
-    lobby("Oda kuruluyor", "", speechRecognition.isEnabled ? MICROPHONE_PERMISSION_MESSAGE : "", false);
+    lobby(translate('creatingRoom'), "", speechRecognition.isEnabled ? translate('permissionNotice') : "", false);
     try {
         await Promise.all([connection.load(), speechRecognition.prepareRecognition("de")]);
     }
@@ -81,21 +81,27 @@ async function hostRoom() {
     peer.on("call", call => connection.channel && call.peer === connection.channel.peer ? connection.handleMediaCall(call) : call.close());
     const handleIncomingConnection = channel => {
         adaptConnection(channel);
+        let isRejected = false;
         channel.on("data", message => {
+            if (isRejected) return;
             if (!message || typeof message !== "object")
                 return;
             if (connection.channel === channel)
                 return handleGuestMessage(message);
+            if (!isCompatiblePacket(message)) {
+                isRejected = true;
+                return rejectLanguageMismatch(channel);
+            }
             if (message.type !== "hello")
                 return;
             if (connection.channel || !session.roomState)
                 return rejectFullRoom(channel);
             connection.attachConnection(channel);
-            session.roomState.playerNames[1] = sanitizePlayerName(message.name, "Oyuncu 2");
+            session.roomState.playerNames[1] = sanitizePlayerName(message.name, translate('playerTwo'));
             session.roomState.departedPlayerName = null;
             showRoom();
             voiceChat.synchronize();
-            showNotification(session.roomState.playerNames[1] + " odaya girdi.");
+            showNotification(translate('joinedRoom', undefined, { name: session.roomState.playerNames[1] }));
         });
     };
     peer.on("connection", handleIncomingConnection);
@@ -104,11 +110,11 @@ async function hostRoom() {
 async function joinRoom(code) {
     connection.close();
     voiceChat.canHearOpponent = voiceChat.shouldTransmitAudio = true;
-    connection.name = getElement("onlinePlayerName").value.trim() || "Oyuncu 2";
+    connection.name = getElement("onlinePlayerName").value.trim() || translate('playerTwo');
     connection.role = "guest";
     session.localPlayerIndex = 1;
     connection.code = code;
-    lobby("Odaya giriliyor", code, speechRecognition.isEnabled ? MICROPHONE_PERMISSION_MESSAGE : "Bağlanıyor…", false);
+    lobby(translate('joiningRoom'), code, speechRecognition.isEnabled ? translate('permissionNotice') : translate('connecting'), false);
     try {
         await Promise.all([connection.load(), speechRecognition.prepareRecognition("de")]);
     }
@@ -139,17 +145,29 @@ async function joinRoom(code) {
         connectionAttempt = establishConnection(getRoomPeerId(code), channel => {
             if (connection.peer !== peer)
                 return channel.close();
-            clearTimeout(timeoutId);
-            connection.attachConnection(channel);
+            channel.on("close", () => {
+                if (connection.peer === peer && !connection.channel)
+                    handleUnavailable();
+            });
             channel.on("data", message => {
                 if (!message)
                     return;
-                if (message.type === "full") {
-                    connection.channel = null;
-                    goHome("Bu oda dolu.");
+                if (connection.channel === channel)
+                    return handleHostMessage(message);
+                if (connection.peer !== peer || connection.channel)
+                    return;
+                const isCompatible = isCompatiblePacket(message);
+                if (!isCompatible || message.type === "full") {
+                    clearTimeout(timeoutId);
+                    goHome(translate(isCompatible ? 'roomFull' : 'languageMismatch'));
+                    channel.close();
+                    return;
                 }
-                else
-                    handleHostMessage(message);
+                if (message.type !== "room" || !message.roomState?.gameConfig)
+                    return;
+                clearTimeout(timeoutId);
+                connection.attachConnection(channel);
+                handleHostMessage(message);
             });
             channel.send({ type: "hello", name: connection.name });
         });
@@ -158,13 +176,13 @@ async function joinRoom(code) {
 }
 async function copyInvite() {
     const isPublicUrl = location.protocol.startsWith("http") && !["localhost", "127.0.0.1"].includes(location.hostname);
-    const inviteText = isPublicUrl ? location.origin + location.pathname + "?oda=" + connection.code : "Wortduell oda kodu: " + connection.code;
+    const inviteText = isPublicUrl ? location.origin + location.pathname + "?oda=" + connection.code : translate('inviteCode', undefined, { code: connection.code });
     try {
         await navigator.clipboard.writeText(inviteText);
-        showNotification("Davet kopyalandı, arkadaşına gönder.");
+        showNotification(translate('inviteCopied'));
     }
     catch (error) {
         showNotification(inviteText);
     }
 }
-export { openRoom, showRoom, updateRoomConfig, MICROPHONE_PERMISSION_MESSAGE, hostRoom, joinRoom, copyInvite };
+export { openRoom, showRoom, updateRoomConfig, hostRoom, joinRoom, copyInvite };

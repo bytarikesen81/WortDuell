@@ -1,3 +1,4 @@
+import { translate } from '../../localization/translate.js';
 import { chatView } from "../../view/ui/chat.js";
 import { getElement, createElement } from "../../view/ui/renderer.js";
 import { connection } from "../network/peer.js";
@@ -47,7 +48,8 @@ const chatController = {
         this.updateControls();
         const preview = getElement("chatPreview");
         preview.textContent = "";
-        preview.append(createElement("b", ((session.roomState && session.roomState.playerNames[1 - session.localPlayerIndex]) || "Rakibin") + ": "), message);
+        const name = session.roomState?.playerNames[1 - session.localPlayerIndex] || translate('yourOpponent');
+        preview.append(createElement("b", name + ": "), message);
         preview.hidden = getElement("chatButton").hidden;
         clearTimeout(this.timerId);
         this.timerId = setTimeout(() => preview.hidden = true, 4500);

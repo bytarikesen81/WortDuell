@@ -1,5 +1,6 @@
+import { translate } from '../../localization/translate.js';
 import { getElement } from "../../view/ui/renderer.js";
-import { speechRecognition, SPEECH_UNAVAILABLE_MESSAGE } from "./recognition.js";
+import { getRecognitionLanguage, speechRecognition } from "./recognition.js";
 /* Microphone test dialog. */
 const microphoneTest = {
     set(title, description) {
@@ -9,35 +10,35 @@ const microphoneTest = {
     open() {
         getElement("microphoneDialog").showModal();
         if (!speechRecognition.isSupported)
-            return this.set("Sesli cevap yok", SPEECH_UNAVAILABLE_MESSAGE);
+            return this.set(translate('noVoiceAnswer'), translate('speechUnavailable'));
         speechRecognition.isEnabled = true;
         speechRecognition.errorMessage = "";
         speechRecognition.failureCount = 0;
         speechRecognition.hasDetectedSound = false;
-        this.set("Mikrofon açılıyor", "Tarayıcı izin isterse “İzin ver”e bas.");
+        this.set(translate('openingMicrophone'), translate('allowMicrophone'));
         speechRecognition.testCallback = (eventType, message) => {
             clearTimeout(this.timerId);
             if (eventType === "fail")
-                return this.set("Çalışmıyor", message);
+                return this.set(translate('notWorking'), message);
             if (eventType === "text") {
                 this.isCorrect = true;
-                return this.set("Çalışıyor", "Duydum: “" + message + "”");
+                return this.set(translate('working'), translate('heard', undefined, { text: message }));
             }
             if (this.isCorrect)
                 return;
             if (eventType === "sound") {
-                this.set("Ses geliyor", "Yazıya çevriliyor…");
-                this.timerId = setTimeout(() => this.set("Ses geliyor ama yazıya çevrilmiyor", SPEECH_UNAVAILABLE_MESSAGE), 9000);
+                this.set(translate('soundDetected'), translate('transcribing'));
+                this.timerId = setTimeout(() => this.set(translate('transcriptionFailed'), translate('speechUnavailable')), 9000);
             }
             else if (!speechRecognition.hasDetectedSound) {
-                this.set("Dinliyorum", "Bir şey söyle, mesela: merhaba.");
-                this.timerId = setTimeout(() => this.set("Ses gelmiyor", "Mikrofonun açık mı, bilgisayarının ses ayarlarında doğru mikrofon seçili mi diye bak."), 8000);
+                this.set(translate('listening'), translate('speakExample'));
+                this.timerId = setTimeout(() => this.set(translate('noSoundDetected'), translate('checkMicrophone')), 8000);
             }
         };
-        this.timerId = setTimeout(() => this.set("Mikrofon açılmadı", "Tarayıcının izin sorusunu onayla. Soru çıkmadıysa oyunu Chrome ya da Edge ile aç."), 9000);
+        this.timerId = setTimeout(() => this.set(translate('microphoneNotStarted'), translate('checkPermission')), 9000);
         this.isCorrect = false;
         speechRecognition.language = null;
-        speechRecognition.setLanguage("tr-TR");
+        speechRecognition.setLanguage(getRecognitionLanguage("de"));
     },
     close() {
         clearTimeout(this.timerId);

@@ -1,3 +1,4 @@
+import { translate } from '../../localization/translate.js';
 import { renderIconButton } from "../../view/ui/components/buttons.js";
 import { getElement } from "../../view/ui/renderer.js";
 import { connection } from "../network/peer.js";
@@ -11,8 +12,8 @@ const voiceChat = {
     canHearOpponent: true,
     shouldTransmitAudio: true,
     updateControls() {
-        renderIconButton("hearButton", this.canHearOpponent ? "speaker" : "mutedSpeaker", this.canHearOpponent ? "Rakibin sesini kapat" : "Rakibin sesini aç", !this.canHearOpponent, true);
-        renderIconButton("talkButton", this.shouldTransmitAudio ? "microphone" : "mutedMicrophone", this.shouldTransmitAudio ? "Sesim gitmesin" : "Sesim gitsin", !this.shouldTransmitAudio, true);
+        renderIconButton("hearButton", this.canHearOpponent ? "speaker" : "mutedSpeaker", this.canHearOpponent ? translate('muteOpponent') : translate('hearOpponent'), !this.canHearOpponent, true);
+        renderIconButton("talkButton", this.shouldTransmitAudio ? "microphone" : "mutedMicrophone", this.shouldTransmitAudio ? translate('muteSelf') : translate('unmuteSelf'), !this.shouldTransmitAudio, true);
         getElement("opponentAudio").muted = !this.canHearOpponent;
         if (connection.microphoneStream)
             connection.microphoneStream.getAudioTracks().forEach(track => track.enabled = this.shouldTransmitAudio);
@@ -35,7 +36,7 @@ const voiceChat = {
         catch (error) { }
         this.synchronize();
         speechRecognition.abortCurrentSession();
-        showNotification("Telefonun mikrofonu ikisine birden vermiyor. Sıra sendeyken oyun seni dinler, sıra rakipteyken sesin ona gider.");
+        showNotification(translate('exclusiveMicrophone'));
     },
     // Reopen a muted mobile voice channel after the turn passes to the opponent.
     handleTurnChange() {
@@ -96,7 +97,7 @@ const voiceChat = {
         catch (error) {
             if (connection.channel === channel) {
                 this.shouldTransmitAudio = false;
-                showNotification("Mikrofona ulaşılamadı, sesin rakibine gitmiyor.");
+                showNotification(translate('voiceUnavailable'));
             }
         }
         if (IS_MOBILE_DEVICE && connection.microphoneStream && !this.usesExclusiveMicrophone)

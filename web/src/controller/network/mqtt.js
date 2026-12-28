@@ -1,5 +1,6 @@
+import { activeLanguageMode } from '../../localization/language-modes.js';
 import { loadExternalScript } from "./loader.js";
-import { PRESENCE_TOPIC } from "./presence.js";
+import { getPresenceTopic } from "./presence.js";
 import { messageRelay, RELAY_TOPIC_PREFIX } from "./relay.js";
 import { serializePresence } from './protocol.js';
 async function connectBrokers() {
@@ -11,22 +12,36 @@ async function connectBrokers() {
             await new Promise(result => setTimeout(result, 3000));
         }
     ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"].forEach((brokerUrl, brokerIndex) => {
+        let topic = getPresenceTopic();
+        const getWill = () => ({ topic, payload: JSON.stringify(serializePresence({
+            id: this.id, isLeaving: 1, languagePair: activeLanguageMode
+        })), qos: 0 });
         const client = mqtt.connect(brokerUrl, {
             clientId: "wd" + brokerIndex + this.id,
             clean: true,
             connectTimeout: 9000,
             reconnectPeriod: 2500,
-            will: { topic: PRESENCE_TOPIC, payload: JSON.stringify(serializePresence({ id: this.id, isLeaving: 1 })), qos: 0 }
+            will: getWill()
         });
+        const subscribe = () => client.subscribe(topic, () => {
+            this.publishPresence({ isHello: 1 });
+            this.updateControls();
+        });
+        client.switchPresenceTopic = () => {
+            const previous = topic;
+            topic = getPresenceTopic();
+            if (client.options) client.options.will = getWill();
+            if (client.connected) {
+                client.unsubscribe(previous);
+                subscribe();
+            }
+        };
         client.on("connect", () => {
-            client.subscribe(PRESENCE_TOPIC, () => {
-                this.publishPresence({ isHello: 1 });
-                this.updateControls();
-            });
+            subscribe();
             for (const address of messageRelay.addresses)
                 client.subscribe(RELAY_TOPIC_PREFIX + address, { qos: 1 });
         });
-        client.on("message", (topic, payload) => topic === PRESENCE_TOPIC ? this.handlePresenceMessage(payload) : messageRelay.handleRelayMessage(topic, payload, client));
+        client.on("message", (address, payload) => address === topic ? this.handlePresenceMessage(payload) : messageRelay.handleRelayMessage(address, payload, client));
         client.on("error", () => { });
         client.on("close", () => this.updateControls());
         this.clients.push(client);

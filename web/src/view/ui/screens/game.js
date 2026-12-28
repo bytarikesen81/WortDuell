@@ -1,7 +1,10 @@
+import { getTranslationLanguage, getAnswerLanguage, getQuestionLanguage } from "../../../localization/language-modes.js";
+import { CATEGORY } from '../../../model/vocab/category-ids.js';
+import { translate } from '../../../localization/translate.js';
 import { getElement, screenState, showScreen, getPlayerSeats, createElement, renderMatchScoreboard } from "../renderer.js";
 import { renderResultsScreen } from "./results.js";
-import { splitCategories, getCategoryLabel } from "../../../model/vocab/categories.js";
-import { applyCategoryColors } from "../components/cards.js";
+import { splitCategories } from "../../../model/vocab/categories.js";
+import { applyCategoryColors, getCategoryLabel } from "../components/cards.js";
 let session, speechRecognition, audioEffects, IS_MOBILE_DEVICE, voiceChat, getRecognitionLanguage, canSubmitAnswer, chatController;
 function bindGameScreen(actions) {
     ({ session, speechRecognition, audioEffects, IS_MOBILE_DEVICE, voiceChat, getRecognitionLanguage, canSubmitAnswer, chatController } = actions);
@@ -30,7 +33,7 @@ function renderGameScreen() {
     if (session.gameState.phase === "countdown" && screenState.renderedPhase !== "countdown" && IS_MOBILE_DEVICE)
         voiceChat.synchronize();
     if (session.gameState.phase === "countdown" && !speechRecognition.language)
-        speechRecognition.setLanguage(getRecognitionLanguage(session.gameState.direction === "mix" ? "de" : session.gameState.direction));
+        speechRecognition.setLanguage(getRecognitionLanguage(session.gameState.direction));
     getElement("gameScreen").className = "game-layout" + (session.gameState.playerNames.length < 2 ? " solo" : "");
     document.body.dataset.activePlayerIndex = session.gameState.activePlayerIndex;
     getPlayerSeats().forEach((seat, playerIndex) => {
@@ -38,9 +41,9 @@ function renderGameScreen() {
         if (seat.hidden)
             return;
         const remainingTimeMs = Math.max(0, session.gameState.remainingTimeMs[playerIndex]), isLowTime = remainingTimeMs < 10000;
-        seat.querySelector(".avatar span").textContent = session.gameState.playerNames[playerIndex][0].toLocaleUpperCase("tr");
+        seat.querySelector(".avatar span").textContent = session.gameState.playerNames[playerIndex][0].toLocaleUpperCase(getTranslationLanguage());
         seat.querySelector(".player-details b").textContent = session.gameState.playerNames[playerIndex];
-        seat.querySelector(".player-details small").textContent = session.gameState.scores[playerIndex] + " doğru";
+        seat.querySelector(".player-details small").textContent = translate('correctCount', undefined, { count: session.gameState.scores[playerIndex] });
         const clock = seat.querySelector(".clock");
         clock.firstChild.textContent = formatRemainingTime(remainingTimeMs);
         clock.style.setProperty("--remaining-time-ratio", remainingTimeMs / 1000 / session.gameState.durationSeconds);
@@ -49,8 +52,9 @@ function renderGameScreen() {
     });
     // For mixed selections, label the current question category.
     const questionCard = getElement("questionCard"), displayCategory = session.gameState.phase !== "countdown" && session.gameState.question && splitCategories(session.gameState.category).length > 1 ? session.gameState.question.sourceCategory : session.gameState.category;
-    if (questionCard.dataset.category !== getCategoryLabel(displayCategory)) {
-        questionCard.dataset.category = getCategoryLabel(displayCategory);
+    if (questionCard.dataset.category !== displayCategory) {
+        questionCard.dataset.category = displayCategory;
+        questionCard.dataset.k = getCategoryLabel(displayCategory);
         applyCategoryColors(questionCard, displayCategory);
     }
     if (session.gameState.phase === "countdown") {
@@ -63,7 +67,7 @@ function renderGameScreen() {
         questionCard.className = "question-card countdown";
         getElement("questionText").className = "question-text";
         getElement("questionText").textContent = countdown;
-        getElement("questionInstruction").textContent = session.gameState.playerNames.length > 1 ? session.gameState.playerNames[session.gameState.activePlayerIndex] + " başlıyor" : "Hazır ol";
+        getElement("questionInstruction").textContent = session.gameState.playerNames.length > 1 ? translate('starting', undefined, { name: session.gameState.playerNames[session.gameState.activePlayerIndex] }) : translate('ready');
         getElement("lastAnswer").textContent = "";
         showRecognitionFeedback("");
         getElement("answerForm").inert = true;
@@ -81,30 +85,43 @@ function renderGameScreen() {
     if (session.gameState.answerReveal) {
         speechRecognition.pauseRecognition();
         questionCard.className = "question-card answer-reveal";
-        getElement("questionInstruction").textContent = "Cevap" + (session.gameState.answerReveal.description ? "\n" + session.gameState.answerReveal.description : "");
+        getElement("questionInstruction").textContent = translate('answer') + (session.gameState.answerReveal.description ? "\n" + session.gameState.answerReveal.description : "");
         getElement("questionText").textContent = session.gameState.answerReveal.text;
-        getElement("questionText").language = session.gameState.question.direction === "de" ? "tr" : "de";
+        getElement("questionText").lang = getAnswerLanguage(session.gameState.question.direction);
         getElement("questionText").className = "question-text" + (session.gameState.answerReveal.text.length > 13 ? " long-text" : "");
         getElement("lastAnswer").textContent = "";
-        showRecognitionFeedback("Yeni kelime geliyor");
+        showRecognitionFeedback(translate('nextWord'));
         getElement("answerInput").value = "";
         getElement("answerForm").inert = true;
         getElement("answerForm").style.opacity = .4;
         return;
     }
-    const isGermanPrompt = session.gameState.question.direction === "de";
+    const question = session.gameState.question;
+    const answerLanguage = getAnswerLanguage(question.direction);
     getElement("questionText").textContent = session.gameState.question.text.replace("___", "\u00a0___\u00a0");
-    getElement("questionText").language = isGermanPrompt || session.gameState.question.category ? "de" : "tr";
+    getElement("questionText").lang = getQuestionLanguage(question.direction, !!question.category);
     getElement("questionText").className = "question-text" + (session.gameState.question.text.length > 13 ? " long-text" : "");
-    getElement("questionInstruction").textContent = session.gameState.question.category ? ({ "Zıt anlam": "Zıt anlamlısı ne?", "Eş anlam": "Eş anlamlısı ne?" }[session.gameState.question.category] || session.gameState.question.turkishAnswers + "\nBoşluğa ne gelir?") : isGermanPrompt ? "Türkçesi ne?" : "Almancası ne?" + (session.gameState.requireArticle && session.gameState.question.isNoun ? " Artikeliyle söyle." : "");
+    let instruction;
+    if (question.category === CATEGORY.ANTONYMS)
+        instruction = translate('askAntonym');
+    else if (question.category === CATEGORY.SYNONYMS)
+        instruction = translate('askSynonym');
+    else if (question.category)
+        instruction = question.translationAnswers + "\n" + translate('askGap');
+    else if (answerLanguage !== "de")
+        instruction = translate('askTranslation');
+    else
+        instruction = translate(session.gameState.requireArticle && question.isNoun ? 'askArticle' : 'askGerman');
+    getElement("questionInstruction").textContent = instruction;
     questionCard.className = "question-card";
     const lastAnswer = getElement("lastAnswer");
     lastAnswer.textContent = "";
     if (session.gameState.lastAnswer && session.gameState.lastAnswer.isCorrect)
-        lastAnswer.append("Doğru", createElement("b", session.gameState.lastAnswer.germanAnswers), session.gameState.lastAnswer.turkishAnswers);
+        lastAnswer.append(translate('correct'), createElement("b", session.gameState.lastAnswer.germanAnswers), session.gameState.lastAnswer.translationAnswers);
     getElement("answerInput").value = "";
     getElement("answerForm").classList.remove("invalid-answer");
-    getElement("specialCharacters").hidden = isGermanPrompt;
+    getElement("specialCharacters").hidden = answerLanguage !== "de";
+    getElement("answerInput").lang = answerLanguage;
     const canAnswer = canSubmitAnswer();
     getElement("answerForm").inert = !canAnswer;
     getElement("answerForm").style.opacity = canAnswer ? 1 : .4;
@@ -115,10 +132,10 @@ function renderGameScreen() {
             getElement("answerInput").focus({ preventScroll: true });
         if (IS_MOBILE_DEVICE && voiceChat.usesExclusiveMicrophone)
             voiceChat.synchronize();
-        speechRecognition.listenForQuestion(getRecognitionLanguage(session.gameState.question.direction), session.gameState.questionId);
+        speechRecognition.listenForQuestion(getRecognitionLanguage(question.direction), session.gameState.questionId);
     }
     else {
-        showRecognitionFeedback(session.gameState.playerNames[session.gameState.activePlayerIndex] + " cevaplıyor");
+        showRecognitionFeedback(translate('answering', undefined, { name: session.gameState.playerNames[session.gameState.activePlayerIndex] }));
         speechRecognition.pauseRecognition();
         if (IS_MOBILE_DEVICE)
             voiceChat.handleTurnChange();

@@ -1,3 +1,5 @@
+import { DIRECTION, LANGUAGE_MODES, activeLanguageMode, getAnswerLanguage } from "../../localization/language-modes.js";
+import { translate } from '../../localization/translate.js';
 import { voiceChat, microphoneMonitor } from "./voice.js";
 import { canSubmitAnswer, session } from "../session/runtime.js";
 import { normalizeText } from "../../model/validation/normalizer.js";
@@ -5,9 +7,8 @@ import { showRecognitionFeedback } from "../../view/ui/screens/game.js";
 import { submitPlayerAnswer } from "../game/answer-controller.js";
 import { isPassCommand } from "../../model/validation/validator.js";
 import { showNotification } from "../../view/ui/components/notifications.js";
-/* Reuse the recognition session across questions. Restart after language changes, browser termination, or completed German utterances. Chrome may keep a German session open without producing further results. Turkish sessions are restarted only when stalled because restarting can lose the first word. skippedResults prevents previous utterances from answering a new question. On mobile devices without outgoing audio, listen only during the local turn. */
+/* Reuse the recognition session across questions. Restart after language changes, browser termination, or completed German utterances. Chrome may keep a German session open without producing further results. Non-German sessions are restarted only when stalled because restarting can lose the first word. skippedResults prevents previous utterances from answering a new question. On mobile devices without outgoing audio, listen only during the local turn. */
 const IS_MOBILE_DEVICE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const SPEECH_UNAVAILABLE_MESSAGE = "Bu tarayıcıda sesli cevap çalışmıyor. Oyunu Chrome ya da Edge ile aç.";
 const speechRecognition = {
     RecognitionConstructor: window.SpeechRecognition || window.webkitSpeechRecognition,
     isEnabled: false,
@@ -64,11 +65,11 @@ const speechRecognition = {
             if (voiceChat.hasSharedMicrophone() && !recognizer.isAborted && canSubmitAnswer() && (errorReason === "audio-capture" || (errorReason === "aborted" && microphoneMonitor.hasRepeatedFailures())))
                 return voiceChat.useExclusiveMicrophone();
             if (errorReason === "not-allowed")
-                this.handleFailure("Mikrofon izni kapalı. Adres çubuğunun solundaki simgeden mikrofona izin ver, sayfayı yenile.");
+                this.handleFailure(translate('permissionDenied'));
             else if (errorReason === "audio-capture")
-                this.handleFailure("Mikrofon bulunamadı. Takılı ve açık mı diye bak.");
+                this.handleFailure(translate('microphoneMissing'));
             else if (errorReason === "service-not-allowed" || errorReason === "language-not-supported")
-                this.handleFailure(SPEECH_UNAVAILABLE_MESSAGE);
+                this.handleFailure(translate('speechUnavailable'));
             // Another tab may interrupt recognition; yield when it is not the local turn.
             else if (errorReason === "aborted" && !recognizer.isAborted && !canSubmitAnswer() && !this.testCallback) {
                 this.language = null;
@@ -80,7 +81,7 @@ const speechRecognition = {
                 this.recognizer = null;
             // Report repeated recognition failures rather than stopping after a single interruption.
             if (!recognizer.isAborted && !hasResult && (errorReason === "network" || (errorReason !== "no-speech" && errorReason !== "aborted" && Date.now() - startedAt < 1000)) && ++this.failureCount >= 4)
-                return this.handleFailure(errorReason === "network" ? "Ses tanıma servisine ulaşılamadı. İnterneti kontrol et ya da Chrome veya Edge ile aç." : SPEECH_UNAVAILABLE_MESSAGE);
+                return this.handleFailure(errorReason === "network" ? translate('speechServiceError') : translate('speechUnavailable'));
             setTimeout(() => this.start(), 150 + this.failureCount * 300);
         };
         try {
@@ -88,7 +89,7 @@ const speechRecognition = {
         }
         catch (event) {
             this.recognizer = null;
-            this.handleFailure("Mikrofon açılamadı. Sayfayı yenileyip tekrar dene.");
+            this.handleFailure(translate('microphoneError'));
         }
     },
     // Start the replacement before aborting the previous session to avoid losing speech.
@@ -119,7 +120,10 @@ const speechRecognition = {
                 nextResultIndex++;
             resultParts.push([...result].map(value => value.transcript.trim().split(/\s+/).filter(Boolean)));
         }
-        const getPrimaryWords = parts => parts.flatMap(alternative => alternative[0] || []), normalizeWords = words => words.map(value => normalizeText(value, "de")), primaryWords = getPrimaryWords(resultParts);
+        const language = this.language.split("-")[0];
+        const getPrimaryWords = parts => parts.flatMap(alternative => alternative[0] || []);
+        const normalizeWords = words => words.map(value => normalizeText(value, language));
+        const primaryWords = getPrimaryWords(resultParts);
         if (!primaryWords.length)
             return;
         // The browser may revise previous words; skip only the unchanged prefix.
@@ -145,7 +149,7 @@ const speechRecognition = {
         clearTimeout(this.passTimerId);
         submitPlayerAnswer(questionId, answerTexts, isFinal, session.allowSpokenPass, true);
         // Do not wait for sentence completion after a spoken pass command.
-        if (session.allowSpokenPass && !isFinal && isPassCommand(answerTexts))
+        if (session.allowSpokenPass && !isFinal && isPassCommand(answerTexts, language))
             this.passTimerId = setTimeout(() => { if (this.questionId === questionId)
                 submitPlayerAnswer(questionId, answerTexts, true, true, true); }, 700);
     },
@@ -160,10 +164,15 @@ const speechRecognition = {
             return this.testCallback("fail", message);
         showNotification(message);
         if (canSubmitAnswer())
-            showRecognitionFeedback("Sesli cevap kapalı, cevabını yaz.");
+            showRecognitionFeedback(translate('speechDisabled'));
     },
     getInputHint() {
-        return this.isEnabled ? "Dinliyorum, söyle" + (session.allowSpokenPass ? ". Geçmek için “weiter” ya da “pas” de" : "") : this.errorMessage ? "Sesli cevap kapalı, cevabını yaz." : "Mikrofon kapalı, cevabını yaz.";
+        if (!this.isEnabled)
+            return translate(this.errorMessage ? 'speechDisabled' : 'microphoneOff');
+        if (!session.allowSpokenPass)
+            return translate('listeningPrompt');
+        const isGermanAnswer = session.gameState?.question && getAnswerLanguage(session.gameState.question.direction) === "de";
+        return translate(isGermanAnswer ? 'listeningWithGermanPass' : 'listeningWithPass');
     },
     setLanguage(language) {
         this.language = language;
@@ -181,7 +190,7 @@ const speechRecognition = {
         if (this.isEnabled)
             this.silenceTimerId = setTimeout(() => {
                 if (this.isEnabled && this.questionId === questionId && canSubmitAnswer())
-                    showRecognitionFeedback(this.hasDetectedSound ? "Duyamadıysam bir daha söyle ya da yaz." : "Sesin gelmiyor, mikrofonunu kontrol et ya da yaz.", this.hasDetectedSound);
+                    showRecognitionFeedback(this.hasDetectedSound ? translate('trySpeakingAgain') : translate('noSound'), this.hasDetectedSound);
             }, this.hasDetectedSound ? 4000 : 6000);
     },
     pauseRecognition() {
@@ -226,7 +235,7 @@ const speechRecognition = {
                     setTimeoutDuration(2500); }, () => { });
             }
             catch (event) { }
-            this.setLanguage(getRecognitionLanguage(direction === "mix" ? "de" : direction));
+            this.setLanguage(getRecognitionLanguage(direction));
         });
     },
     // Retry recognition in the next match if it failed during the previous match.
@@ -238,5 +247,9 @@ const speechRecognition = {
         }
     }
 };
-const getRecognitionLanguage = direction => direction === "de" ? "tr-TR" : "de-DE";
-export { IS_MOBILE_DEVICE, SPEECH_UNAVAILABLE_MESSAGE, speechRecognition, getRecognitionLanguage };
+function getRecognitionLanguage(direction) {
+    // Prewarm the translation locale until the first mixed question is drawn.
+    const language = getAnswerLanguage(direction === DIRECTION.MIXED ? DIRECTION.FROM_GERMAN : direction);
+    return language === "de" ? "de-DE" : LANGUAGE_MODES[activeLanguageMode].recognitionLocale;
+}
+export { IS_MOBILE_DEVICE, speechRecognition, getRecognitionLanguage };

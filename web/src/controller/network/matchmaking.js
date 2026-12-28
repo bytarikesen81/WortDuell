@@ -1,10 +1,12 @@
+import { activeLanguageMode } from '../../localization/language-modes.js';
+import { translate } from '../../localization/translate.js';
 import { voiceChat } from "../audio/voice.js";
 import { getElement, screenState } from "../../view/ui/renderer.js";
 import { showNotification } from "../../view/ui/components/notifications.js";
 import { presence, createRandomId } from "./presence.js";
-import { isQuestionSelection, getCommonCategories, isValidCategorySelection, CATEGORY_NAMES } from "../../model/vocab/categories.js";
+import { isQuestionSelection, getCommonCategories, isValidCategorySelection, AVAILABLE_CATEGORY_IDS } from "../../model/vocab/categories.js";
 import { joinDialog } from "../../view/ui/components/dialogs.js";
-import { connection, enablePeerReconnect, rejectFullRoom, establishConnection } from "./peer.js";
+import { connection, enablePeerReconnect, rejectFullRoom, rejectLanguageMismatch, establishConnection } from "./peer.js";
 import { renderMatchmakingScreen } from "../../view/ui/screens/selection.js";
 import { speechRecognition } from "../audio/recognition.js";
 import { handleGuestMessage, handleHostMessage } from "../session/match-controller.js";
@@ -13,7 +15,7 @@ import { session } from "../session/runtime.js";
 import { startMatch } from "../game/game-controller.js";
 import { messageRelay } from "./relay.js";
 import { lobby } from "../../view/ui/screens/lobby.js";
-import { adaptConnection } from './protocol.js';
+import { adaptConnection, isCompatiblePacket } from './protocol.js';
 /* Players enter the public waiting list. A later player connects to an earlier compatible player; the earlier player hosts the match. */
 const matchmaking = {
     isSearching: false,
@@ -45,11 +47,11 @@ const matchmaking = {
             else if (elapsedMs > 25000) {
                 clearInterval(intervalId);
                 this.pendingReadiness = null;
-                showNotification("Bu internetten rakip listesine bağlanılamadı. Başka bir internetle dene ya da oda kurup kodu arkadaşına gönder.");
+                showNotification(translate('listUnavailable'));
             }
             else if (elapsedMs >= nextNoticeAt) {
                 nextNoticeAt += 4000;
-                showNotification("Bağlanılıyor, birkaç saniye bekle.");
+                showNotification(translate('waitForConnection'));
             }
         }, 150);
         return false;
@@ -77,7 +79,7 @@ const matchmaking = {
         this.searchStartedAt = Date.now();
         const searchToken = this.searchToken = {};
         connection.close();
-        connection.name = getElement("onlinePlayerName").value.trim() || "Oyuncu";
+        connection.name = getElement("onlinePlayerName").value.trim() || translate('player');
         renderMatchmakingScreen();
         try {
             await Promise.all([connection.load(), speechRecognition.prepareRecognition(direction)]);
@@ -86,7 +88,7 @@ const matchmaking = {
             if (this.searchToken === searchToken) {
                 this.stop();
                 renderMatchmakingScreen();
-                showNotification("Bağlantı kurulamadı.");
+                showNotification(translate('connectionFailed'));
             }
             return;
         }
@@ -99,7 +101,7 @@ const matchmaking = {
         peer.on("open", () => {
             if (connection.peer !== peer || !this.isSearching || presence.searchCriteria)
                 return;
-            presence.searchCriteria = { category, direction, startedAt: Date.now(), peerId, name: connection.name };
+            presence.searchCriteria = { languagePair: activeLanguageMode, category, direction, startedAt: Date.now(), peerId, name: connection.name };
             presence.publishPresence();
             renderMatchmakingScreen();
             this.tryMatch();
@@ -115,28 +117,34 @@ const matchmaking = {
                 this.stop();
                 connection.close();
                 renderMatchmakingScreen();
-                showNotification("Bağlantı kurulamadı, tekrar dene.");
+                showNotification(translate('retryConnection'));
             }
         });
         peer.on("call", channel => connection.channel && channel.peer === connection.channel.peer ? connection.handleMediaCall(channel) : channel.close());
         const handleIncomingConnection = channel => {
             adaptConnection(channel);
+            let isRejected = false;
             channel.on("data", message => {
+                if (isRejected) return;
                 if (!message || typeof message !== "object")
                     return;
                 if (connection.channel === channel)
                     return handleGuestMessage(message);
+                if (!isCompatiblePacket(message)) {
+                    isRejected = true;
+                    return rejectLanguageMismatch(channel);
+                }
                 if (message.type !== "hello")
                     return;
                 if (!this.isSearching || this.pendingConnection || connection.channel)
                     return rejectFullRoom(channel);
                 // The waiting player hosts the matched game.
-                const playerName = sanitizePlayerName(message.name, "Rakip"), guestSelection = message.searchCriteria || {}, guestCategories = isValidCategorySelection(guestSelection.category) ? guestSelection.category : null, matchedSelection = category !== "*" ? { category: (guestCategories && getCommonCategories(category, guestCategories)) || category, direction } : guestCategories ? { category: guestCategories, direction: ["de", "tr", "mix"].includes(guestSelection.direction) ? guestSelection.direction : "de" } : { category: CATEGORY_NAMES[Math.random() * CATEGORY_NAMES.length | 0], direction: "de" };
+                const playerName = sanitizePlayerName(message.name, translate('opponent')), guestSelection = message.searchCriteria || {}, guestCategories = isValidCategorySelection(guestSelection.category) ? guestSelection.category : null, matchedSelection = category !== "*" ? { category: (guestCategories && getCommonCategories(category, guestCategories)) || category, direction } : guestCategories ? { category: guestCategories, direction: ["de", "tr", "mix"].includes(guestSelection.direction) ? guestSelection.direction : "de" } : { category: AVAILABLE_CATEGORY_IDS[Math.random() * AVAILABLE_CATEGORY_IDS.length | 0], direction: "de" };
                 this.stop();
                 connection.role = "host";
                 session.localPlayerIndex = 0;
                 connection.attachConnection(channel);
-                session.roomState = { mode: "random", code: "", playerNames: [connection.name, playerName], wins: [0, 0], gameConfig: { category: matchedSelection.category, direction: matchedSelection.direction, durationSeconds: 45, requireArticle: false } };
+                session.roomState = { languagePair: activeLanguageMode, mode: "random", code: "", playerNames: [connection.name, playerName], wins: [0, 0], gameConfig: { category: matchedSelection.category, direction: matchedSelection.direction, durationSeconds: 45, requireArticle: false } };
                 channel.send({ type: "randomMatch", playerNames: session.roomState.playerNames });
                 this.applyVoicePreferences();
                 startMatch();
@@ -149,6 +157,7 @@ const matchmaking = {
         if (!this.isSearching || this.pendingConnection || !presence.searchCriteria || connection.channel)
             return;
         const ownSearch = presence.searchCriteria, currentTime = Date.now();
+        if (!isCompatiblePacket(ownSearch)) return;
         const channel = presence.getWaitingPlayers().filter(opponent => (ownSearch.category === "*" || opponent.category === "*" || (opponent.direction === ownSearch.direction && getCommonCategories(ownSearch.category, opponent.category))) && (opponent.startedAt < ownSearch.startedAt || (opponent.startedAt === ownSearch.startedAt && opponent.id < presence.id)) && !(this.skippedResults.get(opponent.id) > currentTime))
             .sort((items, pending) => (pending.category === ownSearch.category) - (items.category === ownSearch.category) || items.startedAt - pending.startedAt)[0];
         if (!channel)
@@ -167,6 +176,11 @@ const matchmaking = {
                     return handleHostMessage(message);
                 if (this.pendingConnection !== pending)
                     return;
+                if (!isCompatiblePacket(message)) {
+                    this.handleFailure();
+                    showNotification(translate('languageMismatch'));
+                    return;
+                }
                 if (message.type === "full")
                     this.handleFailure();
                 else if (message.type === "randomMatch") {
@@ -176,14 +190,14 @@ const matchmaking = {
                     connection.role = "guest";
                     session.localPlayerIndex = 1;
                     connection.attachConnection(channel);
-                    session.roomState = { mode: "random", code: "", playerNames: Array.isArray(message.playerNames) ? message.playerNames.map(value => sanitizePlayerName(value, "Rakip")) : [], wins: [0, 0] };
-                    lobby("Rakip bulundu", "", "Oyun başlıyor.", false);
+                    session.roomState = { mode: "random", code: "", playerNames: Array.isArray(message.playerNames) ? message.playerNames.map(value => sanitizePlayerName(value, translate('opponent'))) : [], wins: [0, 0] };
+                    lobby(translate('opponentFound'), "", translate('gameStarting'), false);
                     this.applyVoicePreferences();
                 }
             });
             channel.on("close", () => { if (this.pendingConnection === pending)
                 this.handleFailure(); });
-            channel.send({ type: "hello", name: connection.name, searchCriteria: { category: ownSearch.category, direction: ownSearch.direction } });
+            channel.send({ type: "hello", name: connection.name, searchCriteria: { languagePair: activeLanguageMode, category: ownSearch.category, direction: ownSearch.direction } });
         });
     },
     handleFailure() {
