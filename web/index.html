@@ -185,7 +185,14 @@
 <div class="toast" id="notification" role="status" hidden></div>
 <audio id="opponentAudio" autoplay></audio>
 <dialog class="request-dialog" id="disconnectedDialog" aria-labelledby="disconnectedTitle"><form method="dialog"><p><b id="disconnectedTitle"></b><span id="disconnectedDescription"></span></p><button class="button highlighted" data-i18n="confirm"></button></form></dialog>
-<dialog class="request-dialog" id="microphoneDialog" aria-labelledby="microphoneTitle"><form method="dialog"><p aria-live="polite"><b id="microphoneTitle"></b><span id="microphoneDescription"></span></p><button class="button" data-i18n="close"></button></form></dialog>
+<dialog class="request-dialog" id="microphoneDialog" aria-labelledby="microphoneTitle">
+  <form method="dialog">
+    <p aria-live="polite"><b id="microphoneTitle"></b><span id="microphoneDescription"></span></p>
+    <meter id="microphoneLevel" min="0" max="1" value="0" data-i18n-aria-label="microphoneLevel" hidden></meter>
+    <button class="button secondary" type="button" id="testRecognition" data-i18n="testRecognition" hidden></button>
+    <button class="button" data-i18n="close"></button>
+  </form>
+</dialog>
 <dialog id="localPlayersDialog"><form id="localPlayersForm">
   <h2 data-i18n="localPlayers"></h2>
   <label class="form-field"><span data-i18n="firstPlayer"></span><input id="firstPlayerName" maxlength="18" autocomplete="off"></label>

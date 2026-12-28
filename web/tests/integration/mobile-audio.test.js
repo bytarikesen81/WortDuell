@@ -16,13 +16,16 @@ globalThis.window = { webkitSpeechRecognition: MobileRecognizer };
 globalThis.document = { getElementById, createElement: () => ({}) };
 const { speechRecognition, IS_MOBILE_DEVICE } = await import('../../src/controller/audio/recognition.js');
 const { voiceChat } = await import('../../src/controller/audio/voice.js');
+const { microphoneTest } = await import('../../src/controller/audio/microphone.js');
+const { audioEffects } = await import('../../src/controller/audio/effects.js');
+const { translate } = await import('../../src/localization/translate.js');
 const { connection } = await import('../../src/controller/network/peer.js');
 const { session, canSubmitAnswer } = await import('../../src/controller/session/runtime.js');
 const { bindGameScreen } = await import('../../src/view/ui/screens/game.js');
 bindGameScreen({ session, speechRecognition, IS_MOBILE_DEVICE, canSubmitAnswer });
 
 test.beforeEach(context => {
-    context.mock.timers.enable({ apis: ['setTimeout'] });
+    context.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
     connection.channel = { peer: 'opponent' };
     connection.peer = { call: context.mock.fn(() => ({ close() {} })) };
     voiceChat.usesExclusiveMicrophone = false;
@@ -43,6 +46,70 @@ function fakeStream(context) {
     const track = { stop: context.mock.fn() };
     return { getTracks: () => [track], getAudioTracks: () => [track] };
 }
+
+function prepareMicrophoneDialog(context) {
+    session.gameState = null;
+    const dialog = getElementById('microphoneDialog');
+    dialog.showModal = () => { dialog.open = true; };
+    const stream = fakeStream(context);
+    navigator.mediaDevices.getUserMedia = async () => stream;
+    const audio = audioEffects.audioContext = {
+        state: 'running', currentTime: 0, signal: 0,
+        createAnalyser: () => ({ getFloatTimeDomainData: samples => samples.fill(audio.signal) }),
+        createMediaStreamSource: () => ({ connect() {}, disconnect() {} })
+    };
+    context.after(() => {
+        microphoneTest.close();
+        audioEffects.audioContext = null;
+    });
+    return { audio, track: stream.getAudioTracks()[0] };
+}
+
+test('Home test measures audio independently of speech events and releases capture before recognition', async context => {
+    const { audio, track } = prepareMicrophoneDialog(context);
+    await microphoneTest.open();
+    audio.signal = 0.02;
+    context.mock.timers.tick(8500);
+    assert.equal(getElementById('microphoneTitle').textContent, translate('soundDetected'));
+    assert.ok(getElementById('microphoneLevel').value > 0);
+    assert.equal(speechRecognition.recognizer, null);
+    microphoneTest.testRecognition();
+    assert.equal(track.stop.mock.callCount(), 1);
+    assert.ok(speechRecognition.recognizer);
+    context.mock.timers.tick(10000);
+    assert.equal(getElementById('microphoneDescription').textContent, translate('recognitionTimeout'));
+    assert.equal(speechRecognition.recognizer, null);
+});
+
+test('A silent microphone can recover without speech recognition support', async context => {
+    const { audio } = prepareMicrophoneDialog(context);
+    speechRecognition.isSupported = false;
+    await microphoneTest.open();
+    audio.currentTime = 8;
+    context.mock.timers.tick(8000);
+    assert.equal(getElementById('microphoneTitle').textContent, translate('noSoundDetected'));
+    assert.equal(getElementById('testRecognition').hidden, true);
+    audio.signal = 0.04;
+    context.mock.timers.tick(50);
+    assert.equal(getElementById('microphoneTitle').textContent, translate('soundDetected'));
+});
+
+test('Closing the dialog before permission resolves stops the late stream', async context => {
+    const { track } = prepareMicrophoneDialog(context);
+    const pending = microphoneTest.open();
+    microphoneTest.close();
+    await pending;
+    assert.equal(track.stop.mock.callCount(), 1);
+    assert.equal(microphoneTest.stream, null);
+});
+
+test('Blocked Android capture is distinguished from a silent microphone', async context => {
+    prepareMicrophoneDialog(context);
+    navigator.mediaDevices.getUserMedia = async () => { throw new DOMException('Denied', 'NotAllowedError'); };
+    await microphoneTest.open();
+    assert.equal(getElementById('microphoneDescription').textContent, translate('microphoneBlocked'));
+    assert.equal(getElementById('microphoneLevel').hidden, true);
+});
 
 test('Concurrent room updates share one mobile capture and one call', async context => {
     const stream = fakeStream(context);
