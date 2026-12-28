@@ -360,6 +360,9 @@ for (const pair of ['TR-DE', 'EN-DE']) {
         connection.peer.emit('open');
         const channel = connection.peer.outgoing;
         channel.emit('open');
+        channel.emit('data', { t: 'room', lp: pair, r: { ...room, cfg: { ...room.cfg, sec: 0 } } });
+        assert.equal(connection.channel, null);
+        assert.equal(session.roomState, null);
         channel.emit('data', { t: 'room', lp: pair, r: { ...room, lp: pair } });
         assert.equal(connection.channel, channel);
         const field = pair === 'TR-DE' ? 'tr' : 'en';
@@ -374,6 +377,19 @@ for (const pair of ['TR-DE', 'EN-DE']) {
         assert.ok(get('questionInstruction').textContent.includes(hint));
         assert.equal(setLanguageMode(other), pair);
         const current = session.gameState;
+        const currentRoom = session.roomState;
+        for (const patch of [
+            { phase: 'paused' }, { phase: ['play'] }, { turn: 2 }, { qid: 0 }, { q: null },
+            { q: { ...state.q, text: [] } }, { names: ['A', null] }, { time: [-1, 0] },
+            { time: [45001, 45000] }, { time: [NaN, 0] }, { score: [1.5, 0] },
+            { last: { who: 2 } }, { cover: { ms: 3001, text: 'a', sub: '' } }
+        ]) {
+            channel.emit('data', { t: 'state', lp: pair, s: { ...state, ...patch } });
+            assert.equal(session.gameState, current);
+        }
+        channel.emit('data', { t: 'room', lp: pair, r: { ...room, names: ['A'] } });
+        assert.equal(session.roomState, currentRoom);
+        assert.equal(session.gameState, current);
         channel.emit('data', { t: 'state', lp: other, s: { ...state, qid: 2 } });
         assert.equal(session.gameState, current);
         assert.equal(get('notification').textContent, translate('languageMismatch'));

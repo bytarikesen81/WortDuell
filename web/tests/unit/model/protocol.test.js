@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createEngine } from '../../../src/model/game/engine.js';
 import {
     serializeMessage, deserializeMessage, serializePresence, deserializePresence,
     serializeRelayEnvelope, deserializeRelayEnvelope, serializeVoicePreferences,
@@ -127,4 +128,60 @@ test('Connection adaptation exchanges legacy packets without double conversion',
     channel.on('close', () => { isClosed = true; });
     listeners.get('close')();
     assert.equal(isClosed, true);
+});
+
+function receivePackets(packets) {
+    const received = [];
+    const channel = adaptConnection({
+        send() {},
+        on(eventName, listener) { this.receive = listener; }
+    });
+    channel.on('data', message => received.push(message));
+    for (const packet of packets) channel.receive(packet);
+    return received;
+}
+
+test('Invalid multiplayer payloads never reach data listeners', () => {
+    const answer = { t: 'ans', qid: 1, texts: ['a'], final: true };
+    assert.deepEqual(receivePackets([
+        null, [], 1, {}, { t: ['ping'] }, { t: 'unknown' }, { t: 'hi' }, { t: 'hi', type: 'ping' },
+        { t: 'hi', name: 'A', q: { k: '*', d: 1 } }, { t: 'rnd', names: ['A', ''] },
+        { t: 'room', r: null }, { t: 'state' }, { t: 'cfg', o: {} },
+        { t: 'cfg', o: { art: 1, sec: 60 } }, { t: 'cfg', o: { lv: 'unknown' } },
+        { t: 'pass', qid: -1 }, { ...answer, final: 'true' }, { ...answer, ses: 1 },
+        { ...answer, texts: [null] }, { ...answer, texts: Array(6).fill('a') },
+        { ...answer, texts: ['a'.repeat(301)] }, { ...answer, qid: Infinity },
+        { t: 'say', m: {} }, { t: 'chat', m: 'x'.repeat(201) }, { t: 'ses', f: ['?'] }
+    ]), []);
+});
+
+test('Legacy controls, optional answer flags and partial settings remain valid', () => {
+    const packets = [
+        { t: 'room' }, { t: 'again' }, { t: 'ping' }, { t: 'full' }, { t: 'son' },
+        { t: 'hi', name: 'A', q: { k: '*', d: 'de' } }, { t: 'rnd', names: ['A', 'B'] },
+        { t: 'cfg', o: { lv: null } }, { t: 'cfg', o: { tog: 'Yemekler' } },
+        { t: 'ans', qid: 1, texts: ['a'], final: false }, { t: 'pass', qid: 1 },
+        { t: 'sohbet' }, { t: 'chat', m: 'a' }, { t: 'say', m: 'a' }, { t: 'ses', f: ['AAAA'] }
+    ];
+    assert.deepEqual(receivePackets(packets).map(serializeMessage), packets);
+});
+
+test('Engine snapshots survive validation through countdown, play, pass and timeout', () => {
+    for (const category of ['A1', 'conjunctions', 'synonyms']) {
+        const engine = createEngine(['A', 'B'], 'random', {
+            category, durationSeconds: 30, direction: 'tr', requireArticle: false
+        });
+        const state = engine.state;
+        function checkSnapshot() {
+            const packet = serializeMessage({ type: 'state', gameState: state });
+            assert.deepEqual(receivePackets([packet]), [{ type: 'state', gameState: state }]);
+        }
+        checkSnapshot();
+        engine.advance(3000.5);
+        checkSnapshot();
+        engine.passQuestion(state.activePlayerIndex, state.questionId);
+        checkSnapshot();
+        engine.advance(30001);
+        checkSnapshot();
+    }
 });

@@ -1,5 +1,6 @@
 import { activeLanguageMode, DEFAULT_LANGUAGE_MODE, LANGUAGE_MODES } from '../../localization/language-modes.js';
 import { convertCategorySelection } from '../../model/vocab/category-ids.js';
+import { isValidIncomingMessage } from './message-validation.js';
 // Compatibility boundary: preserve legacy wire fields, message types, and stored keys.
 const MESSAGE_FIELDS = {lp:'languagePair',t:'type',s:'gameState',r:'roomState',o:'options',m:'text',q:'searchCriteria',qid:'questionId',texts:'answerTexts',final:'isFinal',pas:'allowPass',ses:'isSpeechInput',names:'playerNames',f:'frames'};
 const CONFIG_FIELDS = {lv:'category',dir:'direction',sec:'durationSeconds',art:'requireArticle',tog:'toggleCategory'};
@@ -16,7 +17,7 @@ const MESSAGE_TYPES = {hi:'hello',rnd:'randomMatch',cfg:'config',ans:'answer',sa
 const PHASES = {count:'countdown',play:'playing',end:'ended'};
 const adaptedConnections = new WeakSet();
 function mapValue(value,mapping,shouldSerialize) {
- if(!shouldSerialize) return Object.hasOwn(mapping,value)?mapping[value]:value;
+ if(!shouldSerialize) return typeof value === 'string' && Object.hasOwn(mapping,value)?mapping[value]:value;
  return Object.entries(mapping).find(([,internal])=>internal===value)?.[0]??value;
 }
 function mapFields(value,mapping,shouldSerialize,nested={}) {
@@ -104,7 +105,14 @@ function adaptConnection(channel){
   const packet = serializeMessage({...message, languagePair});
   if (packet) return sendWireMessage(packet);
  };
- channel.on=(eventName,listener)=>subscribe(eventName,eventName==='data'?wireMessage=>listener(deserializeMessage(wireMessage)):listener);
+ // Keep the legacy codec lossless. Only complete messages reach transport listeners.
+ channel.on = (eventName, listener) => subscribe(eventName, eventName === 'data' ? wireMessage => {
+    if (!wireMessage || typeof wireMessage !== 'object' || Array.isArray(wireMessage)) return;
+    if (Object.hasOwn(wireMessage, 't') && Object.hasOwn(wireMessage, 'type')) return;
+    const message = deserializeMessage(wireMessage);
+    if (!isCompatiblePacket(message)) return listener({ type: 'languageMismatch' });
+    if (isValidIncomingMessage(message)) return listener(message);
+ } : listener);
  adaptedConnections.add(channel);
  return channel;
 }
