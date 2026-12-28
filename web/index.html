@@ -6,7 +6,7 @@
 <title data-i18n="pageTitle"></title>
 <meta name="description" data-i18n-content="pageDescription">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;650;750&family=Unbounded:wght@700;850&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900;1000&family=Onest:wght@500;650;750&display=swap">
 <link rel="stylesheet" href="./src/view/styles/variables.css">
 <link rel="stylesheet" href="./src/view/styles/base.css">
 <link rel="stylesheet" href="./src/view/styles/components.css">
@@ -21,7 +21,7 @@
 </head>
 <body data-screen="homeScreen" data-category-group="levels">
 <header>
-  <button class="logo" id="logoButton">Wortduell</button>
+  <button class="logo" id="logoButton" aria-label="WortDuell">W<span>ort</span>D<span>uell</span></button>
   <span class="online" id="onlineStatus" role="status" hidden><i aria-hidden="true"></i><span></span></span>
   <button class="compact-button" id="microphoneTestButton"></button>
   <a class="compact-button" id="feedbackLink" href="https://www.instagram.com/mehmet.emr_esen/" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="feedbackLabel" data-i18n-title="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span class="desktop-label" data-i18n="feedback"></span></a>
@@ -39,18 +39,19 @@
 <main id="homeScreen">
   <div class="hero">
     <div class="pitch">
-      <h1><span data-i18n="brandHeadline"></span> <br><h2 data-i18n="headline"></h2></h1>
-      <p id="inviteDescription" data-i18n="introduction"></p>
+      <h1 class="wordmark">WortDuell<i class="rays" aria-hidden="true"></i></h1>
       <form class="gate" id="onlineForm">
-        <div class="language-mode">
-          <span data-i18n="languageMode"></span>
-          <button type="button" id="languageMode" class="language-switch" role="switch" aria-checked="true" data-i18n-aria-label="englishMode">
-            <i class="british-flag" aria-hidden="true"></i>
-            <i class="turkish-flag" aria-hidden="true"></i>
-          </button>
+        <button type="button" id="languageMode" class="language-switch" role="switch" aria-checked="true" data-i18n-aria-label="englishMode">
+          <span aria-label="EN-DE" data-language-mode="EN-DE"><span class="british-flag" aria-hidden="true"></span></span><span aria-label="TR-DE" data-language-mode="TR-DE"><span class="turkish-flag" aria-hidden="true"></span></span>
+        </button>
+        <div class="letter-pair" aria-hidden="true">
+          <span>W<i class="rays"></i></span><span>D<i class="rays"></i></span>
         </div>
         <p class="status-message" id="vocabularyStatus" role="status" hidden></p>
-        <label class="form-field" id="playerNameField"><span data-i18n="playerName"></span><input id="onlinePlayerName" maxlength="18" autocomplete="off" aria-describedby="playerNameError"></label>
+        <label id="playerNameField">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 21a10 9 0 0 1 20 0Z"/></svg>
+          <input id="onlinePlayerName" maxlength="18" autocomplete="off" data-i18n-aria-label="playerName" data-i18n-placeholder="playerName" aria-describedby="playerNameError">
+        </label>
         <small class="field-error" id="playerNameError" role="alert" hidden data-i18n="nameRequired"></small>
 
         <div class="launch-panel" id="launchMain">
@@ -71,6 +72,7 @@
         </div>
         <p class="status-message" id="statusMessage" role="alert"></p>
       </form>
+      <p id="inviteDescription" data-i18n="introduction"></p>
     </div>
     <div class="board-container">
       <div class="segmented-control category-tabs" role="group" data-i18n-aria-label="categoryType"></div>
@@ -105,6 +107,7 @@
 </main>
 
 <main id="connectionScreen" class="lobby" hidden>
+  <div class="letter-pair" aria-hidden="true"><span>W</span><span>D</span></div>
   <h1 id="connectionTitle"></h1>
   <div class="room-code" id="connectionCode"></div>
   <p id="connectionDescription"></p>
@@ -121,6 +124,9 @@
       <button data-direction="tr"><b data-i18n="toGerman"></b><small data-i18n="sayGerman"></small></button>
       <button data-direction="mix"><b data-i18n="mixed"></b><small data-i18n="bothDirections"></small></button>
     </div>
+    <div class="segmented-control category-tabs" role="group" data-i18n-aria-label="categoryType"></div>
+    <div class="selection-hint-row"><p class="selection-hint" id="roomSelectionHint" aria-live="polite"></p><button class="compact-button" type="button" id="clearCategoriesButton" data-i18n-aria-label="clearCategories" hidden data-i18n="clear"></button></div>
+    <div class="category-grid" id="roomCategories"></div>
     <div class="stage">
       <div class="block" id="categoryPreview"><div><span></span></div><em class="direction-indicator" aria-hidden="true"><i class="german-flag"></i><u></u><i class="turkish-flag"></i></em></div>
       <div class="info">
@@ -134,13 +140,14 @@
         <label class="check"><input type="checkbox" class="spoken-pass" autocomplete="off"><span data-i18n="personalSpokenPass"></span></label>
       </div>
     </div>
-    <div class="segmented-control category-tabs" role="group" data-i18n-aria-label="categoryType"></div>
-    <div class="selection-hint-row"><p class="selection-hint" id="roomSelectionHint" aria-live="polite"></p><button class="compact-button" type="button" id="clearCategoriesButton" data-i18n-aria-label="clearCategories" hidden data-i18n="clear"></button></div>
-    <div class="category-grid" id="roomCategories"></div>
   </div>
   <div class="game-play">
     <div class="last" id="lastAnswer" aria-live="polite"></div>
+    <div class="turn-label" id="turnLabel" role="status"></div>
     <div class="question-card" id="questionCard"><div class="question-text" id="questionText"></div><div class="question-description" id="questionInstruction"></div></div>
+    <div class="voice-indicator" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </div>
     <div class="heard" id="recognitionFeedback"></div>
     <form class="answer-form" id="answerForm">
       <input id="answerInput" data-i18n-aria-label="answerLabel" data-i18n-placeholder="answerPlaceholder" autocomplete="off" autocorrect="off" spellcheck="false">
@@ -156,6 +163,11 @@
   <div class="seat"><div class="avatar"><span></span></div><div class="player-details"><b></b><small></small></div></div>
   <div class="seat two-columns"><div class="avatar"><span></span></div><div class="player-details"><b></b><small></small></div></div>
   <div class="stack">
+    <svg class="trophy" viewBox="0 0 100 90" aria-hidden="true">
+      <path d="M25 19H6Q7 48 36 48M75 19H94Q93 48 64 48M44 54V72H31L26 82H74L69 72H56V54"/>
+      <path d="M22 9H78Q78 59 50 59T22 9Z"/>
+      <path fill="currentColor" stroke="none" d="M50 16 55 27 67 28 58 36 60 48 50 42 40 48 42 36 33 28 45 27Z"/>
+    </svg>
     <h1 id="resultsTitle"></h1>
     <p id="resultsSummary"></p>
     <p id="disconnectionMessage" hidden></p>

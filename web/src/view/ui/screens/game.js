@@ -97,6 +97,11 @@ function renderGameScreen() {
         return;
     }
     const question = session.gameState.question;
+    const canAnswer = canSubmitAnswer();
+    const isSharedScreen = session.localPlayerIndex === "both" && session.gameState.playerNames.length > 1;
+    getElement("turnLabel").textContent = isSharedScreen || !canAnswer
+        ? translate('answering', undefined, { name: session.gameState.playerNames[session.gameState.activePlayerIndex] })
+        : translate('yourTurn');
     const answerLanguage = getAnswerLanguage(question.direction);
     getElement("questionText").textContent = session.gameState.question.text.replace("___", "\u00a0___\u00a0");
     getElement("questionText").lang = getQuestionLanguage(question.direction, !!question.category);
@@ -122,7 +127,6 @@ function renderGameScreen() {
     getElement("answerForm").classList.remove("invalid-answer");
     getElement("specialCharacters").hidden = answerLanguage !== "de";
     getElement("answerInput").lang = answerLanguage;
-    const canAnswer = canSubmitAnswer();
     getElement("answerForm").inert = !canAnswer;
     getElement("answerForm").style.opacity = canAnswer ? 1 : .4;
     if (canAnswer) {
@@ -135,7 +139,7 @@ function renderGameScreen() {
         speechRecognition.listenForQuestion(getRecognitionLanguage(question.direction), session.gameState.questionId);
     }
     else {
-        showRecognitionFeedback(translate('answering', undefined, { name: session.gameState.playerNames[session.gameState.activePlayerIndex] }));
+        showRecognitionFeedback("");
         speechRecognition.pauseRecognition();
         if (IS_MOBILE_DEVICE)
             voiceChat.handleTurnChange();

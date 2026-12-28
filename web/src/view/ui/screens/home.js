@@ -37,20 +37,19 @@ function renderHomeScreen() {
         };
         getElement("matchmakingCategories").append(card);
     }
-    AVAILABLE_CATEGORY_IDS.filter(isLevelSelection).flatMap(category => [[category, "de"], [category, "tr"]]).forEach(([category, direction], index) => {
+    AVAILABLE_CATEGORY_IDS.filter(isLevelSelection).flatMap(category => [[category, "de"], [category, "tr"]]).forEach(([category, direction]) => {
         const button = applyCategoryColors(createElement("button", null, "tile level-category"), category);
         button.type = "button";
-        button.style.setProperty("--animation-index", index);
+        button.dataset.category = category;
         button.dataset.direction = direction;
         button.setAttribute("aria-label", getCategoryLabel(category) + ", " + getDirectionLabel(direction));
         button.append(createElement("b", getCategoryLabel(category)), createDirectionIndicator());
         getElement("categoryBoard").append(button);
     });
     if (!AVAILABLE_CATEGORY_IDS.length) return;
-    [...AVAILABLE_CATEGORY_IDS.filter(category => !isLevelSelection(category)), null].forEach((category, index) => {
+    [...AVAILABLE_CATEGORY_IDS.filter(category => !isLevelSelection(category)), null].forEach(category => {
         const button = applyCategoryColors(createElement("button", null, "tile topic-category topic-card" + (category ? "" : " wildcard")), category);
         button.type = "button";
-        button.style.setProperty("--animation-index", index);
         button.append(createElement("b", getCategoryLabel(category) || translate('random')), createElement("small", category ? getPoolDescription(category) : translate('chooseForMe')));
         getElement("categoryBoard").append(button);
     });

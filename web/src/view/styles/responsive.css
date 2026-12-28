@@ -1,61 +1,138 @@
-@media(max-width:860px){.desktop-label{display:none}.online{min-width:0}.online span{overflow:hidden;text-overflow:ellipsis}}
-@media(max-width:1439px){.wide{display:none}}
-@media(max-width:1160px){
-  #coffeeLink .desktop-label{display:none}
-  #coffeeLink{min-width:44px}
+@media (max-width: 1439px) {
+  .wide { display: none }
 }
-@media(max-width:1040px){
-  #feedbackLink .desktop-label{display:none}
-  #feedbackLink{min-width:44px}
+@media (max-width: 1160px) {
+  #coffeeLink .desktop-label { display: none }
+  .tile .direction-indicator { gap: 3px }
+  .tile .direction-indicator i { width: 14px; height: 10px }
+  .tile .direction-indicator u { font-size: .8rem }
+  .tile[data-direction=de] .direction-indicator .turkish-flag,
+  .tile[data-direction=tr] .direction-indicator .german-flag { width: 19px; height: 13px }
+  .board { gap: 16px 8px }
 }
-@media(max-width:860px){
-  body[data-screen=homeScreen]::before{content:none}
-  .hero{grid-template-columns:minmax(0,1fr);padding:0 20px 32px;gap:14px;min-height:0}
-  .hero .board-container{order:-1;padding:26px 6px 0}
-  .board{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:9px;max-width:440px;transform:rotateX(34deg) rotateY(-7deg) rotateZ(2deg)}
-  .tile{min-width:0;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;aspect-ratio:1.35;box-shadow:0 8px 0 var(--category-shadow);transform:translateY(-5px)}
-  .tile[aria-pressed=true]{transform:translateY(-14px);box-shadow:0 17px 0 var(--category-shadow)}
-  .hint{color:var(--ink);margin-top:22px;font-size:.92rem}
-  .board-container .category-tabs{background:#0002;margin-bottom:14px}.board-container .category-tabs button:not([aria-pressed=true]){color:var(--ink)}
-  [data-category-group=topics] .board{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.topic-card{aspect-ratio:2.4}.tile.topic-card b{font-size:.92rem}.tile.topic-category.wildcard{grid-column:auto;aspect-ratio:2.4;min-height:0}
-  .block.topic-card span{font-size:.62rem;padding:0 3px}
-  .card:not(.topic-card):has(.direction-indicator) .category-symbol{display:none}
-  .tile .direction-indicator{gap:3px}.tile .direction-indicator i{width:14px;height:10px}.tile[data-direction=de] .direction-indicator .turkish-flag,.tile[data-direction=tr] .direction-indicator .german-flag{width:20px;height:13px}.tile .direction-indicator u{font-size:.75rem}
-  .block .direction-indicator{padding:5px 8px;gap:4px;bottom:2px}.block .direction-indicator i{width:16px;height:11px}.block[data-direction=de] .direction-indicator .turkish-flag,.block[data-direction=tr] .direction-indicator .german-flag{width:22px;height:15px}
-  .gate{max-width:none}
-  .cards{grid-template-columns:repeat(3,1fr)}
-  .cards.four-categories,[data-category-group=topics] #matchmakingCategories,[data-category-group=topics] .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cards.four-categories .card:last-child,#matchmakingCategories .topic-category:last-child,.category-grid .topic-category:last-child{grid-column:1/-1}
-  .wide{display:none}.online{font-size:.84rem;gap:5px}.logo{margin-right:2px}
-  .pick{padding:4px 14px 50px}.waiting-list .card{width:calc(50% - 6px)}
-  [data-screen=gameScreen] .online,[data-screen=room] .online,[data-screen=resultsScreen] .online,[data-screen=gameScreen] .logo,[data-screen=room] .logo{display:none}
-  [data-screen=gameScreen] header>.compact-button:not([hidden]),[data-screen=room] header>.compact-button:not([hidden]){flex:1 0 auto}
-  .how{grid-template-columns:1fr}
-  .chat,.chat-preview{top:66px}.chat{width:min(340px,calc(100vw - 24px))}.chat-preview{max-width:min(340px,calc(100vw - 24px))}.chat-messages{height:min(170px,28dvh)}
-  header{padding:8px 12px;gap:6px}.logo{font-size:1.1rem}.compact-button{padding:9px 11px;font-size:.9rem}
-  [data-screen=homeScreen] header .compact-button{min-width:44px;font-size:1rem}
-  .game-layout,.game-layout.solo{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:8px 12px;padding:0 14px}
-  .match-scoreboard{font-size:.9rem}
-  .game-layout.solo .seat{grid-column:1/-1}
-  .game-play{grid-column:1/-1;order:-1;padding-bottom:4px;gap:8px}
-  .avatar{display:none}
-  .player-details b{font-size:.85rem}.player-details small{font-size:.82rem}
-  .clock{height:calc(58px + var(--remaining-time-ratio,1)*60px);font-size:1.9rem;gap:3px}.clock small{font-size:.75rem}
-  .question-card{min-height:150px}
-  .game-layout.room-setup{grid-template-rows:auto 1fr;gap:14px 12px}
-  .room-setup .seat{padding:0}.room-setup .seat.two-columns{order:0}
-  .room-setup .avatar{display:grid;aspect-ratio:16/10;border-width:3px;font-size:2rem}
-  .invite{gap:7px}.invite b{font-size:1.05rem}.invite .button{padding:8px 10px;font-size:.7rem}
-  .setup{grid-column:1/-1;gap:14px}
-  .stack{grid-column:1/-1;padding-bottom:16vh}
-  .stage{grid-template-columns:112px minmax(0,1fr);gap:14px}
-  .block span{height:70px;font-size:1.35rem}.block>div{padding:8px}
-  .segmented-control button{padding:7px 11px}.segmented-control b{font-size:.82rem}
-  #matchmakingCategories{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px}#matchmakingCategories .card{padding:11px}#matchmakingCategories .card:not(.topic-card) b{font-size:1.2rem}#matchmakingCategories .card span{font-size:.88rem}
-  .category-grid{gap:12px 9px}.category-grid .card{min-height:104px;padding:11px}.category-grid .card:not(.topic-card) b{font-size:1.2rem}.category-grid .card span{font-size:.88rem}
+@media (max-width: 1050px) {
+  #feedbackLink .desktop-label { display: none }
+  .hero { gap: 28px }
 }
-@media(max-width:460px){
-  [data-screen=homeScreen] header{gap:4px;padding-inline:8px}
-  [data-screen=homeScreen] .logo{font-size:min(1.1rem,4.5vw)}
+@media (min-width: 901px) and (max-height: 900px) {
+  .hero { padding-block: 18px 34px }
+  .wordmark { font-size: clamp(3.5rem, 9.5vh, 7vw) }
+  .letter-pair { font-size: clamp(4.5rem, 11vh, 6rem) }
+  .pitch, .gate, .launch-panel { gap: 14px }
+  #launchMain .mode-button { padding-block: 10px }
+  #launchMain b { font-size: 1.8rem }
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width: 900px) {
+  .desktop-label { display: none }
+  header { gap: 8px; padding: 9px 14px 14px }
+  .logo { font-size: 1.5rem }
+  .online { font-size: .88rem }
+  .compact-button { padding: 8px 10px }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    max-width: 610px;
+    padding-top: 30px;
+    padding-bottom: 26px;
+  }
+  .wordmark { font-size: clamp(3rem, 16.4vw, 5.7rem) }
+  .letter-pair { font-size: clamp(4rem, min(22vw, 11dvh), 7rem) }
+  .pitch { width: min(100%, 470px); justify-self: center }
+  .how { grid-template-columns: minmax(0, 1fr); max-width: 610px }
+  .board-container { gap: 20px; padding: 16px }
+  .tile { min-height: 86px; gap: 6px }
+  .tile b { font-size: 1.65rem }
+  .seat { padding: 14px; gap: 9px }
+  .avatar { width: 46px; font-size: 1.6rem }
+  .player-details b { font-size: 1.2rem }
+  .clock { font-size: 2.4rem }
+}
+@media (max-width: 700px) {
+  header { gap: 7px; padding-inline: 10px }
+  [data-screen=gameScreen] .online, [data-screen=room] .online,
+  [data-screen=resultsScreen] .online, [data-screen=matchmakingScreen] .online { display: none }
+  header:has(#quitButton:not([hidden])) .logo { margin-right: auto }
+  .category-grid, .cards, [data-category-group=topics] .board { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .category-grid, .cards { gap: 18px 12px }
+  .category-grid .topic-category:last-child, .cards .topic-category:last-child { grid-column: 1/-1 }
+  .tile.wildcard { grid-column: auto }
+  .card { padding: 11px; font-size: .92rem }
+  .card.topic-card b { font-size: 1.08rem }
+  .card:not(.topic-card) .category-symbol { display: none }
+  .segmented-control button { padding: 7px 4px; font-size: 1rem }
+  .segmented-control small { font-size: .76rem }
+  .game-layout { gap: 17px 12px; margin-top: 3px }
+  .seat { flex-direction: column; gap: 4px; text-align: center; padding: 9px 6px 14px }
+  .seat .avatar { display: none }
+  .room-setup .avatar { display: grid; font-size: 1.45rem; border-radius: 12px }
+  .room-setup .avatar:not(:has(.invite)) { width: 39px }
+  .room-setup .avatar:has(.invite) { width: 100%; flex: none }
+  .room-setup .seat:not(:has(.invite)) { flex-direction: row; padding: 8px; gap: 7px }
+  .room-setup .player-details { width: auto }
+  .player-details { width: 100%; gap: 1px }
+  .player-details b { font-size: 1.1rem }
+  .player-details small { font-size: .8rem }
+  .clock { margin: 0; gap: 3px; font-size: clamp(1.9rem, 8.6vw, 2.65rem) }
+  .clock small { font-size: .75rem }
+  .setup, .pick { gap: 17px; padding: 16px 13px 22px }
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 12px }
+  .block { display: none }
+  .info { text-align: center }
+  .check { text-align: left }
+  .start-controls { justify-content: center }
+  .start-controls .form-field { flex: 1 1 120px }
+  .start-controls select { width: auto }
+  .invite .button { padding: 6px; font-size: .87rem; text-wrap: balance }
+  .invite b { font-size: 1.2rem }
+  .game-play { gap: 11px }
+  .last { font-size: .9rem }
+  .question-card { min-height: clamp(164px, 26dvh, 240px); padding: 32px 12px 24px; gap: 10px }
+  .question-text { font-size: clamp(2.15rem, 10.3vw, 3.6rem) }
+  .question-text.long-text { font-size: 1.45rem }
+  .question-description { padding-top: 8px }
+  .turn-label { margin-bottom: -26px }
+  .voice-indicator { width: 54px; height: 54px; padding: 8px; margin-top: -22px }
+  .heard { font-size: .92rem }
+  .answer-form { grid-template-columns: minmax(0, 1fr) auto; gap: 14px 8px }
+  .answer-form .button { padding-inline: 12px; font-size: 1.05rem }
+  #passButton { grid-column: 1/-1; justify-self: center; min-width: 50% }
+  .button-row { flex-direction: column; width: 100% }
+  .chat, .chat-preview { top: 67px }
+}
+@media (min-width: 380px) and (max-width: 700px) {
+  [data-category-group=levels] :is(.cards, .category-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .level-category.card { font-size: .79rem; padding: 9px 5px; text-align: center }
+  .level-category.card b { font-size: 1.17rem }
+  .level-category.card .direction-indicator { justify-self: center; gap: 3px }
+  .level-category.card[aria-pressed=true]::after { top: -10px; right: 0; width: 17px; height: 17px; font-size: .8rem }
+}
+@media (max-width: 420px) {
+  .logo { font-size: 1.22rem; margin-right: 0 }
+  header .compact-button { padding-inline: 7px; font-size: .92rem }
+  .pitch, .gate, .launch-panel { gap: 15px }
+  .mode-button { padding: 11px 14px }
+  .language-switch { width: 235px }
+  .language-switch > span { min-height: 35px }
+  .board-container { padding: 13px 9px }
+  .board { gap: 14px 6px }
+  .tile { min-height: 76px; padding: 6px 2px; border-radius: 12px }
+  .tile b { font-size: 1.2rem }
+  .card { padding: 9px }
+  .segmented-control small { font-size: .7rem }
+  .segmented-control button { font-size: .94rem }
+  .category-tabs b { font-size: 1.05rem }
+  .keys { gap: 6px }
+  header:has(#chatButton:not([hidden])) .logo span { display: none }
+}
+@media (max-height: 740px) {
+  .game-play { gap: 10px }
+  .game-layout:not(.room-setup) .seat { padding-block: 7px 12px }
+  .question-card { min-height: 150px; padding-block: 30px 19px; gap: 8px }
+  .clock { font-size: 1.85rem }
+  .turn-label { margin-bottom: -23px }
+  .answer-form { row-gap: 10px }
+  .voice-indicator { margin-top: -15px; width: 44px; height: 44px; padding: 6px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}

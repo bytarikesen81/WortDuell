@@ -1,4 +1,24 @@
-:root{
-  --ink:#1c1420;--yellow:#ffc62e;--red:#ff5634;--red-strong:#d93a19;--red-dark:#8f2009;--blue:#3b48ff;--blue-dark:#1c259f;--soft:#f3eef6;--border:#d9cfe0;
-  --display-font:"Unbounded","Arial Black",sans-serif;
+:root {
+  --ink: #340638;
+  --yellow: #ffc609;
+  --gold: #d58400;
+  --blue: #0958ef;
+  --blue-dark: #13349c;
+  --red: #ff746f;
+  --red-strong: #ad1946;
+  --soft: #f7f0fa;
+  --border: #cdb9d3;
+  --display-font: "Nunito", "Arial Rounded MT Bold", "Arial Black", system-ui, sans-serif;
+  --body-font: "Onest", system-ui, sans-serif;
+  --paper: linear-gradient(160deg, #fff 60%, #faf6fc);
+  --sun: linear-gradient(160deg, #ffe955, #ffd013 52%, #ffbc00);
+  --ocean: linear-gradient(155deg, #0985ff, var(--blue) 47%, #1633c3);
+  --coral: linear-gradient(155deg, #ff9380, var(--red) 48%, #ff535e);
+  --plum: linear-gradient(165deg, #58165d, var(--ink));
+  --rim: 2px solid var(--ink);
+  --bevel: inset 0 3px 0 #ffffff80, inset 0 -3px 0 #37033b12;
+  --panel-shadow: 0 6px 0 #d9c8df, 0 10px 0 var(--ink), 0 17px 18px #77260024;
+  --key-shadow: var(--bevel), 0 4px 0 var(--edge, #d6bddc), 0 7px 0 var(--ink);
+  --panel-radius: clamp(20px, 3vw, 32px);
+  --page-gap: clamp(14px, 3vw, 36px);
 }

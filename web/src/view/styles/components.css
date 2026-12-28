@@ -1,15 +1,154 @@
-.button{background:var(--ink);color:#fff;font:700 1rem/1.3 var(--display-font);border-radius:14px;padding:15px 22px;box-shadow:0 5px #0007;transition:transform 80ms,box-shadow 80ms}
-.button.secondary{background:var(--soft);color:var(--ink)}
-.button.highlighted{background:var(--yellow);color:var(--ink)}
-.button:hover{transform:translateY(-1px);box-shadow:0 6px #0007}
-.button:active{transform:translateY(5px);box-shadow:0 0 #0007}
-.compact-button{background:#fff;border-radius:11px;min-height:44px;padding:9px 14px;font-weight:650}
-header .compact-button{white-space:nowrap}
-.compact-button:hover{background:#fff3cf}
-.compact-button[aria-pressed=true]{background:var(--ink);color:#fff}
-input,select{background:var(--soft);border-radius:12px;padding:13px 15px;width:100%;min-width:0;min-height:48px}
-label.form-field{display:grid;gap:5px;font-size:.92rem;font-weight:650}
-.link{background:none;color:inherit;text-decoration:underline;font-weight:650;min-height:44px}
-header{position:relative;z-index:2;display:flex;align-items:center;gap:8px;min-height:64px;padding:8px 20px}
-.logo{font:850 1.5rem var(--display-font);letter-spacing:-.04em;margin-right:auto;background:none;padding:4px 0}
-[data-screen=gameScreen] .logo,[data-screen=resultsScreen] .logo{color:#fff}
+/* Shared raised controls and surfaces. */
+.button, .compact-button, .link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 12px 22px;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--rim);
+  border-radius: 17px;
+  box-shadow: var(--key-shadow);
+  font: 1000 1.18rem/1.15 var(--display-font);
+  text-align: center;
+  text-decoration: none;
+  transition: transform .12s;
+}
+.button:not(.secondary), #coffeeLink {
+  --edge: var(--gold);
+  background: var(--sun);
+}
+.compact-button, .link {
+  min-width: 44px;
+  padding: 8px 13px;
+  border-radius: 14px;
+  font-size: .97rem;
+  box-shadow: var(--bevel), 0 4px var(--ink);
+}
+.compact-button[aria-pressed=true], #chatButton[aria-expanded=true] {
+  background: var(--plum);
+  color: white;
+}
+:is(.button,.compact-button,.link):hover:not(:disabled) { transform: translateY(-2px) }
+:is(.button,.compact-button,.link):active:not(:disabled) { transform: translateY(3px) }
+:is(.compact-button,.button) svg {
+  width: 1.35em;
+  height: 1.35em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+input, select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 2px solid var(--border);
+  border-radius: 13px;
+  background: white;
+  font-weight: 650;
+}
+input::placeholder { color: #806488 }
+.form-field { display: grid; min-width: 0; gap: 4px; font-weight: 650; font-size: .93rem }
+.check { display: flex; align-items: center; gap: 9px; font-size: .92rem; font-weight: 650; cursor: pointer; min-height: 32px }
+.check input { width: 20px; height: 20px; min-height: 0; margin: 0; flex: none; accent-color: var(--ink) }
+.two-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+:is(.board-container, .setup, .pick, .stack, .lobby, dialog, .chat, .question-card) {
+  border-radius: var(--panel-radius);
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--rim);
+  box-shadow: var(--panel-shadow);
+}
+.segmented-control, .language-switch {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 4px;
+  gap: 3px;
+  background: white;
+  border: var(--rim);
+  border-radius: 20px;
+  box-shadow: 0 4px var(--ink);
+}
+.segmented-control button, .language-switch > span {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  place-content: center;
+  min-height: 44px;
+  padding: 7px 15px;
+  background: transparent;
+  border-radius: 14px;
+  text-align: center;
+  font: 1000 1.1rem/1.12 var(--display-font);
+}
+.segmented-control b { font-weight: inherit }
+.language-switch span > span { display: block; width: 36px; height: 24px; margin: auto; border-radius: 5px; box-shadow: 0 0 0 2px var(--ink) }
+.segmented-control small { font: 500 .8rem/1.2 var(--body-font); margin-top: 3px }
+.segmented-control button[aria-pressed=true],
+.language-switch[aria-checked=false] [data-language-mode="TR-DE"],
+.language-switch[aria-checked=true] [data-language-mode="EN-DE"] {
+  color: white;
+  background: var(--plum);
+}
+.segmented-control button[aria-pressed=false]:hover { background: var(--soft) }
+.category-tabs { width: min(100%, 380px) }
+.category-tabs b { font-size: 1.25rem }
+:is(#roomDirections, #matchmakingDirections) { width: min(100%, 660px) }
+
+/* Navigation */
+header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: min(100%, 1520px);
+  margin-inline: auto;
+  padding: 14px var(--page-gap) 18px;
+}
+.logo, .wordmark {
+  font: 1000 1.8rem/1 var(--display-font);
+  letter-spacing: -.055em;
+  color: white;
+  -webkit-text-stroke: .18em var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 .11em var(--ink);
+}
+.logo { padding: 4px; background: transparent; transform: rotate(-4deg); margin-right: 6px; min-height: 44px }
+[data-screen=homeScreen] .logo span { display: none }
+.online { display: flex; gap: 7px; align-items: center; font-weight: 750 }
+.online i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: #00ad59; box-shadow: 0 0 0 3px white }
+.online, header:has(.online[hidden]) .logo { margin-right: auto }
+header .compact-button { flex: none }
+.desktop-label { white-space: pre }
+
+/* Dialogs and temporary feedback */
+dialog { padding: 26px; width: min(440px, 92vw); max-height: 88dvh }
+dialog::backdrop { background: #290431ae }
+dialog form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px }
+.request-dialog { text-align: center }
+.request-dialog b { display: block; font: 1000 1.65rem/1.1 var(--display-font); margin-bottom: 10px }
+.request-dialog .button { padding-inline: 8px }
+.toast {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9;
+  inset: auto 0 24px;
+  margin: auto;
+  width: fit-content;
+  max-width: min(92vw, 600px);
+  padding: 13px 20px;
+  background: var(--plum);
+  color: white;
+  border: 2px solid white;
+  border-radius: 18px;
+  box-shadow: 0 5px var(--ink);
+  font-weight: 650;
+  text-align: center;
+}

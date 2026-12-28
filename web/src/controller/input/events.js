@@ -274,7 +274,7 @@ function bindInputEvents() {
         updateAvailability();
     }
     selector.onclick = async () => {
-        const mode = activeLanguageMode === 'TR-DE' ? 'EN-DE' : 'TR-DE';
+        const mode = activeLanguageMode === 'EN-DE' ? 'TR-DE' : 'EN-DE';
         if (isLoading || isLanguageModeLocked || connection.role || connection.channel ||
             matchmaking.isSearching || matchmaking.pendingConnection) {
             return;

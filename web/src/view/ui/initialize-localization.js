@@ -6,6 +6,7 @@ const LOCALIZED_ATTRIBUTES = ['title', 'placeholder', 'aria-label', 'content'];
 export function initializeLocalization(mode = activeLanguageMode) {
     setLanguageMode(mode);
     document.documentElement.lang = LANGUAGE_MODES[activeLanguageMode].uiLanguage;
+    document.getElementById('languageMode')?.setAttribute('aria-checked', String(activeLanguageMode === 'EN-DE'));
 
     for (const element of document.querySelectorAll('[data-i18n]')) {
         element.textContent = translate(element.dataset.i18n);

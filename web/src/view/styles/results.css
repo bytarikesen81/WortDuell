@@ -1,13 +1,22 @@
-/* Results retain the original layout: players at the sides and the result in the center. */
-.game-layout.results{color:#fff}
-.results .avatar{border-color:#fff}.results .active .avatar{border-color:var(--yellow)}
-.stack{order:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:4px 0 12vh}
-.stack h1{font-size:clamp(2.3rem,5.2vw,4.7rem);line-height:1.02;font-weight:850;overflow-wrap:anywhere}
-.stack p{font-size:1.2rem}.stack p b{font-weight:800}
-.stack .button-row{justify-content:center;margin-top:10px}
-body[data-screen=resultsScreen][data-winning-player-index="0"]{background:#b32a0f}body[data-screen=resultsScreen][data-winning-player-index="1"]{background:var(--blue-dark)}
-body[data-screen=resultsScreen]{background:var(--ink)}
-.button-row{display:flex;flex-wrap:wrap;gap:12px}
-dialog{border:0;border-radius:22px;padding:24px;width:min(420px,92vw);color:var(--ink)}
-dialog::backdrop{background:#1c1420b0}
-dialog form{display:grid;gap:14px}
+.stack {
+  grid-column: 1/-1;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+  padding: clamp(24px, 5vw, 64px) var(--page-gap);
+}
+.stack h1 { font-size: clamp(2.2rem, 6vw, 4.8rem) }
+.trophy {
+  width: clamp(78px, 13vw, 120px);
+  fill: var(--yellow);
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  transform: rotate(-8deg);
+}
+.stack p { font-size: 1.18rem; white-space: pre-line }
+.stack p:empty { display: none }
+.stack p b { display: block; font: 1000 1.5rem var(--display-font) }
+.results .active .avatar { color: var(--ink); background: var(--sun); border-color: white }
+.button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 17px; margin-top: 8px }
